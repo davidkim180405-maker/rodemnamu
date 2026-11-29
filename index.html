@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로뎀나무EDU — 유치원·어린이집 교재 납품 | 한글·수학·영어·중국어·스피치</title>
+<meta name="description" content="유치원·어린이집 교재·교구 납품, 특강 강사 파견. 곰선생 한글, 코코팡 영어, 위잉클래스, 우드런, 아틀리에 모아, 포디프레임, 유크레아, 문화놀이터, 지구별학교 등 과목별 프로그램을 소개합니다.">
+<meta property="og:title" content="로뎀나무EDU — 유치원·어린이집 교재 납품 | 한글·수학·영어·중국어·스피치">
+<meta property="og:description" content="유치원·어린이집 교재 납품, 교구 납품, 특강 강사 파견. 과목별 프로그램을 소개합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davidkim180405-maker.github.io/rodemnamu/">
+<meta property="og:site_name" content="로뎀나무EDU">
+<!-- 링크 미리보기 썸네일 — 2026-11-30 대표: "썸네일은 로고만" / 파스텔 바탕에 로고만 크게 (1200×630) -->
+<meta property="og:image" content="https://davidkim180405-maker.github.io/rodemnamu/og-thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="로뎀나무EDU — RODEMNAMU EDU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://davidkim180405-maker.github.io/rodemnamu/og-thumbnail.jpg">
+<meta name="theme-color" content="#FCFBF8">
+<!-- 파비콘 — 로뎀나무 로고에서 나무 모양만 딴 파일 (2026-11-30) -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* ──────────────────────────────────────────────
+   로뎀나무EDU · 원페이지 (모바일 우선 390px / 데스크톱 1440px)
+   중심은 '프로그램' — 히어로 바로 아래에 둔다.
+   구조: 화면 왼쪽 가장자리에 세로 탭 4개(묶음 — 서류철 색인 탭) + 중앙 정렬된 본문.
+        탭은 본문 컨테이너 바깥 바닥색 여백에 붙고, position:fixed 로 스크롤해도 남는다.
+        선택은 radio + label → JavaScript 없이 동작.
+   2026-11-30: 과목 10개를 4묶음(의사통 · 수학·창의사고력 · 자연·생태·역사·미술 · UCAN AI 연구소)으로
+        묶고, 묶음 안은 소분류 제목(.grp-head) 아래에 카드를 놓는다.
+        영아 프로그램(만 1·2세)은 추후 추가 (아직 상품 없음)
+   색(2026-11-29 실제 로고 반영): 아이보리 #FAF7F1(로고 배경과 같은 값) / 먹색 #23201C /
+        주 초록 #476B3A / 보조 틸 #0F7A93(작은 라벨·링크만) / 마젠타 #C01060(전자책 탭 점만) /
+        바닥(탭이 붙는 여백) #F1EBDF
+   ────────────────────────────────────────────── */
+:root{
+  --ivory:#FCFBF8;       /* 페이지 종이 — 2026-11-30 파스텔 개편: 황토기·민트기 없는 거의 흰 바탕 */
+  --ink:#23201C;
+  --green:#476B3A;       /* 주 포인트 — 기존 딥그린 #3E6B4F를 로고의 라임 쪽으로 아주 조금 */
+  --teal:#0F7A93;        /* 보조 포인트 — 작은 라벨·링크 칩에만 (넓게 쓰지 않는다) */
+  --magenta:#C01060;     /* 아주 작은 표시 — '무료 전자책' 탭의 점 하나 */
+  --line:#E6E4DC;
+  --mute:#726754;
+  --card:#FFFFFF;
+  --sand:#F4F3EC;
+  --deep:#232E20;
+  --gutter:#EFEEE8;      /* 본문 바깥 바닥 — 탭이 붙는 가장자리 */
+  --hero-fade:rgba(252,251,248,0);   /* 히어로 아래 그라데이션 시작색 (바탕색과 같은 색의 투명) */
+  --tab:#F6F5F0;         /* 탭 날개 바탕 (묶음별 색은 --g-bg/--g-line 이 덮어쓴다) */
+  --tab-line:#E3E1D8;
+  --tab-w:48px;          /* 모바일: 과목명만 세로로 들어가는 폭 */
+  --tab-gap:8px;         /* 탭 오른쪽 끝 ~ 본문 왼쪽 끝 */
+  --pad:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background:var(--gutter);
+  color:var(--ink);
+  font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+
+/* 본문 = 탭 오른쪽의 '종이'. 모바일에서는 탭 폭만큼만 오른쪽으로 밀고 오른쪽은 끝까지 쓴다. */
+.page{
+  background:var(--ivory);
+  margin-left:calc(var(--tab-w) + var(--tab-gap));
+  margin-right:0;
+}
+
+/* ── 공통 ── */
+.sec{padding:0 var(--pad)}
+.label{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal)}
+.h2{font-size:21px;font-weight:700;line-height:1.45;letter-spacing:-.01em;margin-top:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:50px;padding:0 22px;border-radius:25px;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+}
+.btn-primary{background:var(--green);color:#fff}
+/* 두 번째 전화번호처럼 옆에 나란히 두는 보조 버튼 (2026-11-30 전화 상담 두 개 지시) */
+.btn-ghost{background:none;border:1px solid rgba(71,107,58,.45);color:var(--green)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── 1. 브랜드 바 + 히어로 (#hero) ──
+   로고: 대표가 보낸 실제 로고를 배경 투명 PNG(logo-rodemnamu.png)로 다듬어 얹는다. (2026-11-30 축소)
+   히어로 이미지: 대표가 보낸 실제 메인 이미지 hero-rodemnamu.jpg (1254×1254, 1:1).
+   2026-11-30 지시 — "너무 네모로 하면 재미없다 / 화면에 꽉 차게" → 액자·테두리·둥근 모서리를 없애고
+   페이지 폭을 꽉 채우는 띠(object-fit:cover 로 위아래만 크롭)로 바꿨다.
+   크롭 위치는 슬로건(위)와 인물(아래)이 살아남는 범위로 잡고(object-position), 띠 아래는
+   페이지 바탕색으로 64px 그라데이션으로 녹여 경계를 없앤다. */
+/* 2026-11-30 01:2x 대표 지시 — "히어로 그림은 어색하다, 그림을 없애고 문구만으로 첫 화면을 맞춰라.
+   로고는 더 줄여라." → 사진을 넣지 않고, 첫 화면을 파스텔 그라데이션 바탕 + 큰 문구로 꽉 채운다.
+   그림이 없으니 첫 화면이 허전하지 않도록 바탕에 색을 깔고, 아래 세 축 카드에 묶음 색을 입힌다. */
+.hero{
+  position:relative;display:flex;flex-direction:column;
+  min-height:100svh;min-height:100dvh;
+  padding-bottom:34px;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(58% 42% at 8% 4%,  #FDF1F2 0%, rgba(253,241,242,0) 72%),
+    radial-gradient(52% 38% at 96% 0%, #EEF4FB 0%, rgba(238,244,251,0) 74%),
+    radial-gradient(56% 44% at 88% 96%, #F4F1FB 0%, rgba(244,241,251,0) 74%),
+    radial-gradient(52% 40% at 2% 92%, #F1F7EA 0%, rgba(241,247,234,0) 74%),
+    linear-gradient(180deg,#FCFBF8 0%,#FCFBF8 100%);
+}
+.hero > *{position:relative;z-index:1}
+.brand{padding:16px var(--pad) 0}
+.logo{display:block;width:86px;height:35px}     /* 2026-11-30 한 번 더 축소 */
+.hero-inner{padding:0 var(--pad);display:flex;flex:1 1 auto;align-items:center}
+.hero-text{padding-top:22px;word-break:keep-all}
+.hero-text h1{font-size:29px;line-height:1.34;font-weight:700;letter-spacing:-.03em}
+.hero-lead{margin-top:13px;font-size:13.5px;line-height:1.72;color:var(--mute)}
+
+/* 세 축 — 2026-11-30 "세 가지 섹션에 색을 넣어 이쁘게" → 축마다 파스텔 카드 */
+.axes{margin-top:26px;display:grid;gap:9px;list-style:none}
+.axes li{
+  position:relative;background:var(--ax-bg);border:1px solid var(--ax-line);
+  border-radius:14px;padding:13px 14px 14px;
+}
+.axes li::before{
+  content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--ax-ink);opacity:.55;
+}
+.ax-1{--ax-bg:#FDF1F2;--ax-line:#F0C9CE;--ax-ink:#B4485F}
+.ax-2{--ax-bg:#EEF4FB;--ax-line:#C6DAEE;--ax-ink:#2F6E93}
+.ax-3{--ax-bg:#F4F1FB;--ax-line:#D6CDEC;--ax-ink:#5A4F96}
+.ax-ico{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:9px;
+  background:#fff;border:1px solid var(--ax-line);color:var(--ax-ink);
+}
+.ax-ico svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.axes strong{display:block;font-size:14px;font-weight:700;letter-spacing:-.015em;color:var(--ax-ink)}
+.axes span{display:block;margin-top:4px;font-size:11.5px;line-height:1.6;color:var(--ink);opacity:.82}
+.hero-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+
+/* ── 2. 프로그램 (#programs) — 페이지의 중심 ── */
+.programs{padding-top:34px}
+.sub{margin-top:8px;font-size:12px;line-height:1.65;color:var(--mute)}
+.brands{margin-top:10px;font-size:10.5px;line-height:1.85;color:var(--mute);letter-spacing:.01em}
+.hint{margin-top:16px;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--green);letter-spacing:-.01em}
+.hint::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--green)}
+
+/* ── 묶음별 파스텔 팔레트 (2026-11-30 대표 지시 — 로고 색을 바탕으로 영역마다 다르게) ──
+   배경은 거의 흰색에 가까운 파스텔, 테두리는 한 단계 진하게, 제목·강조 글자는 진한 같은 색.
+   본문 글씨는 먹색(--ink) 그대로라 대비 4.5:1 이상을 유지한다. */
+.th-comm{--g-bg:#FDF1F2;--g-line:#F0C9CE;--g-ink:#B4485F}   /* 로즈 — 의사소통 */
+.th-eng{--g-bg:#EEF4FB;--g-line:#C6DAEE;--g-ink:#2F6E93}    /* 스카이 — 영어·중국어 */
+.th-math{--g-bg:#EDF3FA;--g-line:#C9DCEE;--g-ink:#2C6487}   /* 아주르 — 수학·창의사고력 */
+.th-nature{--g-bg:#F1F7EA;--g-line:#CDE2BC;--g-ink:#4F7C36} /* 라임 — 자연·생태·역사·미술 */
+.th-ucan{--g-bg:#F4F1FB;--g-line:#D6CDEC;--g-ink:#5A4F96}   /* 라벤더 — UCAN AI 연구소 */
+.th-ebook{--g-bg:#FEF8EA;--g-line:#EEDCB4;--g-ink:#96712A}  /* 버터 — 무료 전자책 */
+
+/* ── 소분류별 색 (2026-11-30 대표: "소주제마다도 다 다르게 구분되게") ──
+   한 묶음 안에서도 소분류마다 알약(제목)과 카드 왼쪽 띠 색을 달리한다.
+   묶음 색(--g-*)은 패널 바탕에 그대로 두고, 소분류 색(--s-*)만 위에 얹는다. */
+.sh-rose{--s-bg:#FDF1F2;--s-line:#F0C9CE;--s-ink:#B4485F}
+.sh-peach{--s-bg:#FDF3EB;--s-line:#F3D6BE;--s-ink:#A75F2B}
+.sh-amber{--s-bg:#FBF6E6;--s-line:#EBDCB2;--s-ink:#8A6A1F}
+.sh-lime{--s-bg:#F3F8EA;--s-line:#D3E4BC;--s-ink:#4F7C36}
+.sh-teal{--s-bg:#ECF6F4;--s-line:#C4E2DB;--s-ink:#2E6E63}
+.sh-sky{--s-bg:#EEF4FB;--s-line:#C6DAEE;--s-ink:#2F6E93}
+.sh-azure{--s-bg:#EDF3FA;--s-line:#C9DCEE;--s-ink:#2C6487}
+.sh-lavender{--s-bg:#F4F1FB;--s-line:#D8CDEC;--s-ink:#5A4F96}
+.sh-plum{--s-bg:#F7EFF6;--s-line:#E4CFE0;--s-ink:#8A3F72}
+
+/* 묶음 패널 — 맨 위 대표 그림 + 파스텔 바탕 + 얇은 테두리(그림자 없음) */
+.pane-in{
+  background:var(--g-bg,var(--ivory));
+  border:1px solid var(--g-line,var(--line));
+  border-radius:16px;overflow:hidden;
+}
+/* 픽토그램 줄 — 패널 머리. 사진 대신 흰 카드 위 선화 아이콘 네 개. */
+.picto-band{display:flex;gap:9px;flex-wrap:wrap;padding:16px 14px 0}
+.picto{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:#fff;border:1px solid var(--g-line,var(--line));
+  color:var(--g-ink,var(--green));box-shadow:0 1px 0 rgba(35,32,28,.03);
+}
+.picto svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pane-body{padding:14px 13px 15px}
+
+/* ── 가장자리 세로 탭 (서류철 색인 탭) ──
+   화면 왼쪽 끝(x=0)에 붙어 세로로 나열된다. 본문 컨테이너 바깥의 바닥색 여백 위에
+   날개처럼 붙으므로 본문과 분리되어 '탭'으로 읽힌다. fixed → 스크롤해도 자리를 지킨다.
+   세로 공간이 모자라면 탭 줄 안에서만 스크롤된다(탭 10개는 항상 남는다). */
+.progwrap{position:relative;margin-top:16px}
+.tab-radio{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+
+.tabs{
+  position:fixed;left:0;top:50%;transform:translateY(-50%);
+  z-index:40;display:flex;flex-direction:column;gap:2px;
+  /* 선택된 탭이 3px 안쪽으로 나오므로 그만큼 폭을 넉넉히 (넘치면 잘리므로) */
+  width:calc(var(--tab-w) + 4px);
+  max-height:calc(100vh - 20px);
+  max-height:calc(100dvh - 20px);   /* 모바일 주소창 높이 변화 대응 */
+  overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+  padding:2px 0;scrollbar-width:none;-ms-overflow-style:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  position:relative;
+  /* 2026-11-30: 화면 높이가 낮으면 flex 가 탭을 눌러 줄여 글자가 잘렸다(360×640 확인).
+     탭은 줄이지 않고, 공간이 모자라면 탭 줄(.tabs)만 스크롤되게 둔다. */
+  flex:0 0 auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:var(--tab-w);min-height:40px;padding:6px 0;
+  background:var(--g-bg,var(--tab));border:1px solid var(--g-line,var(--tab-line));border-left:0;
+  border-radius:0 10px 10px 0;
+  font-size:12.5px;font-weight:700;line-height:1.2;letter-spacing:0;color:var(--g-ink,#47433A);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;
+  transition:background .15s,color .15s,transform .15s;
+}
+/* 모바일: 글자를 한 자씩 세로로 쌓아 좁은 탭 폭(48px)에 과목명이 다 들어간다.
+   writing-mode:vertical-rl + text-orientation:upright 는 쓰지 않는다 — 이 페이지의 글꼴에
+   세로 글리프(vert/vrt2)가 없으면 크롬이 글자를 옆으로 눕혀 그려 '거꾸로' 보이고,
+   '수학 · 수리' 의 띄어쓰기·가운뎃점이 한 줄씩 차지해 탭이 길쭉해졌다.
+   글자마다 <i> 로 쌓으면 어느 브라우저에서나 글자가 똑바로 서고 순서도 위→아래로 읽힌다. */
+.t-name{display:flex;flex-direction:column;align-items:center}
+.t-name i{font-style:normal;display:block;line-height:1.16}
+/* 띄어쓰기는 세로에서 빈 줄이 아니라 짧은 틈으로 둔다 —
+   'UCAN AI 연구소', '무료 전자책'이 한 단어처럼 붙어 읽히지 않게. */
+.t-name i.sp{display:block;height:5px;line-height:0;font-size:0}
+.t-name i.dot{font-size:.9em;line-height:1;opacity:.7;margin:1px 0}
+.tab.is-empty{font-weight:400;color:var(--mute)}
+.tab:hover{background:var(--g-line,var(--tab))}
+/* '무료 전자책' 탭에만 다는 5px 점 — 로고의 마젠타를 아주 작게 한 번만 쓴다 */
+.tab-ebook::after{
+  content:"";position:absolute;top:6px;right:6px;width:5px;height:5px;
+  border-radius:50%;background:var(--magenta);
+}
+#s-ebooks:checked ~ .tabs label[for="s-ebooks"]::after{background:#FBF6EA}
+/* ── 홈 버튼 (2026-11-30 대표 지시 — 왼쪽 메뉴 맨 위, 누르면 첫 화면으로) ──
+   탭 전환이 아니라 '이동'이라 label 이 아니라 <a href="#top"> 링크다.
+   글자는 과목 탭과 같은 vlabel() 세로 쌓기라 모바일에서도 눕지 않는다.
+   과한 장식을 피하려고 색과 작은 ↑ 하나로만 구분한다. */
+.tab-home{
+  background:var(--card);color:var(--green);text-decoration:none;
+  border-color:var(--tab-line);
+}
+.tab-home .t-ic{display:block;font-size:11px;line-height:1;opacity:.85}
+.tab-home .t-name{font-weight:700}
+.tab-home:hover{background:var(--sand);color:var(--deep)}
+/* 홈과 묶음 탭 사이 구분선 */
+.tabs-sep{flex:none;height:1px;margin:7px 8px 8px;background:var(--tab-line)}
+
+/* ── 본문(내용) 영역 ── */
+.progpane{min-width:0}
+.pane{display:none}
+.pane-head{
+  display:flex;align-items:center;gap:7px;margin:0 0 12px;font-size:16px;font-weight:700;
+  letter-spacing:-.02em;line-height:1.35;color:var(--g-ink,var(--ink));
+}
+.pane-head::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--g-ink,var(--green))}
+.progs{display:grid;gap:8px}
+.prog{
+  background:var(--card);border:1px solid rgba(220,211,196,.8);
+  border-radius:12px;padding:13px 13px 12px;
+}
+.p-brand{font-size:14.5px;font-weight:700;line-height:1.4;letter-spacing:-.015em}
+.p-desc{margin-top:7px;font-size:11px;line-height:1.62;color:var(--mute)}
+.p-meta{margin-top:9px;display:grid;gap:3px}
+.p-meta div{display:flex;gap:6px;font-size:11px;line-height:1.6}
+.p-meta dt{flex:none;width:24px;color:var(--mute);letter-spacing:.01em}
+.p-meta dd{min-width:0;color:var(--ink)}
+.p-meta dd.tbd{color:var(--mute)}
+.empty{
+  background:var(--card);border:1px dashed rgba(114,103,84,.36);border-radius:12px;
+  padding:14px 13px;font-size:11px;line-height:1.65;color:var(--mute);
+}
+
+/* ── 묶음 안의 소분류 (2026-11-30 4묶음 개편) ──
+   한 묶음(왼쪽 탭 하나) 안에서 '한글교육 / 스피치 / 영어 …' 처럼 소분류 제목을 두고
+   그 아래에 카드를 놓는다. 카드가 없는 소분류는 build_html 이 아예 그리지 않는다. */
+.grp + .grp{margin-top:22px}
+.grp[class*="sh-"] .prog{border-left:3px solid var(--s-line,rgba(220,211,196,.8))}
+.grp[class*="sh-"] .p-brand{color:var(--s-ink,var(--ink))}
+.grp-head{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;
+  color:var(--s-ink,var(--g-ink,var(--ink)));
+  background:var(--s-bg,rgba(255,255,255,.78));border:1px solid var(--s-line,var(--g-line,var(--line)));
+  border-radius:999px;padding:3px 10px;
+}
+.grp-head::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75}
+
+/* ── UCAN AI 연구소 (탭 04 · 소개 페이지 하나) ──
+   대표가 보낸 안내 이미지의 구성(01/02/03 + 무료 방문 교육)을 그대로 옮긴다.
+   로고는 이미지에서 잘라 쓰지 않고 글자 워드마크로 둔다. 빨간 점은 로고의 'AI' 색 한 곳만. */
+.ucan-top{background:var(--card);border:1px solid rgba(220,211,196,.8);border-radius:14px;padding:20px 16px 18px}
+.ucan-mark{font-size:23px;font-weight:700;letter-spacing:.01em;color:var(--ink);line-height:1.2}
+.ucan-mark em{font-style:normal;color:#C0322B}
+.ucan-sub{margin-top:6px;font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:-.01em}
+.ucan-lead{margin-top:12px;font-size:12px;line-height:1.75;color:var(--mute)}
+.ucan-link{margin-top:16px;width:100%}
+.ucan-blocks{margin-top:12px}
+.ub{background:var(--card);border:1px solid rgba(220,211,196,.8);border-radius:14px;padding:16px 15px 15px}
+.ub + .ub{margin-top:10px}
+.ub-head{display:flex;align-items:baseline;gap:8px}
+.ub-no{font-size:11px;font-weight:700;letter-spacing:.1em;color:#C0322B}
+.ub-title{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.ub-note{margin-top:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--mute)}
+.ub-g{margin-top:12px}
+.ub-g-t{font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1.5}
+.ub-list{margin-top:5px;list-style:none;display:grid;gap:4px}
+.ub-list li{position:relative;padding-left:9px;font-size:11px;line-height:1.65;color:var(--mute)}
+.ub-list li::before{content:"";position:absolute;left:0;top:.72em;width:3px;height:3px;border-radius:50%;background:var(--tab-line)}
+.ucan-free{margin-top:12px;background:var(--sand);border-radius:14px;padding:18px 16px;text-align:center}
+.ucan-free .t{font-size:14px;font-weight:700;letter-spacing:-.02em;color:#B93A2E}
+.ucan-free .l{margin-top:6px;font-size:11px;line-height:1.7;color:var(--mute)}
+
+/* ── 무료 전자책 팬 (왼쪽 탭 맨 아래 · 과목 아님) ── */
+.ebook-sub{margin-top:4px;font-size:11px;line-height:1.65;color:var(--mute)}
+.ebooks{margin-top:14px;display:grid;gap:8px}
+.ebook{
+  background:var(--card);border:1px solid rgba(220,211,196,.8);
+  border-radius:12px;padding:12px;display:flex;gap:12px;align-items:flex-start;
+}
+.ecover{
+  flex:none;width:78px;aspect-ratio:1/1.4;border-radius:6px;overflow:hidden;
+  background:var(--sand);border:1px solid rgba(220,211,196,.55);
+  display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;
+  font-size:9.5px;line-height:1.45;color:var(--mute);letter-spacing:.01em;
+}
+.ecover img{display:block;width:100%;height:100%;object-fit:cover;border:0}
+.ebook-live .ecover{padding:0;background:none}
+.e-sub{margin-top:3px;font-size:10.5px;line-height:1.5;color:var(--green);font-weight:700;letter-spacing:-.01em}
+.e-list{margin-top:7px;list-style:none;display:grid;gap:2px}
+.e-list li{font-size:10.5px;line-height:1.5;color:var(--mute)}
+.e-list li::before{content:"";display:none}
+.e-meta{margin-top:8px;font-size:10px;letter-spacing:.02em;color:var(--mute)}
+.ebody{flex:1;min-width:0}
+.e-title{font-size:14px;font-weight:700;line-height:1.4;letter-spacing:-.015em}
+.e-desc{margin-top:4px;font-size:11px;line-height:1.6;color:var(--mute)}
+.dl{
+  display:inline-flex;align-items:center;justify-content:center;height:34px;margin-top:10px;
+  padding:0 14px;border-radius:17px;background:var(--green);color:#fff;
+  font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+}
+.dl.tbd{background:none;border:1px solid rgba(114,103,84,.32);color:var(--mute);font-weight:400;font-size:10.5px}
+.ebook-note{margin-top:10px;font-size:10.5px;line-height:1.65;color:var(--mute)}
+
+.note{margin-top:22px;font-size:10.5px;line-height:1.7;color:var(--mute)}
+.svc-line{margin-top:24px;font-size:11px;line-height:1.7;color:var(--mute);letter-spacing:.01em}
+.banner{
+  margin-top:12px;border-radius:16px;background:var(--sand);
+  padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.banner .t{font-size:13px;font-weight:700}
+.banner .s{margin-top:4px;font-size:11px;line-height:1.55;color:var(--mute)}
+
+/* ── 3. 소개 + 문의 버튼 (#about) ── */
+.about{padding-top:52px}
+.lede{font-size:14px;line-height:1.8}
+.lede2{margin-top:14px;font-size:13px;line-height:1.75;color:var(--mute)}
+.about-line{margin-top:16px;font-size:11.5px;line-height:1.7;color:var(--mute)}
+.cta-row{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* ── 4. 문의 · 사업자 정보 (#contact) ── */
+.contact{margin-top:44px;background:var(--deep);color:#EFE9DC;padding:44px var(--pad) 32px}
+.contact .label{color:rgba(198,214,188,.95)}
+.contact h2{font-size:20px;font-weight:700;line-height:1.5;letter-spacing:-.01em;margin-top:12px;color:#fff}
+.contact .btn-white{background:#F5F0E6;color:var(--deep);width:100%}
+.tel-list{margin-top:22px;display:grid;gap:8px}
+.tel-list .btn-white{margin-top:0}
+.tel-list .btn-white + .btn-white{background:none;border:1px solid rgba(239,233,220,.45);color:#F5F0E6}
+.rows{margin-top:24px;border-top:1px solid rgba(239,233,220,.18)}
+.row{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(239,233,220,.14)}
+.row .k{flex:none;width:64px;font-size:11px;color:rgba(239,233,220,.6);letter-spacing:.06em}
+.row .v{font-size:12.5px;line-height:1.6}
+.row .v small{display:block;font-size:10.5px;color:rgba(239,233,220,.55)}
+.kw{margin-top:20px;font-size:10.5px;line-height:1.9;color:rgba(239,233,220,.5)}
+.biz{margin-top:14px;font-size:10.5px;line-height:1.9;color:rgba(239,233,220,.6);word-break:keep-all}
+.biz-line + .biz-line{margin-top:1px}
+.biz strong{color:rgba(239,233,220,.85);font-weight:700}
+.biz-it{white-space:nowrap}   /* 주소·사업자번호처럼 끊기면 읽기 나쁜 덩어리 보호 */
+.copy{margin-top:14px;font-size:10px;letter-spacing:.04em;color:rgba(239,233,220,.38)}
+
+/* ── 스크롤 등장 모션 (2026-11-30 대표 지시) ──
+   기본 상태는 '그냥 보임'. JavaScript 가 있고 움직임을 줄이지 않은 사용자에게만
+   <html> 에 .js-motion 이 붙어, 화면 밖 요소를 살짝 띄워 두었다가 들어오면 16px 떠오르며 나타난다.
+   한 번 나타난 요소는 다시 숨지 않고(io.unobserve), 이동 거리·시간은 짧게 잡아 과한 장식을 피한다. */
+@media (prefers-reduced-motion: no-preference){
+  .js-motion .reveal{
+    opacity:0;transform:translate3d(0,16px,0);
+    transition:opacity .42s cubic-bezier(.22,.61,.36,1),transform .42s cubic-bezier(.22,.61,.36,1);
+  }
+  .js-motion .reveal.is-in{opacity:1;transform:none}
+  /* 화면 밖에 오래 남는 요소는 브라우저가 그리지 않도록 (성능) */
+  .js-motion .reveal:not(.is-in){content-visibility:auto}
+}
+
+/* ══ 태블릿 (760px~) — 본문을 가운데 두고 탭 폭을 넓힌다 ══ */
+@media (min-width:760px){
+  :root{
+    --tab-w:clamp(112px, 9.5vw, 148px);
+    --tab-gap:22px;
+    --pad:32px;
+  }
+  .page{
+    margin-left:auto;margin-right:auto;
+    max-width:min(1120px, calc(100% - 2 * (var(--tab-w) + var(--tab-gap))));
+  }
+  /* 넓은 화면에서 탭이 화면 끝까지 벌어지지 않도록 본문(최대 1120px) 바깥 가장자리에 붙인다.
+     50% - 560px = 본문 왼쪽 끝, 거기서 탭 폭+여백만큼 왼쪽. 좁으면 0(화면 끝). */
+  .tabs{left:max(0px, calc(50% - 560px - var(--tab-gap) - var(--tab-w)))}
+  .tab{
+    flex-direction:row;gap:7px;justify-content:space-between;align-items:center;
+    min-height:44px;padding:0 12px;font-size:12.5px;border-radius:0 12px 12px 0;
+  }
+  .t-name{display:inline;letter-spacing:-.02em;min-width:0}
+  .t-name i{display:inline}
+  .t-name i.sp{display:inline;height:auto;font-size:inherit;line-height:inherit}
+  .t-name i.dot{font-size:inherit;line-height:inherit;opacity:1;margin:0}
+  .brand{padding:16px var(--pad) 14px}
+  .logo{width:108px;height:44px}
+  .picto-band{gap:11px;padding:20px 20px 0}
+  .picto{width:54px;height:54px;border-radius:16px}
+  .picto svg{width:30px;height:30px}
+  .hero-inner{padding:0 var(--pad);max-width:1120px;margin:0 auto}
+  .hero-text h1{font-size:34px}
+  .axes{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .h2{font-size:26px}
+  .sub{font-size:13.5px}
+  .progs{gap:12px}
+}
+
+/* ══ 데스크톱 (1024px~) — 1280~1440 에서 보기 좋게 ══ */
+@media (min-width:1024px){
+  :root{--pad:48px;--tab-w:176px}   /* 4묶음 개편 — 가장 긴 '자연·생태·역사·미술'·'UCAN AI 연구소'가 한 줄에 들어가는 폭 */
+  body{font-size:16px}
+  .tab{min-height:48px;padding:0 16px;font-size:13.5px}
+  .tab-home{font-weight:700}
+  .tab-home .t-ic{display:inline;margin-right:5px}
+  .tab.is-empty{padding-right:14px}
+
+  .brand{padding:24px var(--pad) 0}
+  .logo{width:132px;height:54px}
+  .hero{padding-bottom:56px}
+  .picto-band{gap:12px;padding:24px 24px 0}
+  .picto{width:58px;height:58px;border-radius:17px}
+  .picto svg{width:32px;height:32px}
+  .hero-inner{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+  .hero-text{padding-top:0;max-width:900px}
+  .hero-text h1{font-size:clamp(36px,3.1vw,44px);line-height:1.28}
+  .hero-lead{font-size:16px;line-height:1.8;margin-top:20px;max-width:760px}
+  .axes{margin-top:34px;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .axes li{padding:18px 20px 19px;border-radius:16px}
+  .axes strong{font-size:16px}
+  .axes span{font-size:13.5px;margin-top:5px}
+  .hero-cta{margin-top:30px}
+
+  .programs{padding-top:60px}
+  .label{font-size:13px}
+  .h2{font-size:33px;margin-top:14px}
+  .sub{font-size:14.5px;margin-top:10px}
+  .brands{font-size:11.5px;margin-top:14px;line-height:1.9}
+  .hint{font-size:12.5px;margin-top:20px}
+  .progwrap{margin-top:26px}
+  .pane-head{font-size:19px;margin-bottom:14px}
+  .progs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+  /* 데스크톱 2열 카드는 왼쪽 칸은 왼쪽에서, 오른쪽 칸은 오른쪽에서 (본문 블록은 아래에서) */
+  .js-motion .prog.reveal:nth-child(odd){transform:translate3d(-18px,0,0)}
+  .js-motion .prog.reveal:nth-child(even){transform:translate3d(18px,0,0)}
+  .js-motion .prog.reveal.is-in{transform:none}
+  .prog{padding:22px 22px 20px;border-radius:14px}
+  .p-brand{font-size:18.5px}
+  .p-desc{font-size:13.5px;margin-top:10px;line-height:1.68}
+  .p-meta{margin-top:12px;gap:5px}
+  .p-meta div{font-size:13px;gap:10px}
+  .p-meta dt{width:34px}
+  .empty{font-size:13px;padding:22px 20px}
+
+  /* 4묶음 · 소분류 */
+  .grp + .grp{margin-top:34px}
+  .grp-head{font-size:14.5px;gap:9px;margin-bottom:13px}
+  .grp-head::before{width:4px;height:14px;border-radius:2px}
+
+  /* UCAN AI 연구소 */
+  .ucan-top{padding:32px 36px 30px;border-radius:16px}
+  .ucan-mark{font-size:34px}
+  .ucan-sub{font-size:15px;margin-top:9px}
+  .ucan-lead{font-size:15px;line-height:1.8;margin-top:16px;max-width:760px}
+  .ucan-link{width:auto;min-width:280px;margin-top:22px}
+  .ucan-blocks{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+  .ub{padding:24px 22px 22px;border-radius:16px}
+  .ub + .ub{margin-top:0}
+  .ub-no{font-size:13px}
+  .ub-title{font-size:18px}
+  .ub-note{font-size:12px;margin-top:8px}
+  .ub-g{margin-top:16px}
+  .ub-g-t{font-size:14px}
+  .ub-list{margin-top:7px;gap:6px}
+  .ub-list li{font-size:13px;padding-left:12px}
+  .ucan-free{margin-top:18px;padding:26px 30px;border-radius:18px}
+  .ucan-free .t{font-size:18px}
+  .ucan-free .l{font-size:13px;margin-top:8px}
+
+  .ebook-sub{font-size:13.5px;margin-top:6px}
+  .ebooks{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+  .ebook{padding:20px;border-radius:14px;gap:16px}
+  .ecover{width:96px;border-radius:8px;font-size:11px}
+  .e-title{font-size:17px}
+  .e-sub{font-size:12.5px;margin-top:4px}
+  .e-desc{font-size:13px;margin-top:6px}
+  .e-list{margin-top:10px;gap:3px}
+  .e-list li{font-size:12.5px}
+  .e-meta{font-size:11.5px;margin-top:10px}
+  .dl{height:38px;margin-top:14px;padding:0 18px;font-size:12.5px}
+  .dl.tbd{font-size:11.5px}
+  .ebook-note{font-size:12px;margin-top:14px}
+  .tabs-sep{margin:8px 10px}
+
+  .note{font-size:12px;margin-top:30px}
+  .svc-line{font-size:13px;margin-top:34px}
+  .banner{margin-top:16px;padding:26px 30px;border-radius:18px}
+  .banner .t{font-size:16px}
+  .banner .s{font-size:13px;margin-top:5px}
+
+  .about{padding-top:88px}
+  .lede{font-size:19px;line-height:1.75;max-width:820px}
+  .lede2{font-size:15px;line-height:1.78;margin-top:16px;max-width:820px}
+  .about-line{font-size:13px;margin-top:20px}
+  .btn{height:56px;font-size:15px;padding:0 26px}
+  .cta-row{margin-top:26px;gap:12px}
+  .tel-list{max-width:340px;gap:10px}
+
+  .contact{
+    margin-top:76px;padding:60px var(--pad) 46px;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:0 64px;align-items:start;
+  }
+  .contact h2{font-size:31px;line-height:1.42;margin-top:14px}
+  .contact .btn-white{margin-top:26px;max-width:340px;width:100%}
+  .rows{margin-top:0}
+  .row .k{width:74px;font-size:12.5px;padding-top:2px}
+  .row .v{font-size:14px}
+  .row .v small{font-size:12px}
+  .row{padding:16px 0;gap:18px}
+  .kw{font-size:12px;margin-top:24px}
+  .biz{font-size:12px;margin-top:16px}
+  .copy{font-size:11px;margin-top:18px}
+}
+/* ↓ 과목 선택 상태 규칙 (build_html.py 가 과목마다 생성) */
+#g-comm:checked ~ .tabs label[for="g-comm"]{background:var(--g-ink,var(--green));border-color:var(--g-ink,var(--green));color:#fff;transform:translateX(3px)}
+#g-comm:checked ~ .progpane #pane-g-comm{display:block}
+#g-comm:focus-visible ~ .tabs label[for="g-comm"]{outline:2px solid var(--green);outline-offset:-3px}
+#g-eng:checked ~ .tabs label[for="g-eng"]{background:var(--g-ink,var(--green));border-color:var(--g-ink,var(--green));color:#fff;transform:translateX(3px)}
+#g-eng:checked ~ .progpane #pane-g-eng{display:block}
+#g-eng:focus-visible ~ .tabs label[for="g-eng"]{outline:2px solid var(--green);outline-offset:-3px}
+#g-math:checked ~ .tabs label[for="g-math"]{background:var(--g-ink,var(--green));border-color:var(--g-ink,var(--green));color:#fff;transform:translateX(3px)}
+#g-math:checked ~ .progpane #pane-g-math{display:block}
+#g-math:focus-visible ~ .tabs label[for="g-math"]{outline:2px solid var(--green);outline-offset:-3px}
+#g-nature:checked ~ .tabs label[for="g-nature"]{background:var(--g-ink,var(--green));border-color:var(--g-ink,var(--green));color:#fff;transform:translateX(3px)}
+#g-nature:checked ~ .progpane #pane-g-nature{display:block}
+#g-nature:focus-visible ~ .tabs label[for="g-nature"]{outline:2px solid var(--green);outline-offset:-3px}
+#g-ucan:checked ~ .tabs label[for="g-ucan"]{background:var(--g-ink,var(--green));border-color:var(--g-ink,var(--green));color:#fff;transform:translateX(3px)}
+#g-ucan:checked ~ .progpane #pane-g-ucan{display:block}
+#g-ucan:focus-visible ~ .tabs label[for="g-ucan"]{outline:2px solid var(--green);outline-offset:-3px}
+#s-ebooks:checked ~ .tabs label[for="s-ebooks"]{background:var(--g-ink,var(--green));border-color:var(--g-ink,var(--green));color:#fff;transform:translateX(3px)}
+#s-ebooks:checked ~ .progpane #pane-s-ebooks{display:block}
+#s-ebooks:focus-visible ~ .tabs label[for="s-ebooks"]{outline:2px solid var(--green);outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <!-- ══ 1. 브랜드 바 + 히어로 ══
+       로고: 대표가 보낸 실제 로고. 배경을 투명으로 다듬은 logo-rodemnamu.png(900×371)를
+             페이지 바탕 위에 그대로 얹는다. 2026-11-30 지시로 크기를 줄였다(캐릭터가 시선을 잡아먹지 않게).
+       2026-11-30 01:2x 지시 — "히어로 그림이 어색하다, 그림을 아예 없애고 문구만으로 첫 화면을 맞춰라,
+             로고는 더 줄여라" → 사진 없이 파스텔 바탕 + 큰 문구로 첫 화면을 꽉 채운다.
+       문의 전화번호는 페이지 맨 끝 상담 문의 한 곳에만 둔다(같은 지시). -->
+  <header class="hero" id="hero">
+    <div class="brand">
+      <img class="logo" src="logo-rodemnamu.png" alt="로뎀나무EDU — RODEMNAMU EDU"
+           width="900" height="371" decoding="async">
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>원장님의 교육·운영 파트너</h1>
+        <p class="hero-lead">교육을 고르는 일부터 원을 성장시키는 일까지,<br>교재·교구·특강부터 현장 운영까지 함께합니다.</p>
+
+        <!-- 세 축 — 2026-11-30 "세 가지 섹션에 색을 넣어 이쁘게" → 축마다 파스텔 카드 -->
+        <ul class="axes">
+          <li class="ax-1">
+            <span class="ax-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4.2-8 4.2-8-4.2z"/><path d="M4 12.4l8 4.2 8-4.2M4 16.6l8 4.2 8-4.2"/></svg></span>
+            <strong>프로그램 큐레이션</strong>
+            <span>과목별 교재·교구·특강 프로그램을 맞춤으로 제안합니다.</span>
+          </li>
+          <li class="ax-2">
+            <span class="ax-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.2" r="3"/><path d="M3.6 19.4c0-3 2.4-5.2 5.4-5.2s5.4 2.2 5.4 5.2"/><circle cx="17.3" cy="9.6" r="2.2"/><path d="M15.4 19.4c0-2.1 1.1-3.8 2.8-3.8 1.6 0 2.9 1.7 2.9 3.8"/></svg></span>
+            <strong>에듀매니저 운영지원</strong>
+            <span>유치원·어린이집 현장 운영을 지원합니다.</span>
+          </li>
+          <li class="ax-3">
+            <span class="ax-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.7 4.6L17.3 10l-4.6 1.4L11 16l-1.7-4.6L4.7 10l4.6-1.4z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg></span>
+            <strong>AI·마케팅 컨설팅</strong>
+            <span>원 운영 지원 — UCAN AI(유캔AI 교육연구소)와 함께합니다.</span>
+          </li>
+        </ul>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#programs">과목별 프로그램 보기</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ 2. 프로그램 — 페이지의 중심 ══
+       구조: 화면 왼쪽 가장자리에 세로 탭 4개(묶음) + 구분선 + '무료 전자책' 탭 1개,
+             그리고 중앙 정렬된 본문(내용 영역).
+       2026-11-30 대표 지시 — 과목이 10개라 왼쪽 메뉴가 너무 많다는 지적으로
+       대표가 보낸 안내장 구성대로 4묶음으로 묶었다.
+         01 의사소통 / 02 수학·창의사고력 / 03 자연·생태·역사·미술 / 04 UCAN AI 연구소
+       · 묶음 안에서는 소분류 제목(.grp-head) 아래에 카드를 놓는다. 카드가 없는 소분류는 그리지 않는다.
+       · 탭은 본문 컨테이너 바깥의 바닥색 여백에 붙은 '날개'다 (본문의 열이 아니다).
+       · 탭을 고르면 아래 내용 영역이 그 묶음으로 바뀐다 (기본 선택: 의사소통).
+       · '무료 전자책'은 과목이 아니므로 탭 맨 아래에 구분선으로 떼어 놓는다.
+       · 선택은 <input type="radio"> + <label> 이라 JavaScript 없이 동작한다.
+       · 묶음 앵커(#g-ucan 등)는 문서 끝 인라인 스크립트가 그 탭을 선택해 준다.
+       · 카드 한 장은 아래 값을 채우면 완성된다.
+           .p-brand  프로그램(브랜드) 이름      data-program
+           .p-desc   한 줄 소개
+           .p-meta   대상 / 구성
+         프로그램을 운영하는 회사 이름과 그 홈페이지 링크는 2026-11-30 지시로 화면에서 뺐다.
+         지금은 이름이 확정 전이라 일부는 "확인 필요" 로 두었다.
+
+       ▶ 영아 프로그램(만 1·2세)은 추후 추가 — 대표 확인 후 넣는다.
+       묶음·소분류를 더하려면 site_data.py 의 GROUPS 만 고치면 된다
+       (탭 radio·label·pane 은 build_html 이 같은 id 규칙으로 만든다: radio id="g-ooo" /
+        label for="g-ooo" / pane id="pane-g-ooo"). -->
+  <section class="sec programs" id="programs">
+    <p class="label">프로그램</p>
+    <h2 class="h2 reveal">과목별 프로그램</h2>
+    <p class="sub reveal">유치원·어린이집에 교재를 납품하는<br>회사의 과목별 프로그램입니다.</p>
+
+    <p class="hint">왼쪽 탭을 누르면 묶음별 프로그램이 보입니다</p>
+
+    <div class="progwrap" id="progwrap">
+      <input class="tab-radio" type="radio" name="p-subject" id="g-comm" checked>
+      <input class="tab-radio" type="radio" name="p-subject" id="g-eng">
+      <input class="tab-radio" type="radio" name="p-subject" id="g-math">
+      <input class="tab-radio" type="radio" name="p-subject" id="g-nature">
+      <input class="tab-radio" type="radio" name="p-subject" id="g-ucan">
+      <input class="tab-radio" type="radio" name="p-subject" id="s-ebooks">
+
+      <!-- 왼쪽 메뉴 — 맨 위 홈(첫 화면으로 이동) + 묶음 탭 4개 + 구분선 + 무료 전자책 -->
+      <nav class="tabs" aria-label="홈 및 프로그램 묶음 메뉴">
+        <a class="tab tab-home" href="#top"><span class="t-ic" aria-hidden="true">↑</span><span class="t-name" aria-hidden="true"><i>홈</i></span><span class="sr-only">맨 위 첫 화면으로 이동</span></a>
+        <span class="tabs-sep" aria-hidden="true"></span>
+        <label class="tab th-comm" for="g-comm"><span class="t-name" aria-hidden="true"><i>한</i><i>글</i><i class="dot">·</i><i>독</i><i>서</i><i class="dot">·</i><i>스</i><i>피</i><i>치</i></span><span class="sr-only">한글·독서·스피치 프로그램 보기</span></label>
+        <label class="tab th-eng" for="g-eng"><span class="t-name" aria-hidden="true"><i>영</i><i>어</i><i class="dot">·</i><i>중</i><i>국</i><i>어</i></span><span class="sr-only">영어·중국어 프로그램 보기</span></label>
+        <label class="tab th-math" for="g-math"><span class="t-name" aria-hidden="true"><i>수</i><i>학</i><i class="dot">·</i><i>창</i><i>의</i></span><span class="sr-only">수학·창의 프로그램 보기</span></label>
+        <label class="tab th-nature" for="g-nature"><span class="t-name" aria-hidden="true"><i>자</i><i>연</i><i class="dot">·</i><i>생</i><i>태</i></span><span class="sr-only">자연·생태 프로그램 보기</span></label>
+        <label class="tab th-ucan" for="g-ucan"><span class="t-name" aria-hidden="true"><i class="lat">AI</i><i class="sp"> </i><i>교</i><i>육</i><i class="sp"> </i><i>연</i><i>구</i><i>소</i></span><span class="sr-only">AI 교육 연구소 소개</span></label>
+
+        <!-- 구분선 — 아래는 묶음이 아니라 무료 전자책 -->
+        <span class="tabs-sep" aria-hidden="true"></span>
+        <label class="tab tab-ebook th-ebook" for="s-ebooks"><span class="t-name" aria-hidden="true"><i>무</i><i>료</i><i class="sp"> </i><i>전</i><i>자</i><i>책</i></span><span class="sr-only">무료 전자책 3권</span></label>
+      </nav>
+
+      <!-- 내용 영역 — 선택한 묶음만 보인다 (묶음마다 파스텔 패널 + 대표 그림) -->
+      <div class="progpane">
+
+        <!-- ── 01 · 한글·독서·스피치 () ── -->
+        <section class="pane" id="pane-g-comm" aria-label="한글·독서·스피치 ">
+          <div class="pane-in th-comm">
+            <div class="picto-band " aria-hidden="true"><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h9a2.5 2.5 0 0 1 2.5 2.5v12.5H7.5A2.5 2.5 0 0 1 5 17V4.5z"/><path d="M8 8.2h6M8 11.6h6"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12.2c0 3.5-3.6 6.3-8 6.3-.9 0-1.7-.1-2.5-.3L5 20.5l1.2-3.2C4.8 15.9 4 14.2 4 12.2 4 8.7 7.6 5.9 12 5.9s8 2.8 8 6.3z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-4.6L16.5 4a1.9 1.9 0 0 1 2.7 0l.8.8a1.9 1.9 0 0 1 0 2.7L8.6 19z"/><path d="M14.6 6.1l3.3 3.3"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.2" r="3"/><path d="M3.6 19.4c0-3 2.4-5.2 5.4-5.2s5.4 2.2 5.4 5.2"/><circle cx="17.3" cy="9.6" r="2.2"/><path d="M15.4 19.4c0-2.1 1.1-3.8 2.8-3.8 1.6 0 2.9 1.7 2.9 3.8"/></svg></span></div>
+            <div class="pane-body">
+              <h3 class="pane-head reveal"><span class="sr-only">묶음 </span>한글·독서·스피치</h3>
+              <div class="groupset">
+
+                <section class="grp sh-rose">
+                  <h4 class="grp-head reveal">한글교육</h4>
+                  <div class="progs">
+          <!-- ▼ 한글·독서·스피치 · 한글교육 · 곰선생 한글 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="한글·독서·스피치" data-sub="한글교육" data-program="곰선생 한글">
+            <h5 class="p-brand">곰선생 한글</h5>
+            <p class="p-desc">놀이와 이야기로 한글을 처음 만나는 유아 한글 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>읽기·쓰기 교재 2단계로 연음·받침 같은 소리 규칙을 낱말에서 문장까지 반복합니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 한글·독서·스피치 · 한글교육 · 토미 한글 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="한글·독서·스피치" data-sub="한글교육" data-program="토미 한글">
+            <h5 class="p-brand">토미 한글</h5>
+            <p class="p-desc">캐릭터와 놀이 활동으로 자모와 글자를 익히는 한글 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>통문자에서 받침까지 3단계를 주제 영상·게임·노래 여섯 가지 활동으로 반복합니다</dd></div>
+            </dl>
+          </article>
+                  </div>
+                </section>
+
+                <section class="grp sh-amber">
+                  <h4 class="grp-head reveal">독서 문해력</h4>
+                  <div class="progs">
+          <!-- ▼ 한글·독서·스피치 · 독서 문해력 · 리틀 사파리 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="한글·독서·스피치" data-sub="독서 문해력" data-program="리틀 사파리">
+            <h5 class="p-brand">리틀 사파리</h5>
+            <p class="p-desc">그림책을 함께 읽고 이야기 나누며 생각을 넓히는 독서 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>그림책을 읽고 이야기 나누며 생각을 키우는 독서 활동으로 진행합니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 한글·독서·스피치 · 독서 문해력 · 말랑말랑 꿀책 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="한글·독서·스피치" data-sub="독서 문해력" data-program="말랑말랑 꿀책">
+            <h5 class="p-brand">말랑말랑 꿀책</h5>
+            <p class="p-desc">짧은 글과 그림으로 글 읽는 즐거움을 익히는 독서 활동</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>짧은 글과 그림을 따라 읽으며 글 읽는 즐거움을 익힙니다</dd></div>
+            </dl>
+          </article>
+                  </div>
+                </section>
+
+                <section class="grp sh-peach">
+                  <h4 class="grp-head reveal">스피치</h4>
+                  <div class="progs">
+          <!-- ▼ 한글·독서·스피치 · 스피치 · 맛있는 스피치 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="한글·독서·스피치" data-sub="스피치" data-program="맛있는 스피치">
+            <h5 class="p-brand">맛있는 스피치</h5>
+            <p class="p-desc">말하기 놀이로 발표력과 표현력을 키우는 유아 스피치 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>기본생활·인성·직업 동화를 스토리텔링과 입체 교구로 함께 하는 3단계 수업입니다</dd></div>
+            </dl>
+          </article>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 02 · 영어·중국어 () ── -->
+        <section class="pane" id="pane-g-eng" aria-label="영어·중국어 ">
+          <div class="pane-in th-eng">
+            <div class="picto-band " aria-hidden="true"><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c2.4 2.3 2.4 13.7 0 16M12 4c-2.4 2.3-2.4 13.7 0 16"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9.4" y="3.4" width="5.2" height="10.2" rx="2.6"/><path d="M6 11.4a6 6 0 0 0 12 0M12 17.4V20M9 20h6"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.4" y="6" width="8" height="12" rx="1.8"/><rect x="12.6" y="6" width="8" height="12" rx="1.8"/><path d="M6 10h3M15 10h3M6 13.4h3M15 13.4h3"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l2.3 5 5.4.6-4 3.6 1.1 5.3L12 15.8l-4.8 2.7 1.1-5.3-4-3.6 5.4-.6z"/></svg></span></div>
+            <div class="pane-body">
+              <h3 class="pane-head reveal"><span class="sr-only">묶음 </span>영어·중국어</h3>
+              <div class="groupset">
+
+                <section class="grp sh-sky">
+                  <h4 class="grp-head reveal">영어 · 내외국인 영어강사 파견</h4>
+                  <div class="progs">
+          <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 코코팡 영어 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="코코팡 영어">
+            <h5 class="p-brand">코코팡 영어</h5>
+            <p class="p-desc">노래와 놀이로 영어 소리에 익숙해지는 유아 영어 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>4~7세</dd></div>
+            <div><dt>내용</dt><dd>교재와 캐릭터 영상으로 배운 표현을 노래·놀이로 반복하고, 이러닝 앱으로 가정까지 이어집니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 리틀 브로드웨이 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="리틀 브로드웨이">
+            <h5 class="p-brand">리틀 브로드웨이</h5>
+            <p class="p-desc">영어 뮤지컬로 말하고 표현하는 참여형 영어 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>6개 작품을 하루 10분씩 주제곡·대사·율동으로 익히고 공연으로 마무리합니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 드림월드 잉글리시 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="드림월드 잉글리시">
+            <h5 class="p-brand">드림월드 잉글리시</h5>
+            <p class="p-desc">단계별 교재로 듣기·말하기를 쌓아 가는 유아 영어 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>4~7세</dd></div>
+            <div><dt>내용</dt><dd>오프닝송과 스토리송, 영어와 한글 두 가지 이야기로 듣기와 말하기를 함께 익힙니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 위잉클래스 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="위잉클래스">
+            <h5 class="p-brand">위잉클래스</h5>
+            <p class="p-desc">미국 원서 교재와 태블릿 앱으로 배우는 5~7세 단계별 영어</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>미국 원서 교재를 읽고 태블릿 학습 앱으로 다시 익히는 Level 1~4 과정입니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 런투스픽 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="런투스픽">
+            <h5 class="p-brand">런투스픽</h5>
+            <p class="p-desc">말하기 중심 활동으로 회화 자신감을 키우는 영어 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>4~7세</dd></div>
+            <div><dt>내용</dt><dd>배운 표현을 입으로 직접 말해 보는 활동으로 수업을 이끕니다</dd></div>
+            </dl>
+          </article>
+                  </div>
+                </section>
+
+                <section class="grp sh-plum">
+                  <h4 class="grp-head reveal">중국어·한자</h4>
+                  <div class="progs">
+          <!-- ▼ 영어·중국어 · 중국어·한자 · 코코팡 중국어 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="영어·중국어" data-sub="중국어·한자" data-program="코코팡 중국어">
+            <h5 class="p-brand">코코팡 중국어</h5>
+            <p class="p-desc">놀이와 노래로 중국어를 처음 접하는 유아 중국어 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>인쇄 교재 없이 디지털 그림과 소리로 챈트를 듣고 따라 말하는 STEP 1~3 수업입니다</dd></div>
+            </dl>
+          </article>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 03 · 수학·창의사고력 () ── -->
+        <section class="pane" id="pane-g-math" aria-label="수학·창의사고력 ">
+          <div class="pane-in th-math">
+            <div class="picto-band " aria-hidden="true"><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M12 9.6v4.8M9.6 12h4.8"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8.2" cy="8.6" r="3.6"/><rect x="13.2" y="5" width="7" height="7" rx="1.6"/><path d="M12 20.2l-3.6-5.2h7.2z"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="12.8" width="7" height="7" rx="1.6"/><rect x="13" y="12.8" width="7" height="7" rx="1.6"/><rect x="8.5" y="4.2" width="7" height="7" rx="1.6"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="6" rx="1.6"/><path d="M7 9v3M11 9v3M15 9v3M19 9v3"/></svg></span></div>
+            <div class="pane-body">
+              <h3 class="pane-head reveal"><span class="sr-only">묶음 </span>수학·창의사고력</h3>
+              <div class="groupset">
+
+                <section class="grp sh-azure">
+                  <h4 class="grp-head reveal">수학</h4>
+                  <div class="progs">
+          <!-- ▼ 수학·창의사고력 · 수학 · 수리수리 곰수리 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="수학·창의사고력" data-sub="수학" data-program="수리수리 곰수리">
+            <h5 class="p-brand">수리수리 곰수리</h5>
+            <p class="p-desc">수와 연산을 놀이로 익히는 유아 수학 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>놀이 활동 안에서 수 세기와 더하기·빼기를 함께 다룹니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 수학·창의사고력 · 수학 · 대치동셈수학 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="수학·창의사고력" data-sub="수학" data-program="대치동셈수학">
+            <h5 class="p-brand">대치동셈수학</h5>
+            <p class="p-desc">사고력 문제로 수 개념을 다지는 단계별 수학 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>10단 블록셈·수카드 교구로 수 세기와 덧셈·뺄셈 원리를 주 1회 수업합니다</dd></div>
+            </dl>
+          </article>
+                  </div>
+                </section>
+
+                <section class="grp sh-amber">
+                  <h4 class="grp-head reveal">창의·사고력</h4>
+                  <div class="progs">
+          <!-- ▼ 수학·창의사고력 · 창의·사고력 · 포디프레임 (4Dframe) — 대상 / 내용 -->
+          <article class="prog reveal" data-group="수학·창의사고력" data-sub="창의·사고력" data-program="포디프레임">
+            <h5 class="p-brand">포디프레임 (4Dframe)</h5>
+            <p class="p-desc">연결봉으로 직접 세우며 수학·과학·예술을 융합하는 창의교구</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>연결봉과 연결발로 평면에서 입체까지 직접 세우며 각도와 구조를 익힙니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 수학·창의사고력 · 창의·사고력 · 유크레아 (UCREA) — 대상 / 내용 -->
+          <article class="prog reveal" data-group="수학·창의사고력" data-sub="창의·사고력" data-program="유크레아">
+            <h5 class="p-brand">유크레아 (UCREA)</h5>
+            <p class="p-desc">이야기와 놀이로 기초·논리·수학적 사고를 키우는 사고력 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>생활주제 동화를 읽고 액티비티북과 플레이키트 게임으로 이어 가는 수업입니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 수학·창의사고력 · 창의·사고력 · 케이언스 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="수학·창의사고력" data-sub="창의·사고력" data-program="케이언스">
+            <h5 class="p-brand">케이언스</h5>
+            <p class="p-desc">실험과 탐구로 과학적 호기심을 키우는 과학 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>실험과 관찰 활동을 중심으로 수업을 꾸립니다</dd></div>
+            </dl>
+          </article>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 04 · 자연·생태·역사·미술 () ── -->
+        <section class="pane" id="pane-g-nature" aria-label="자연·생태·역사·미술 ">
+          <div class="pane-in th-nature">
+            <div class="picto-band " aria-hidden="true"><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19c3-5 7-9 12-11"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.2v-5"/><path d="M7.2 15.2a4.4 4.4 0 0 1 .9-8.8A5 5 0 0 1 17.4 8a4.1 4.1 0 0 1-.5 7.2z"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4a8 8 0 0 0 0 16c1.5 0 2.1-1 2.1-2.1 0-1-.7-2-.7-3 0-1 .8-1.7 2-1.7h2.4A2.2 2.2 0 0 0 20 11C20 7 16.6 4 12 4z"/><circle cx="9" cy="9" r="1"/><circle cx="8.2" cy="12.8" r="1"/><circle cx="12" cy="7.4" r="1"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5"/></svg></span></div>
+            <div class="pane-body">
+              <h3 class="pane-head reveal"><span class="sr-only">묶음 </span>자연·생태·역사·미술</h3>
+              <div class="groupset">
+
+                <section class="grp sh-lime">
+                  <h4 class="grp-head reveal">자연·문화·역사</h4>
+                  <div class="progs">
+          <!-- ▼ 자연·생태·역사·미술 · 자연·문화·역사 · 문화놀이터 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="자연·문화·역사" data-program="문화놀이터">
+            <h5 class="p-brand">문화놀이터</h5>
+            <p class="p-desc">생태·전통·다문화를 놀이로 만나는 만 1~5세 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>만 1~5세</dd></div>
+            <div><dt>내용</dt><dd>생태·전통·다문화를 주제별 활동으로 만나는 수업입니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 자연·생태·역사·미술 · 자연·문화·역사 · 지구별학교 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="자연·문화·역사" data-program="지구별학교">
+            <h5 class="p-brand">지구별학교</h5>
+            <p class="p-desc">자연과 환경을 주제로 계절을 따라가는 생태 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>계절에 따라 자연과 환경을 주제로 활동하는 수업입니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 자연·생태·역사·미술 · 자연·문화·역사 · 세계 여러 나라 여행 프로그램 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="자연·문화·역사" data-program="세계여행-미정">
+            <h5 class="p-brand">세계 여러 나라 여행 프로그램</h5>
+            <p class="p-desc">여러 나라의 문화를 여행하듯 만나는 문화 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>나라별 문화와 생활 모습을 주제로 활동합니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 자연·생태·역사·미술 · 자연·문화·역사 · 우리나라 역사 여행 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="자연·문화·역사" data-program="역사여행-미정">
+            <h5 class="p-brand">우리나라 역사 여행</h5>
+            <p class="p-desc">우리 역사와 전통을 이야기로 따라가는 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>옛사람들의 생활과 전통을 주제로 다룹니다</dd></div>
+            </dl>
+          </article>
+                  </div>
+                </section>
+
+                <section class="grp sh-teal">
+                  <h4 class="grp-head reveal">미술·생태</h4>
+                  <div class="progs">
+          <!-- ▼ 자연·생태·역사·미술 · 미술·생태 · 우드런 (Woodrun) — 대상 / 내용 -->
+          <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="미술·생태" data-program="우드런">
+            <h5 class="p-brand">우드런 (Woodrun)</h5>
+            <p class="p-desc">나무와 가죽으로 실생활 작품을 만드는 5~7세 공예 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>5~7세</dd></div>
+            <div><dt>내용</dt><dd>나무와 가죽을 재단·조립해 캠핑의자·텀블러케이스 같은 생활 작품을 만듭니다</dd></div>
+            </dl>
+          </article>
+          <!-- ▼ 자연·생태·역사·미술 · 미술·생태 · 아틀리에 모아 — 대상 / 내용 -->
+          <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="미술·생태" data-program="아틀리에 모아">
+            <h5 class="p-brand">아틀리에 모아</h5>
+            <p class="p-desc">다양한 재료로 자유롭게 표현하는 유아 미술 프로그램</p>
+            <dl class="p-meta">
+            <div><dt>대상</dt><dd>만 1~5세</dd></div>
+            <div><dt>내용</dt><dd>재료를 골라 스스로 표현하는 창작 활동으로 진행됩니다</dd></div>
+            </dl>
+          </article>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 05 · UCAN AI 연구소 () ── -->
+        <section class="pane" id="pane-g-ucan" aria-label="UCAN AI 연구소 ">
+          <div class="pane-in th-ucan">
+            <div class="picto-band " aria-hidden="true"><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="2.4"/><path d="M10 3.2v3M14 3.2v3M10 17.8v3M14 17.8v3M3.2 10h3M3.2 14h3M17.8 10h3M17.8 14h3"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 4l1.7 4.6L17.3 10l-4.6 1.4L11 16l-1.7-4.6L4.7 10l4.6-1.4z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16"/><rect x="7" y="13" width="3" height="5" rx="1"/><rect x="12" y="9" width="3" height="9" rx="1"/><rect x="17" y="6" width="3" height="12" rx="1"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="8" width="14" height="10" rx="3.2"/><circle cx="9.6" cy="13" r="1.2"/><circle cx="14.4" cy="13" r="1.2"/><path d="M12 8V5.6"/><circle cx="12" cy="4.2" r="1.3"/></svg></span></div>
+            <div class="pane-body">
+              <h3 class="pane-head reveal"><span class="sr-only">묶음 </span>UCAN AI 연구소</h3>
+          <!-- ── UCAN AI 연구소 — 소개 페이지 (카드 목록 아님) ── -->
+          <div class="ucan-top reveal">
+            <p class="ucan-mark">UCAN <em>AI</em></p>
+            <p class="ucan-sub">유캔AI 교육연구소 · 스마트한 AI 원 운영</p>
+            <p class="ucan-lead">AI로 원 운영은 더 스마트하게, 아이들의 배움은 더 깊이 있게.<br>원장님과 선생님의 실제 업무를 바탕으로 맞춤형 AI 실습을 돕습니다.</p>
+            <a class="btn btn-primary ucan-link" href="https://www.ucan.ai.kr" target="_blank" rel="noopener">
+              홈페이지 열기 · www.ucan.ai.kr
+            </a>
+          </div>
+          <div class="ucan-blocks">
+
+            <section class="ub reveal">
+              <div class="ub-head"><span class="ub-no">01</span><h4 class="ub-title">찾아가는 AI 실무교육</h4></div>
+              <div class="ub-g">
+                <p class="ub-g-t">원장님 맞춤형 AI 교육</p>
+                <ul class="ub-list">
+                <li>ChatGPT 등 AI 도구 활용 — 원 운영·행정업무 효율화</li>
+                <li>학부모 상담·소통 문서 작성 — 원아모집 및 홍보 전략 실습</li>
+                </ul>
+              </div>
+              <div class="ub-g">
+                <p class="ub-g-t">교직원·강사 AI 실무교육</p>
+                <ul class="ub-list">
+                <li>수업자료·활동지·교육자료 제작 — 가정통신문·학부모 안내문</li>
+                <li>미리캔버스 등 이미지·영상 제작 — AI로 반복 업무 간편하게 처리</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="ub reveal">
+              <div class="ub-head"><span class="ub-no">02</span><h4 class="ub-title">AI 원 운영 지원</h4></div>
+              <div class="ub-g">
+                <p class="ub-g-t">원아모집·홍보</p>
+                <ul class="ub-list">
+                <li>모집 안내장·설명회 PPT, 홍보 이미지·영상·SNS 콘텐츠</li>
+                <li>입학 안내 웹페이지 및 상담 신청</li>
+                </ul>
+              </div>
+              <div class="ub-g">
+                <p class="ub-g-t">우리 원 AI 비서</p>
+                <ul class="ub-list">
+                <li>반복 공지·행정문서 초안, 회의·행사 준비 및 학부모 소통</li>
+                <li>기관 맞춤형 AI 비서 설정 (웹사이트·교육 웹앱)</li>
+                <li>원 홈페이지·상담 페이지, 교실 활동·교육용 웹앱 지원</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="ub reveal">
+              <div class="ub-head"><span class="ub-no">03</span><h4 class="ub-title">유캔AI 키즈 (기획 중)</h4></div>
+              <p class="ub-note">YOUCAN AI KIDS</p>
+              <div class="ub-g">
+                <p class="ub-g-t">아이들의 상상력과 창의적 표현을 위한 AI 체험형 특별행사</p>
+              </div>
+              <div class="ub-g">
+                <p class="ub-g-t">체험 프로그램 기획 방향</p>
+                <ul class="ub-list">
+                <li>이야기와 그림으로 표현하기 — 생각하고 말하며 참여하는 AI 체험</li>
+                <li>연령에 맞춘 놀이형 활동</li>
+                </ul>
+              </div>
+              <div class="ub-g">
+                <p class="ub-g-t">운영 계획</p>
+                <ul class="ub-list">
+                <li>월별 또는 분기별 특별행사 운영 목표</li>
+                <li>교육기관과 협의하며 기획 중입니다</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- 맨 아래 — 무료 방문 AI 실무교육 -->
+          <div class="ucan-free reveal">
+            <p class="t">무료 방문 AI 실무교육</p>
+            <p class="l">원장님이 고른 실무 과제 함께 해결<br>AI 활용 가이드 제공 · 로뎀나무 EDU 협력</p>
+          </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 무료 전자책 (과목 아님 · 탭 맨 아래 구분선 뒤) ──
+             2026-11-30 대표가 보낸 배포용 PDF 3권 — 표지 썸네일 + 제목 + 한 줄 소개 + 내려받기.
+             PDF·표지는 deploy.py 가 ebooks/ 폴더째 dist/ 에 넣는다. -->
+        <section class="pane pane-ebooks" id="pane-s-ebooks" aria-label="무료 전자책">
+          <div class="pane-in th-ebook">
+            <div class="picto-band " aria-hidden="true"><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h9a2.5 2.5 0 0 1 2.5 2.5v12.5H7.5A2.5 2.5 0 0 1 5 17V4.5z"/><path d="M8 8.2h6M8 11.6h6"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10"/><path d="M7.6 10.2L12 14.6l4.4-4.4"/><path d="M4.5 17.2V19a1.6 1.6 0 0 0 1.6 1.6h11.8A1.6 1.6 0 0 0 19.5 19v-1.8"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l8 4.2-8 4.2-8-4.2z"/><path d="M4 12.4l8 4.2 8-4.2M4 16.6l8 4.2 8-4.2"/></svg></span><span class="picto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l2.3 5 5.4.6-4 3.6 1.1 5.3L12 15.8l-4.8 2.7 1.1-5.3-4-3.6 5.4-.6z"/></svg></span></div>
+            <div class="pane-body">
+              <h3 class="pane-head reveal">원장님을 위한 무료 전자책</h3>
+              <p class="ebook-sub reveal">원장님께 필요한 안내서를 PDF로 무료로 내려받으실 수 있습니다.</p>
+              <div class="ebooks">
+          <!-- ▼ 전자책 01 — 실제 배포본 (표지 · 한 줄 소개 · PDF 내려받기) -->
+          <article class="ebook ebook-live reveal" data-ebook="01">
+            <a class="ecover" href="ebooks/rodem-ebook-01-초등으로-잘-잇는-원장의-설계.pdf" download aria-label="초등으로 잘 잇는 원장의 설계 표지 — PDF 내려받기"><img src="ebooks/표지-01-초등으로-잘-잇는-원장의-설계.jpg" width="620" height="876" alt="초등으로 잘 잇는 원장의 설계 표지"></a>
+            <div class="ebody">
+              <h4 class="e-title">초등으로 잘 잇는 원장의 설계</h4>
+              <p class="e-sub">유치원·어린이집 유·초 이음교육 실전 운영서</p>
+              <p class="e-desc">놀이 속 배움을 초등학교 생활로 이어 주는 원장의 기준과 현장 실천을 담은 안내서</p>
+              <a class="dl" href="ebooks/rodem-ebook-01-초등으로-잘-잇는-원장의-설계.pdf" download>PDF 내려받기 · 5.7MB</a>
+              <p class="e-meta">로뎀나무 EDU · 22쪽</p>
+            </div>
+          </article>
+          <!-- ▼ 전자책 02 — 실제 배포본 (표지 · 한 줄 소개 · PDF 내려받기) -->
+          <article class="ebook ebook-live reveal" data-ebook="02">
+            <a class="ecover" href="ebooks/rodem-ebook-02-IB-STEAM-유아교육-가이드.pdf" download aria-label="원장님을 위한 IB 교육 & STEAM 교육 가이드 표지 — PDF 내려받기"><img src="ebooks/표지-02.jpg" width="620" height="876" alt="원장님을 위한 IB 교육 & STEAM 교육 가이드 표지"></a>
+            <div class="ebody">
+              <h4 class="e-title">원장님을 위한 IB 교육 & STEAM 교육 가이드</h4>
+              <p class="e-sub">질문하는 힘 · 탐구하는 태도 · 손으로 배우는 교육 · 25쪽</p>
+              <p class="e-desc">5~7세 유아교육기관을 위한 세계 교육 흐름과 실천 아이디어</p>
+              <a class="dl" href="ebooks/rodem-ebook-02-IB-STEAM-유아교육-가이드.pdf" download>PDF 내려받기 · 0.8MB</a>
+              <p class="e-meta">로뎀나무 EDU · 25쪽</p>
+            </div>
+          </article>
+          <!-- ▼ 전자책 03 — 실제 배포본 (표지 · 한 줄 소개 · PDF 내려받기) -->
+          <article class="ebook ebook-live reveal" data-ebook="03">
+            <a class="ecover" href="ebooks/rodem-ebook-03-그림책-한권으로-시작하는-IB-PYP-질문수업.pdf" download aria-label="그림책 한 권으로 시작하는 IB PYP 질문수업 표지 — PDF 내려받기"><img src="ebooks/표지-03.jpg" width="620" height="876" alt="그림책 한 권으로 시작하는 IB PYP 질문수업 표지"></a>
+            <div class="ebody">
+              <h4 class="e-title">그림책 한 권으로 시작하는 IB PYP 질문수업</h4>
+              <p class="e-sub">43쪽</p>
+              <p class="e-desc">하브루타식 질문과 대화로 만드는 유아 탐구수업 실전 가이드</p>
+              <a class="dl" href="ebooks/rodem-ebook-03-그림책-한권으로-시작하는-IB-PYP-질문수업.pdf" download>PDF 내려받기 · 3.8MB</a>
+              <p class="e-meta">로뎀나무 EDU · 43쪽</p>
+            </div>
+          </article>
+              </div>
+              <p class="ebook-note">표지를 누르거나 내려받기 버튼을 누르면 PDF로 저장됩니다.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="note reveal">프로그램이 확인된 과목부터 채웠습니다. 남은 과목과 소개 문구는 확인 후 추가합니다.</p>
+
+    <p class="svc-line reveal">교재 납품 · 교구 납품 · 특강 강사 파견 · 월 이벤트 · 행사</p>
+
+    <!-- 04 UCAN AI 연구소 탭으로 가는 안내 (히어로의 세 번째 축과 이어지는 자리) -->
+    <a class="banner reveal" href="#g-ucan">
+      <div>
+        <p class="t">UCAN AI 연구소</p>
+        <p class="s">AI·마케팅 컨설팅 — 찾아가는 AI 실무교육과<br>AI 원 운영 지원을 소개합니다.</p>
+      </div>
+    </a>
+  </section>
+
+  <!-- ══ 3. 한 줄 소개 + 문의 버튼 ══ -->
+  <section class="sec about" id="about">
+    <p class="lede reveal">유치원과 어린이집에 교재를 납품하고<br>특강 강사를 보내는 교육 회사입니다.</p>
+    <p class="lede2 reveal">원장님이 아이와 교육에 더 집중할 수 있도록,<br>교재·교구·특강부터 현장 운영까지 함께합니다.</p>
+    <p class="about-line reveal">전 과목 교재를 한 곳에서 · 특강 강사 파견까지</p>
+  </section>
+
+  <!-- ══ 4. 하단 문의 + 사업자 정보 ══
+       문의는 전화번호 두 개 (2026-11-30 대표 지시 — 010-3471-4062 추가).
+       데스크톱에서는 .c-lead / .c-info 두 단으로 놓인다. -->
+  <footer class="contact" id="contact">
+    <div class="c-lead reveal">
+      <p class="label">상담 문의</p>
+      <h2>교재·교구·특강,<br>편하게 물어보세요</h2>
+
+      <div class="tel-list">
+        <a class="btn btn-white" href="tel:01057334062">전화 상담 010-5733-4062</a>
+        <a class="btn btn-white" href="tel:01034714062">전화 상담 010-3471-4062</a>
+      </div>
+    </div>
+
+    <div class="c-info reveal">
+      <div class="rows">
+        <div class="row">
+          <span class="k">주소</span>
+          <span class="v">경기도 김포시 모담공원로 17</span>
+        </div>
+      </div>
+
+      <!-- 검색 유입용 문구: 지역명 + 주요 서비스 -->
+      <p class="kw">유치원 · 어린이집 교재 납품 · 교구 납품 · 특강 강사 파견</p>
+
+      <!-- 사업자 정보 — 2026-11-30 대표가 확인해 준 등록상 상호·대표자·사업자등록번호를 적는다.
+           페이지 이름은 '로뎀나무EDU' 그대로 두고, 상호만 등록상 이름으로 따로 적는다.
+           모바일 298px 폭에서도 '사업자등록번호'와 번호 사이처럼 항목 안쪽이 아니라
+           항목 사이에서 줄이 바뀌도록 .biz-it 로 묶는다. -->
+      <div class="biz">
+        <p class="biz-line"><strong class="biz-it">로뎀나무EDU</strong> |
+          <span class="biz-it">상호 토브25</span> |
+          <span class="biz-it">대표 김인율</span> |
+          <span class="biz-it">사업자등록번호 109-28-43445</span></p>
+        <p class="biz-line"><span class="biz-it">경기도 김포시 모담공원로 17</span></p>
+      </div>
+      <p class="copy">© 2026 로뎀나무EDU</p>
+    </div>
+  </footer>
+
+</div>
+
+<!-- 과목 앵커(#s-english 등)로 들어왔을 때 그 과목을 선택해 준다.
+     탭 선택 자체는 radio + label 이라 이 스크립트가 없어도 동작한다
+     (그 경우 앵커로 들어와도 기본 선택인 한글이 보인다).
+     이 스크립트는 ① 앵커 처리 ② 긴 탭 줄에서 선택 탭이 보이게 ③ 아래에서
+     탭을 바꿀 때 내용 위치 보정 — 세 가지만 맡는다. -->
+<script>
+(function () {
+  var wrap = document.getElementById("progwrap");
+  if (!wrap) return;
+  var radios = wrap.querySelectorAll(".tab-radio");
+  var tabs = wrap.querySelector(".tabs");
+  var pane = wrap.querySelector(".progpane");
+
+  /* html{scroll-behavior:smooth} 를 잠시 꺼서 즉시 이동시킨다 */
+  function jumpTo(y) {
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = prev;
+  }
+
+  /* 탭 줄이 화면보다 길어 안에서 스크롤될 때, 선택한 탭이 보이게 맞춘다 */
+  function revealTab(input) {
+    if (!tabs) return;
+    var label = tabs.querySelector('label[for="' + input.id + '"]');
+    if (!label || tabs.scrollHeight <= tabs.clientHeight) return;
+    var br = tabs.getBoundingClientRect(), lr = label.getBoundingClientRect();
+    if (lr.top < br.top + 4) tabs.scrollTop += lr.top - br.top - 4;
+    else if (lr.bottom > br.bottom - 4) tabs.scrollTop += lr.bottom - br.bottom + 4;
+  }
+
+  /* 과목 앵커(#s-english 등)로 들어오면 그 과목을 선택하고 프로그램 섹션 위로 */
+  function selectByHash() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var input = document.getElementById(id);
+    if (!input || input.className.indexOf("tab-radio") < 0) return;
+    input.checked = true;
+    revealTab(input);
+    var sec = document.getElementById("programs");
+    jumpTo(sec.getBoundingClientRect().top
+           + (window.pageYOffset || document.documentElement.scrollTop || 0) - 8);
+  }
+
+  /* 탭을 누르면 그 과목 소개 첫 부분으로 바로 이동한다.
+     2026-11-30 01:2x 대표 지시 — "왼쪽 탭을 눌러도 위에 로고·히어로 문구가 반복된다.
+     탭을 누르면 해당하는 과목 소개로 바로 넘어가게 해 달라."
+     → 어디를 보고 있든, 고른 묶음의 내용(pane) 위쪽이 화면 맨 위에 오도록 즉시 이동한다.
+       (히어로를 매번 지나쳐 스크롤하지 않는다. 문서 끝을 넘지 않게만 잘라 준다.) */
+  var TOP_GAP = 10;
+  function paneTopY() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    return pane.getBoundingClientRect().top + y;
+  }
+  function gotoPane() {
+    var root = document.documentElement;
+    var maxY = Math.max(0, (root.scrollHeight || 0) - window.innerHeight);
+    var target = Math.min(Math.max(paneTopY() - TOP_GAP, 0), maxY);
+    jumpTo(target);
+  }
+  function onSwitch() {
+    requestAnimationFrame(gotoPane);
+  }
+
+  for (var i = 0; i < radios.length; i++) {
+    radios[i].addEventListener("change", function () {
+      if (!this.checked) return;
+      revealTab(this);
+      onSwitch();
+    });
+  }
+
+  /* 이미 선택된 탭을 다시 눌러도 그 과목 소개로 이동 (change 가 발생하지 않으므로 click 으로 받는다) */
+  var labels = tabs ? tabs.querySelectorAll("label") : [];
+  for (var j = 0; j < labels.length; j++) {
+    labels[j].addEventListener("click", function () {
+      var forId = this.getAttribute("for") || "";
+      var input = forId ? document.getElementById(forId) : null;
+      /* 홈 버튼은 맨 위로 가는 탭이므로 여기서 처리하지 않는다 */
+      if (!input || input.className.indexOf("tab-radio") < 0) return;
+      requestAnimationFrame(gotoPane);
+    });
+  }
+  window.addEventListener("hashchange", selectByHash);
+  selectByHash();
+})();
+
+/* 스크롤 등장 모션 (2026-11-30 대표 지시)
+   · 기본은 보이는 상태 → 이 스크립트가 없거나 움직임 줄이기가 켜져 있으면 아무 일도 없다.
+   · 스크롤해 들어오면 16px 떠오르며 나타나고(데스크톱 2열 카드는 좌·우), 한 번 보이면 끝.
+   · 첫 화면(이미 보이는 요소)은 기다리지 않고 바로 보이게 한다. */
+(function () {
+  var root = document.documentElement;
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (!items.length) return;
+
+  var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  var pending = [];
+  for (var i = 0; i < items.length; i++) {
+    var r = items[i].getBoundingClientRect();
+    /* 화면 안(또는 display:none 으로 감춰진) 요소는 바로 보이게 */
+    if (r.top < vh * 0.95) items[i].classList.add("is-in");
+    else pending.push(items[i]);
+  }
+  root.classList.add("js-motion");
+  if (!pending.length) return;
+
+  var io = new IntersectionObserver(function (entries) {
+    for (var j = 0; j < entries.length; j++) {
+      if (entries[j].isIntersecting) {
+        entries[j].target.classList.add("is-in");
+        io.unobserve(entries[j].target);
+      }
+    }
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+  for (var k = 0; k < pending.length; k++) io.observe(pending[k]);
+})();
+</script>
+</body>
+</html>
