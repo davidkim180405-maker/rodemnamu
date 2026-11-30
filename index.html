@@ -270,7 +270,22 @@ a{color:inherit;text-decoration:none}
   background:var(--card);border:1px solid rgba(220,211,196,.8);
   border-radius:12px;padding:13px 13px 12px;
 }
+.p-head{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
 .p-brand{font-size:14.5px;font-weight:700;line-height:1.4;letter-spacing:-.015em}
+/* 카드 제목 옆 '자세히 보기' — 프로그램마다 본사 페이지·PDF 로 연결 (2026-11-30 대표 지시) */
+.p-btn{
+  flex:none;display:inline-flex;align-items:center;gap:4px;margin-top:1px;
+  font:inherit;font-size:10.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;
+  white-space:nowrap;text-decoration:none;cursor:pointer;
+  padding:5px 9px;border-radius:999px;
+  border:1px solid var(--s-line,rgba(220,211,196,.9));
+  background:var(--s-bg,rgba(255,255,255,.8));
+  color:var(--s-ink,var(--green));
+}
+.p-btn::after{content:"↗";font-size:9.5px;opacity:.7}
+.p-btn:active{transform:translateY(1px)}
+.p-btn-off{opacity:.45;cursor:default;color:var(--mute);border-color:rgba(220,211,196,.75);background:rgba(255,255,255,.6)}
+.p-btn-off::after{content:""}
 .p-desc{margin-top:7px;font-size:11px;line-height:1.62;color:var(--mute)}
 .p-meta{margin-top:9px;display:grid;gap:3px}
 .p-meta div{display:flex;gap:6px;font-size:11px;line-height:1.6}
@@ -478,6 +493,7 @@ a{color:inherit;text-decoration:none}
   .js-motion .prog.reveal.is-in{transform:none}
   .prog{padding:22px 22px 20px;border-radius:14px}
   .p-brand{font-size:18.5px}
+  .p-btn{font-size:12.5px;padding:6px 11px}
   .p-desc{font-size:13.5px;margin-top:10px;line-height:1.68}
   .p-meta{margin-top:12px;gap:5px}
   .p-meta div{font-size:13px;gap:10px}
@@ -690,7 +706,10 @@ a{color:inherit;text-decoration:none}
                   <div class="progs">
           <!-- ▼ 한글·독서·스피치 · 한글교육 · 곰선생 한글 — 대상 / 내용 -->
           <article class="prog reveal" data-group="한글·독서·스피치" data-sub="한글교육" data-program="곰선생 한글">
-            <h5 class="p-brand">곰선생 한글</h5>
+            <div class="p-head">
+              <h5 class="p-brand">곰선생 한글</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">놀이와 이야기로 한글을 처음 만나는 유아 한글 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -699,7 +718,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 한글·독서·스피치 · 한글교육 · 토미 한글 — 대상 / 내용 -->
           <article class="prog reveal" data-group="한글·독서·스피치" data-sub="한글교육" data-program="토미 한글">
-            <h5 class="p-brand">토미 한글</h5>
+            <div class="p-head">
+              <h5 class="p-brand">토미 한글</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">캐릭터와 놀이 활동으로 자모와 글자를 익히는 한글 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -714,7 +736,10 @@ a{color:inherit;text-decoration:none}
                   <div class="progs">
           <!-- ▼ 한글·독서·스피치 · 독서 문해력 · 리틀 사파리 — 대상 / 내용 -->
           <article class="prog reveal" data-group="한글·독서·스피치" data-sub="독서 문해력" data-program="리틀 사파리">
-            <h5 class="p-brand">리틀 사파리</h5>
+            <div class="p-head">
+              <h5 class="p-brand">리틀 사파리</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">그림책을 함께 읽고 이야기 나누며 생각을 넓히는 독서 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -723,7 +748,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 한글·독서·스피치 · 독서 문해력 · 말랑말랑 꿀책 — 대상 / 내용 -->
           <article class="prog reveal" data-group="한글·독서·스피치" data-sub="독서 문해력" data-program="말랑말랑 꿀책">
-            <h5 class="p-brand">말랑말랑 꿀책</h5>
+            <div class="p-head">
+              <h5 class="p-brand">말랑말랑 꿀책</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">짧은 글과 그림으로 글 읽는 즐거움을 익히는 독서 활동</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -738,7 +766,10 @@ a{color:inherit;text-decoration:none}
                   <div class="progs">
           <!-- ▼ 한글·독서·스피치 · 스피치 · 맛있는 스피치 — 대상 / 내용 -->
           <article class="prog reveal" data-group="한글·독서·스피치" data-sub="스피치" data-program="맛있는 스피치">
-            <h5 class="p-brand">맛있는 스피치</h5>
+            <div class="p-head">
+              <h5 class="p-brand">맛있는 스피치</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">말하기 놀이로 발표력과 표현력을 키우는 유아 스피치 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -765,7 +796,10 @@ a{color:inherit;text-decoration:none}
                   <div class="progs">
           <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 코코팡 영어 — 대상 / 내용 -->
           <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="코코팡 영어">
-            <h5 class="p-brand">코코팡 영어</h5>
+            <div class="p-head">
+              <h5 class="p-brand">코코팡 영어</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">노래와 놀이로 영어 소리에 익숙해지는 유아 영어 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>4~7세</dd></div>
@@ -774,7 +808,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 리틀 브로드웨이 — 대상 / 내용 -->
           <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="리틀 브로드웨이">
-            <h5 class="p-brand">리틀 브로드웨이</h5>
+            <div class="p-head">
+              <h5 class="p-brand">리틀 브로드웨이</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">영어 뮤지컬로 말하고 표현하는 참여형 영어 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -783,7 +820,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 드림월드 잉글리시 — 대상 / 내용 -->
           <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="드림월드 잉글리시">
-            <h5 class="p-brand">드림월드 잉글리시</h5>
+            <div class="p-head">
+              <h5 class="p-brand">드림월드 잉글리시</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">단계별 교재로 듣기·말하기를 쌓아 가는 유아 영어 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>4~7세</dd></div>
@@ -792,7 +832,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 위잉클래스 — 대상 / 내용 -->
           <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="위잉클래스">
-            <h5 class="p-brand">위잉클래스</h5>
+            <div class="p-head">
+              <h5 class="p-brand">위잉클래스</h5>
+              <a class="p-btn" href="https://ltr.co.kr/category/level-1/3166/" target="_blank" rel="noopener">자세히 보기</a>
+            </div>
             <p class="p-desc">미국 원서 교재와 태블릿 앱으로 배우는 5~7세 단계별 영어</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -801,7 +844,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 영어·중국어 · 영어 · 내외국인 영어강사 파견 · 런투스픽 — 대상 / 내용 -->
           <article class="prog reveal" data-group="영어·중국어" data-sub="영어 · 내외국인 영어강사 파견" data-program="런투스픽">
-            <h5 class="p-brand">런투스픽</h5>
+            <div class="p-head">
+              <h5 class="p-brand">런투스픽</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">말하기 중심 활동으로 회화 자신감을 키우는 영어 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>4~7세</dd></div>
@@ -816,7 +862,10 @@ a{color:inherit;text-decoration:none}
                   <div class="progs">
           <!-- ▼ 영어·중국어 · 중국어·한자 · 코코팡 중국어 — 대상 / 내용 -->
           <article class="prog reveal" data-group="영어·중국어" data-sub="중국어·한자" data-program="코코팡 중국어">
-            <h5 class="p-brand">코코팡 중국어</h5>
+            <div class="p-head">
+              <h5 class="p-brand">코코팡 중국어</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">놀이와 노래로 중국어를 처음 접하는 유아 중국어 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -843,7 +892,10 @@ a{color:inherit;text-decoration:none}
                   <div class="progs">
           <!-- ▼ 수학·창의사고력 · 수학 · 수리수리 곰수리 — 대상 / 내용 -->
           <article class="prog reveal" data-group="수학·창의사고력" data-sub="수학" data-program="수리수리 곰수리">
-            <h5 class="p-brand">수리수리 곰수리</h5>
+            <div class="p-head">
+              <h5 class="p-brand">수리수리 곰수리</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">수와 연산을 놀이로 익히는 유아 수학 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -852,7 +904,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 수학·창의사고력 · 수학 · 대치동셈수학 — 대상 / 내용 -->
           <article class="prog reveal" data-group="수학·창의사고력" data-sub="수학" data-program="대치동셈수학">
-            <h5 class="p-brand">대치동셈수학</h5>
+            <div class="p-head">
+              <h5 class="p-brand">대치동셈수학</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">사고력 문제로 수 개념을 다지는 단계별 수학 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -867,7 +922,10 @@ a{color:inherit;text-decoration:none}
                   <div class="progs">
           <!-- ▼ 수학·창의사고력 · 창의·사고력 · 포디프레임 (4Dframe) — 대상 / 내용 -->
           <article class="prog reveal" data-group="수학·창의사고력" data-sub="창의·사고력" data-program="포디프레임">
-            <h5 class="p-brand">포디프레임 (4Dframe)</h5>
+            <div class="p-head">
+              <h5 class="p-brand">포디프레임 (4Dframe)</h5>
+              <a class="p-btn" href="https://4dframe.com" target="_blank" rel="noopener">자세히 보기</a>
+            </div>
             <p class="p-desc">연결봉으로 직접 세우며 수학·과학·예술을 융합하는 창의교구</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -876,7 +934,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 수학·창의사고력 · 창의·사고력 · 유크레아 (UCREA) — 대상 / 내용 -->
           <article class="prog reveal" data-group="수학·창의사고력" data-sub="창의·사고력" data-program="유크레아">
-            <h5 class="p-brand">유크레아 (UCREA)</h5>
+            <div class="p-head">
+              <h5 class="p-brand">유크레아 (UCREA)</h5>
+              <a class="p-btn" href="http://www.cmsedu.co.kr" target="_blank" rel="noopener">자세히 보기</a>
+            </div>
             <p class="p-desc">이야기와 놀이로 기초·논리·수학적 사고를 키우는 사고력 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -885,7 +946,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 수학·창의사고력 · 창의·사고력 · K-SCIENCE(케이언스) — 대상 / 내용 -->
           <article class="prog reveal" data-group="수학·창의사고력" data-sub="창의·사고력" data-program="케이언스">
-            <h5 class="p-brand">K-SCIENCE(케이언스)</h5>
+            <div class="p-head">
+              <h5 class="p-brand">K-SCIENCE(케이언스)</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">실험과 탐구로 과학적 호기심을 키우는 과학 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -912,7 +976,10 @@ a{color:inherit;text-decoration:none}
                   <div class="progs">
           <!-- ▼ 자연·생태·역사·미술 · 자연·문화·역사 · 문화놀이터 — 대상 / 내용 -->
           <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="자연·문화·역사" data-program="문화놀이터">
-            <h5 class="p-brand">문화놀이터</h5>
+            <div class="p-head">
+              <h5 class="p-brand">문화놀이터</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">생태·전통·다문화를 놀이로 만나는 만 1~5세 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>만 1~5세</dd></div>
@@ -921,7 +988,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 자연·생태·역사·미술 · 자연·문화·역사 · 지구별학교 — 대상 / 내용 -->
           <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="자연·문화·역사" data-program="지구별학교">
-            <h5 class="p-brand">지구별학교</h5>
+            <div class="p-head">
+              <h5 class="p-brand">지구별학교</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">자연과 환경을 주제로 계절을 따라가는 생태 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -930,7 +1000,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 자연·생태·역사·미술 · 자연·문화·역사 · 리틀 헬메스(세계 여러 나라) — 대상 / 내용 -->
           <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="자연·문화·역사" data-program="세계여행-미정">
-            <h5 class="p-brand">리틀 헬메스(세계 여러 나라)</h5>
+            <div class="p-head">
+              <h5 class="p-brand">리틀 헬메스(세계 여러 나라)</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">여러 나라의 문화를 여행하듯 만나는 문화 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -939,7 +1012,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 자연·생태·역사·미술 · 자연·문화·역사 · 제잘제잘 역사 여행 — 대상 / 내용 -->
           <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="자연·문화·역사" data-program="역사여행-미정">
-            <h5 class="p-brand">제잘제잘 역사 여행</h5>
+            <div class="p-head">
+              <h5 class="p-brand">제잘제잘 역사 여행</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">우리 역사와 전통을 이야기로 따라가는 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -954,7 +1030,10 @@ a{color:inherit;text-decoration:none}
                   <div class="progs">
           <!-- ▼ 자연·생태·역사·미술 · 미술·생태 · 우드런 (Woodrun) — 대상 / 내용 -->
           <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="미술·생태" data-program="우드런">
-            <h5 class="p-brand">우드런 (Woodrun)</h5>
+            <div class="p-head">
+              <h5 class="p-brand">우드런 (Woodrun)</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">나무와 가죽으로 실생활 작품을 만드는 5~7세 공예 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>5~7세</dd></div>
@@ -963,7 +1042,10 @@ a{color:inherit;text-decoration:none}
           </article>
           <!-- ▼ 자연·생태·역사·미술 · 미술·생태 · 아틀리에 모아 — 대상 / 내용 -->
           <article class="prog reveal" data-group="자연·생태·역사·미술" data-sub="미술·생태" data-program="아틀리에 모아">
-            <h5 class="p-brand">아틀리에 모아</h5>
+            <div class="p-head">
+              <h5 class="p-brand">아틀리에 모아</h5>
+              <button class="p-btn p-btn-off" type="button" disabled aria-disabled="true" title="자료 준비 중">자세히 보기</button>
+            </div>
             <p class="p-desc">다양한 재료로 자유롭게 표현하는 유아 미술 프로그램</p>
             <dl class="p-meta">
             <div><dt>대상</dt><dd>만 1~5세</dd></div>
