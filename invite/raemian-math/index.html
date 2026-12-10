@@ -272,6 +272,14 @@
     font-size:15px;letter-spacing:-.3px;color:#333a55;margin:0 0 4px;
   }
   .addr b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px;}
+  .addr-note{
+    display:flex;gap:7px;align-items:flex-start;
+    margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--muted);letter-spacing:-.2px;
+  }
+  .addr-note::before{
+    content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;
+    background:var(--blue);margin-top:7px;
+  }
   .maplinks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
   .maplinks a{
     display:flex;flex-direction:column;align-items:center;gap:5px;
@@ -457,7 +465,10 @@
   <section>
     <h2 class="sec-title"><span class="num">4</span>오시는 길</h2>
     <div class="card">
-      <p class="addr"><b>시립운양래미안어린이집</b>경기 김포시 김포한강11로 227</p>
+      <p class="addr"><b>시립운양래미안어린이집</b>경기 김포시 김포한강11로 227<br><span style="font-size:13.5px;color:var(--muted);">풍경마을 래미안 한강2차 단지 내</span></p>
+      <p class="addr-note">
+        <span>김포골드라인 <b style="color:#333a55;">운양역 1번 출구</b>에서 도보 약 18분(1.1km)</span>
+      </p>
       <div class="maplinks">
         <a href="https://place.map.kakao.com/356518351" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
