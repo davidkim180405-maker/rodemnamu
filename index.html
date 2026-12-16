@@ -300,7 +300,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
 .uf-t{font-size:13.5px;font-weight:700;letter-spacing:-.025em;color:#B9603F}
 .uf-l{margin-top:5px;font-size:11px;line-height:1.7;color:var(--muted)}
 
-/* ── 무료 자료 (2026-12-16 — 목록·설명은 공개, 받기/열기 버튼에서만 비밀번호 확인) ── */
+/* ── 무료 자료 (2026-12-16 — 전부 잠금 없이 공개) ── */
 .share-note-top{
   margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   background:#fff;border:1px solid #F0EEE4;border-radius:14px;padding:7px 11px;box-shadow:var(--shadow);
@@ -321,7 +321,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
 /* ── 무료 자료 3분류 — 가로 스와이프 카드 줄(레일) ──
    2026-12-16 대표: "원 운영 지원 → 학습용 웹앱 → 전자책 순서로, 오른쪽으로 스크롤해서
    옆으로 보이게, 한눈에 많은 자료가 있다는 게 보이게, 3가지 종류가 한 페이지에 다 보이게."
-   · 목록(제목·설명·표지)은 공개 — 받기/열기 버튼에서만 비밀번호를 확인한다.
+   · 목록·버튼 모두 공개 — 버튼을 누르면 목적지로 바로 간다(지금은 모든 자료 공개).
    · 분류마다 카드 한 줄 높이로 압축하고, 넘치는 카드는 좌우 스와이프(scroll-snap)로 본다.
    · 줄 끝 「더보기」 카드 → 같은 페이지 안의 분류별 상세(#shareDetail)로 오간다. */
 .pane-ebooks .panel-hd{padding:9px 14px 8px;border-radius:20px}
@@ -473,7 +473,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
 .share-foot-note{margin-top:7px;font-size:9.5px;line-height:1.6;color:var(--muted-2);text-align:center}
 .share-foot-note a{color:var(--sage);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
-/* 비밀번호 확인 모달 */
+/* 잠금 확인 모달 — 잠긴 자료가 있을 때만 페이지에 들어간다 */
 .share-modal{
   position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;
   background:rgba(36,42,32,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
@@ -836,7 +836,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
     <a class="cinema reveal" href="#s-ebooks" data-jump="s-ebooks">
       <span class="cinema-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4.2" width="18" height="15.6" rx="3.2"/><path d="M7.6 4.2v15.6M16.4 4.2v15.6M3 9.4h4.6M3 14.6h4.6M16.4 9.4H21M16.4 14.6H21"/><path d="M10.6 9.1l3.9 2.9-3.9 2.9z" fill="currentColor" stroke="none"/></svg></span>
       <span class="cinema-tx">
-        <span class="cinema-tag">무료 나눔 · 비밀번호로 이용</span>
+        <span class="cinema-tag">무료 나눔</span>
         <span class="cinema-t" id="cinemaTitle">우리반 작은 영화관</span>
         <span class="cinema-d">사진 몇 장과 아이들 이름만 넣으면 10분 만에 완성되는 유치원·어린이집 교실 상영회 <span class="cinema-sub">(졸업·수료식 / 재롱잔치 / 1년 성장 기록)</span></span>
       </span>
@@ -878,7 +878,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
 
       <!-- 구분선 — 아래는 묶음이 아니라 무료 자료 -->
       <span class="tabs-sep" aria-hidden="true"></span>
-      <label class="tab tab-ebook th-ebook" for="s-ebooks"><span class="t-name" aria-hidden="true"><i>무</i><i>료</i><i class="sp"> </i><i>자</i><i>료</i></span><span class="sr-only">무료 자료 — 비밀번호로 여는 자료</span></label>
+      <label class="tab tab-ebook th-ebook" for="s-ebooks"><span class="t-name" aria-hidden="true"><i>무</i><i>료</i><i class="sp"> </i><i>자</i><i>료</i></span><span class="sr-only">무료 자료 보기</span></label>
     </nav>
 
     <!-- 내용 영역 — 선택한 묶음만 보인다 (묶음마다 파스텔 머리 + 픽토그램) -->
@@ -1329,8 +1329,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
             <div class="picto" aria-hidden="true"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h9a2.5 2.5 0 0 1 2.5 2.5v12.5H7.5A2.5 2.5 0 0 1 5 17V4.5z"/><path d="M8 8.2h6M8 11.6h6"/></svg></span><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10"/><path d="M7.6 10.2L12 14.6l4.4-4.4"/><path d="M4.5 17.2V19a1.6 1.6 0 0 0 1.6 1.6h11.8A1.6 1.6 0 0 0 19.5 19v-1.8"/></svg></span><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l8 4.2-8 4.2-8-4.2z"/><path d="M4 12.4l8 4.2 8-4.2M4 16.6l8 4.2 8-4.2"/></svg></span><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l2.3 5 5.4.6-4 3.6 1.1 5.3L12 15.8l-4.8 2.7 1.1-5.3-4-3.6 5.4-.6z"/></svg></span></div>
         </div>
         <div class="share-note-top">
-          <p><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><circle cx="12" cy="15.5" r="1.3"/></svg></span><span>목록은 누구나 볼 수 있어요. <b>자료를 받거나 열 때만</b> 문자로 받으신 비밀번호를 넣어 주세요.</span></p>
-          <button class="share-state" id="shareState" type="button" hidden aria-label="다시 잠그기"><span class="dot" aria-hidden="true"></span>잠그기</button>
+<p><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 4v10"/><path d="M7.6 10.2L12 14.6l4.4-4.4"/><path d="M4.5 17.2V19a1.6 1.6 0 0 0 1.6 1.6h11.8A1.6 1.6 0 0 0 19.5 19v-1.8"/></svg></span><span>원하시는 자료를 누르면 <b>바로 받거나 열 수 있어요.</b> 모두 무료로 나눠 드립니다.</span></p>
         </div>
         <div class="share-cats" id="shareCats">
           <section class="scat sc-lavender" data-cat="support" aria-labelledby="sc-support">
@@ -1355,8 +1354,8 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">원 이름·로고·대표 색·상담 시간·날짜만 넣으면 원 전용 학부모 예약 링크와 교사 현황표가 바로 만들어집니다. 링크는 새 창으로 열리고, 동시 접속 중복 예약을 막아 주며 재원생·신규 상담을 구분하고 인쇄용 현황표도 지원합니다.</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="support-0-0" data-need="「2027 학부모 상담 예약」 바로 열기" aria-haspopup="dialog">바로 열기 <span class="ar" aria-hidden="true">↗</span></button>
-                  <button type="button" class="sc-go is-soft" data-open="support-0-1" data-need="「2027 학부모 상담 예약」 예시 예약 화면 보기" aria-haspopup="dialog">예시 예약 화면 보기 <span class="ar" aria-hidden="true">↗</span></button>
+                  <a class="sc-go" href="https://parent-consult.pages.dev" target="_blank" rel="noopener noreferrer">바로 열기 <span class="ar" aria-hidden="true">↗</span></a>
+                  <a class="sc-go is-soft" href="https://parent-consult.pages.dev/b/cde4bf3ac9fb" target="_blank" rel="noopener noreferrer">예시 예약 화면 보기 <span class="ar" aria-hidden="true">↗</span></a>
                 </div>
                 <p class="sc-note">예약이 서버에 저장되는 웹앱이라 링크로 사용합니다.</p>
               </article>
@@ -1391,8 +1390,8 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">사진 몇 장과 아이들 이름만 넣으면 10분 만에 완성되는 유치원·어린이집 교실 상영회<br>(졸업·수료식 / 재롱잔치 / 1년 성장 기록)</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="app-0-0" data-need="「우리반 작은 영화관」 웹에서 바로 열기" aria-haspopup="dialog">웹에서 바로 열기 <span class="ar" aria-hidden="true">↗</span></button>
-                  <button type="button" class="sc-go is-soft" data-open="app-0-1" data-need="「우리반 작은 영화관」 파일로 내려받기 (오프라인용)" data-filename="우리반-작은-영화관.html" aria-haspopup="dialog">파일로 내려받기 (오프라인용) <span class="ar" aria-hidden="true">↓</span></button>
+                  <a class="sc-go" href="cinema/" target="_blank" rel="noopener noreferrer">웹에서 바로 열기 <span class="ar" aria-hidden="true">↗</span></a>
+                  <a class="sc-go is-soft" href="share/files/cinema-69220fa31532c075.html" download="우리반-작은-영화관.html">파일로 내려받기 (오프라인용) <span class="ar" aria-hidden="true">↓</span></a>
                 </div>
                 <p class="sc-note">내려받은 파일은 그때그때 최신으로 다시 받아 주세요.</p>
               </article>
@@ -1427,7 +1426,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">유치원·어린이집 유·초 이음교육 실전 운영서<br>22쪽 PDF · 5.7MB</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="ebook-0-0" data-need="「초등으로 잘 잇는 원장의 설계」 PDF 받기" data-filename="초등으로 잘 잇는 원장의 설계.pdf" aria-haspopup="dialog">PDF 받기 <span class="ar" aria-hidden="true">↓</span></button>
+                  <a class="sc-go" href="ebooks/r-aa880729b91aeb42.pdf" download="초등으로 잘 잇는 원장의 설계.pdf">PDF 받기 <span class="ar" aria-hidden="true">↓</span></a>
                 </div>
               </article>
               <article class="sc-card">
@@ -1437,7 +1436,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">질문하는 힘 · 탐구하는 태도 · 손으로 배우는 교육<br>25쪽 PDF · 0.8MB</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="ebook-1-0" data-need="「원장님을 위한 IB 교육 &amp; STEAM 교육 가이드」 PDF 받기" data-filename="원장님을 위한 IB 교육 &amp; STEAM 교육 가이드.pdf" aria-haspopup="dialog">PDF 받기 <span class="ar" aria-hidden="true">↓</span></button>
+                  <a class="sc-go" href="ebooks/r-23158fc1954c71aa.pdf" download="원장님을 위한 IB 교육 &amp; STEAM 교육 가이드.pdf">PDF 받기 <span class="ar" aria-hidden="true">↓</span></a>
                 </div>
               </article>
               <article class="sc-card">
@@ -1447,7 +1446,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">하브루타식 질문과 대화로 만드는 유아 탐구수업 실전 가이드<br>43쪽 PDF · 3.8MB</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="ebook-2-0" data-need="「그림책 한 권으로 시작하는 IB PYP 질문수업」 PDF 받기" data-filename="그림책 한 권으로 시작하는 IB PYP 질문수업.pdf" aria-haspopup="dialog">PDF 받기 <span class="ar" aria-hidden="true">↓</span></button>
+                  <a class="sc-go" href="ebooks/r-a613f49ef171a18e.pdf" download="그림책 한 권으로 시작하는 IB PYP 질문수업.pdf">PDF 받기 <span class="ar" aria-hidden="true">↓</span></a>
                 </div>
               </article>
                 <button type="button" class="sc-more" data-more="ebook" aria-label="전자책 자료 더보기 — 전체 3권">
@@ -1481,8 +1480,8 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">원 이름·로고·대표 색·상담 시간·날짜만 넣으면 원 전용 학부모 예약 링크와 교사 현황표가 바로 만들어집니다. 링크는 새 창으로 열리고, 동시 접속 중복 예약을 막아 주며 재원생·신규 상담을 구분하고 인쇄용 현황표도 지원합니다.</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="support-0-0" data-need="「2027 학부모 상담 예약」 바로 열기" aria-haspopup="dialog">바로 열기 <span class="ar" aria-hidden="true">↗</span></button>
-                  <button type="button" class="sc-go is-soft" data-open="support-0-1" data-need="「2027 학부모 상담 예약」 예시 예약 화면 보기" aria-haspopup="dialog">예시 예약 화면 보기 <span class="ar" aria-hidden="true">↗</span></button>
+                  <a class="sc-go" href="https://parent-consult.pages.dev" target="_blank" rel="noopener noreferrer">바로 열기 <span class="ar" aria-hidden="true">↗</span></a>
+                  <a class="sc-go is-soft" href="https://parent-consult.pages.dev/b/cde4bf3ac9fb" target="_blank" rel="noopener noreferrer">예시 예약 화면 보기 <span class="ar" aria-hidden="true">↗</span></a>
                 </div>
                 <p class="sc-note">예약이 서버에 저장되는 웹앱이라 링크로 사용합니다.</p>
               </article>
@@ -1506,8 +1505,8 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">사진 몇 장과 아이들 이름만 넣으면 10분 만에 완성되는 유치원·어린이집 교실 상영회<br>(졸업·수료식 / 재롱잔치 / 1년 성장 기록)</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="app-0-0" data-need="「우리반 작은 영화관」 웹에서 바로 열기" aria-haspopup="dialog">웹에서 바로 열기 <span class="ar" aria-hidden="true">↗</span></button>
-                  <button type="button" class="sc-go is-soft" data-open="app-0-1" data-need="「우리반 작은 영화관」 파일로 내려받기 (오프라인용)" data-filename="우리반-작은-영화관.html" aria-haspopup="dialog">파일로 내려받기 (오프라인용) <span class="ar" aria-hidden="true">↓</span></button>
+                  <a class="sc-go" href="cinema/" target="_blank" rel="noopener noreferrer">웹에서 바로 열기 <span class="ar" aria-hidden="true">↗</span></a>
+                  <a class="sc-go is-soft" href="share/files/cinema-69220fa31532c075.html" download="우리반-작은-영화관.html">파일로 내려받기 (오프라인용) <span class="ar" aria-hidden="true">↓</span></a>
                 </div>
                 <p class="sc-note">내려받은 파일은 그때그때 최신으로 다시 받아 주세요.</p>
               </article>
@@ -1531,7 +1530,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">유치원·어린이집 유·초 이음교육 실전 운영서<br>22쪽 PDF · 5.7MB</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="ebook-0-0" data-need="「초등으로 잘 잇는 원장의 설계」 PDF 받기" data-filename="초등으로 잘 잇는 원장의 설계.pdf" aria-haspopup="dialog">PDF 받기 <span class="ar" aria-hidden="true">↓</span></button>
+                  <a class="sc-go" href="ebooks/r-aa880729b91aeb42.pdf" download="초등으로 잘 잇는 원장의 설계.pdf">PDF 받기 <span class="ar" aria-hidden="true">↓</span></a>
                 </div>
               </article>
               <article class="sc-card">
@@ -1541,7 +1540,7 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">질문하는 힘 · 탐구하는 태도 · 손으로 배우는 교육<br>25쪽 PDF · 0.8MB</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="ebook-1-0" data-need="「원장님을 위한 IB 교육 &amp; STEAM 교육 가이드」 PDF 받기" data-filename="원장님을 위한 IB 교육 &amp; STEAM 교육 가이드.pdf" aria-haspopup="dialog">PDF 받기 <span class="ar" aria-hidden="true">↓</span></button>
+                  <a class="sc-go" href="ebooks/r-23158fc1954c71aa.pdf" download="원장님을 위한 IB 교육 &amp; STEAM 교육 가이드.pdf">PDF 받기 <span class="ar" aria-hidden="true">↓</span></a>
                 </div>
               </article>
               <article class="sc-card">
@@ -1551,15 +1550,14 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
                 </div>
                 <p class="sc-desc2">하브루타식 질문과 대화로 만드는 유아 탐구수업 실전 가이드<br>43쪽 PDF · 3.8MB</p>
                 <div class="sc-foot">
-                  <button type="button" class="sc-go" data-open="ebook-2-0" data-need="「그림책 한 권으로 시작하는 IB PYP 질문수업」 PDF 받기" data-filename="그림책 한 권으로 시작하는 IB PYP 질문수업.pdf" aria-haspopup="dialog">PDF 받기 <span class="ar" aria-hidden="true">↓</span></button>
+                  <a class="sc-go" href="ebooks/r-a613f49ef171a18e.pdf" download="그림책 한 권으로 시작하는 IB PYP 질문수업.pdf">PDF 받기 <span class="ar" aria-hidden="true">↓</span></a>
                 </div>
               </article>
               </div>
             </section>
         </div>
-        <p class="share-foot-note">자료는 로뎀나무EDU에서 무료로 나눕니다. 비밀번호가 없거나 잊으셨나요? <a href="https://qr.kakao.com/talk/1jgT_81.9kFPM0onQvUVxIa7DQw-" target="_blank" rel="noopener noreferrer">카톡으로 문의하기</a></p>
-        <!-- 카드 버튼의 목적지(링크·파일 경로) 암호문 — 비밀번호로 풀었을 때만 꺼내 쓴다 -->
-        <script id="shareVault" type="application/json">{"v":1,"iter":210000,"aad":"rodem-share-v1","salt":"jcAngcVfyZMJsKkuj9Q6wQ==","iv":"T7n05K36SBN42NvC","ct":"Ay0NCf+LbR9/MQR3WJUY4cWQO6PYLsHSqwkPZEslYyxjDn9kUREPX2XA0NtGxeBmXRediGfZNay8OKsGGPmr9wrQirfqsT6QZvS9kHOnhzX/izpNqJ7zNHQRJgzm5F4YFwemuQZSqovdW1RgxwAYDvpK+luOVlrMbCpplvyqM4aBXkfyyM7DmYVNe+YD1sXlKelqYqa+6NxbFR5Qxi3GNG97zAUKaYhSUTkGpatxkqgdymfDR34/ktP23SpATcfc6WI14FcJ2t8GB0PLEPvh1U0MCSkMGkfWkp7cGH+bWlvBFdyLOzGjoPxmw1y7JgQeitzhloRr8qIXzzfyVgQ1UqssmK1mwfOg4KAm5pq/8Q5Aae/iOt/Lg3h9VsPKs2+ej5z+0d8zSH35wnSyCDbJx/DG0zsD9NFbwy5+/iw7XfGlNieSyZ9vFqC4wr7Tv2GtCMxY3p/BlKA6a8e+Xe2t4eZ2OWmJNPbLCWnAYlIoc6hlsqF+ORHoEM3PTBUM1B/2IMWNfJI1f/Xden8ZRfVywg/yY0sDLDk5O5p5VTP7iFJXClpEfPBJeJvrDWv5D/dRZhXBndQmpStnaOZt3RsJrU98kFhJHnPArLTGVXfsvPiQIwFZQ+CgBnXAtCfHQPMqXvCUDA2HIA=="}</script>
+        <p class="share-foot-note">자료는 로뎀나무EDU에서 무료로 나눕니다. 궁금한 점은 <a href="https://qr.kakao.com/talk/1jgT_81.9kFPM0onQvUVxIa7DQw-" target="_blank" rel="noopener noreferrer">카톡으로 문의하기</a></p>
+
       </article>
     </div>
   </div>
@@ -1745,226 +1743,10 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
 })();
 </script>
 
-<!-- ── 무료 자료: 카드의 받기/열기 버튼을 누를 때만 뜨는 비밀번호 확인 창 ── -->
-<div class="share-modal" id="shareModal" hidden>
-  <div class="sm-card" id="smCard" role="dialog" aria-modal="true" aria-labelledby="smTitle" aria-describedby="smTarget">
-    <button class="sm-close" id="smClose" type="button" aria-label="닫기">✕</button>
-    <span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><circle cx="12" cy="15.5" r="1.3"/></svg></span>
-    <h2 class="sm-title" id="smTitle">비밀번호 확인</h2>
-    <p class="sm-target" id="smTarget"></p>
-    <form class="sm-form" id="smForm" novalidate autocomplete="off">
-      <label class="sr-only" for="smPw">비밀번호</label>
-      <div class="sm-row">
-        <input class="sm-pw" id="smPw" type="password" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="문자로 받은 비밀번호" aria-describedby="smHint smErr">
-        <button class="sm-btn" id="smBtn" type="submit">확인</button>
-      </div>
-      <p class="sm-hint" id="smHint">영문 대소문자 구분 없이 입력하셔도 됩니다.</p>
-      <p class="sm-err" id="smErr" role="alert" aria-live="polite"></p>
-    </form>
-    <p class="sm-help">비밀번호를 모르시면 <a href="https://qr.kakao.com/talk/1jgT_81.9kFPM0onQvUVxIa7DQw-" target="_blank" rel="noopener noreferrer">카톡으로 문의하기</a></p>
-  </div>
-</div>
 
-<!-- 무료 자료 — 버튼을 누를 때만 비밀번호를 확인한다. 목적지(링크·파일 경로)는 암호문에서만 꺼낸다.
-     한 번 맞히면 같은 탭 세션(sessionStorage) 안에서는 다시 묻지 않고, 「잠그기」로 다시 잠근다. -->
-<script>
-(function () {
-  "use strict";
-  var vaultEl = document.getElementById("shareVault");
-  if (!vaultEl) return;
-  var vault;
-  try { vault = JSON.parse(vaultEl.textContent); } catch (e) { return; }
-
-  var KEY_NAME = "rodemShareKey_v1";
-  var bits = null;      /* PBKDF2 로 유도한 32바이트 키 (메모리) */
-  var secret = null;    /* 복호화한 목적지 표 {items:{...}} */
-  var pending = null;   /* {key, filename, need} */
-  var busy = false;
-  var lastFocus = null;
-
-  var modal = document.getElementById("shareModal");
-  var smCard = document.getElementById("smCard");
-  var smForm = document.getElementById("smForm");
-  var smPw = document.getElementById("smPw");
-  var smBtn = document.getElementById("smBtn");
-  var smErr = document.getElementById("smErr");
-  var smTarget = document.getElementById("smTarget");
-  var smClose = document.getElementById("smClose");
-  var stateBtn = document.getElementById("shareState");
-
-  function b64ToBytes(s) {
-    var bin = atob(s), out = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  function bytesToB64(u8) {
-    var s = "";
-    for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
-    return btoa(s);
-  }
-  function deriveBits(pw) {
-    var norm = String(pw == null ? "" : pw).trim().toLowerCase();
-    if (!norm) return Promise.reject(new Error("empty"));
-    if (!window.crypto || !window.crypto.subtle) return Promise.reject(new Error("nocrypto"));
-    var enc = new TextEncoder();
-    return crypto.subtle.importKey("raw", enc.encode(norm), "PBKDF2", false, ["deriveBits"])
-      .then(function (baseKey) {
-        return crypto.subtle.deriveBits(
-          { name: "PBKDF2", salt: b64ToBytes(vault.salt), iterations: vault.iter, hash: "SHA-256" },
-          baseKey, 256);
-      })
-      .then(function (buf) { return new Uint8Array(buf); });
-  }
-  function decrypt(rawBits) {
-    if (!window.crypto || !window.crypto.subtle) return Promise.reject(new Error("nocrypto"));
-    return crypto.subtle.importKey("raw", rawBits, { name: "AES-GCM" }, false, ["decrypt"])
-      .then(function (key) {
-        return crypto.subtle.decrypt(
-          { name: "AES-GCM", iv: b64ToBytes(vault.iv),
-            additionalData: new TextEncoder().encode(vault.aad), tagLength: 128 },
-          key, b64ToBytes(vault.ct));
-      })
-      .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
-  }
-  function setUnlocked(on) {
-    if (stateBtn) stateBtn.hidden = !on;
-  }
-  function lock() {
-    bits = null; secret = null;
-    try { sessionStorage.removeItem(KEY_NAME); } catch (e) {}
-    setUnlocked(false);
-  }
-  function useBits(b, data) {
-    bits = b; secret = data;
-    setUnlocked(true);
-  }
-
-  /* 같은 탭 세션에서 한 번 맞히면 다시 묻지 않는다 (sessionStorage 에만 키를 둔다) */
-  (function restore() {
-    var saved = null;
-    try { saved = sessionStorage.getItem(KEY_NAME); } catch (e) {}
-    if (!saved || !window.crypto || !crypto.subtle) return;
-    var b;
-    try { b = b64ToBytes(saved); } catch (e) { return; }
-    if (!b || b.length !== 32) return;
-    decrypt(b).then(function (data) { useBits(b, data); })
-      .catch(function () { try { sessionStorage.removeItem(KEY_NAME); } catch (e) {} });
-  })();
-
-  function openTarget(it, filename) {
-    var a = document.createElement("a");
-    a.style.display = "none";
-    a.href = it.href;
-    if (it.dl) {
-      a.setAttribute("download", filename || "");
-    } else {
-      a.target = "_blank";
-      /* 같은 사이트 안의 앱 링크는 rel="opener" — 새 탭이 이 탭의 sessionStorage
-         (이미 맞힌 비밀번호 기억)를 이어받아, 잠금을 풀고 연 자료는 다시 묻지 않는다.
-         (target=_blank 는 기본이 noopener 라 opener 를 명시해야 한다.) */
-      var same = false;
-      try { same = new URL(it.href, location.href).origin === location.origin; } catch (e) { same = false; }
-      a.rel = same ? "opener" : "noopener noreferrer";
-    }
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 500);
-  }
-  function runPending() {
-    if (!pending) return;
-    var p = pending; pending = null;
-    var it = secret && secret.items ? secret.items[p.key] : null;
-    if (!it) return;
-    openTarget(it, p.filename);
-  }
-
-  function shake(msg) {
-    smErr.textContent = msg;
-    smCard.classList.remove("shake");
-    void smCard.offsetWidth;
-    smCard.classList.add("shake");
-    try { smPw.focus(); smPw.select(); } catch (e) {}
-  }
-  smCard.addEventListener("animationend", function () { smCard.classList.remove("shake"); });
-
-  function openModal(el) {
-    lastFocus = document.activeElement;
-    var need = el.getAttribute("data-need") || "이 자료";
-    pending = {
-      key: el.getAttribute("data-open"),
-      filename: el.getAttribute("data-filename") || "",
-      need: need
-    };
-    smTarget.textContent = need + " — 문자로 받으신 비밀번호를 입력해 주세요.";
-    smErr.textContent = "";
-    smPw.value = "";
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    setTimeout(function () { try { smPw.focus(); } catch (e) {} }, 30);
-  }
-  function closeModal(keepPending) {
-    modal.hidden = true;
-    document.body.style.overflow = "";
-    smPw.value = "";
-    smErr.textContent = "";
-    if (!keepPending) pending = null;
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
-    lastFocus = null;
-  }
-
-  /* 카드 버튼 클릭 — 잠겨 있으면 모달, 이 세션에서 이미 풀렸으면 바로 연다 */
-  document.addEventListener("click", function (ev) {
-    var el = ev.target && ev.target.closest ? ev.target.closest("[data-open]") : null;
-    if (!el) return;
-    ev.preventDefault();
-    if (bits && secret) {
-      pending = { key: el.getAttribute("data-open"), filename: el.getAttribute("data-filename") || "" };
-      runPending();
-      return;
-    }
-    openModal(el);
-  });
-
-  if (stateBtn) {
-    stateBtn.addEventListener("click", function () {
-      lock();
-      try { stateBtn.blur(); } catch (e) {}
-    });
-  }
-
-  smForm.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if (busy) return;
-    var raw = smPw.value;
-    if (!raw.trim()) { shake("비밀번호를 입력해 주세요."); return; }
-    busy = true; smBtn.disabled = true; smBtn.textContent = "확인 중…"; smErr.textContent = "";
-    deriveBits(raw).then(function (b) {
-      return decrypt(b).then(function (data) { return { b: b, data: data }; });
-    }).then(function (r) {
-      useBits(r.b, r.data);
-      try { sessionStorage.setItem(KEY_NAME, bytesToB64(r.b)); } catch (e) {}
-      closeModal(true);
-      runPending();
-    }).catch(function (e) {
-      if (e && e.message === "nocrypto") shake("이 브라우저에서는 https 보안 연결에서만 열 수 있어요.");
-      else if (e && e.message === "empty") shake("비밀번호를 입력해 주세요.");
-      else shake("비밀번호가 맞지 않아요. 문자로 받으신 비밀번호를 다시 확인해 주세요.");
-    }).then(function () {
-      busy = false; smBtn.disabled = false; smBtn.textContent = "확인";
-    });
-  });
-
-  smClose.addEventListener("click", function () { closeModal(false); });
-  modal.addEventListener("click", function (ev) { if (ev.target === modal) closeModal(false); });
-  document.addEventListener("keydown", function (ev) {
-    if (modal.hidden) return;
-    if (ev.key === "Escape") { ev.preventDefault(); closeModal(false); }
-  });
-})();
-</script>
 
 <!-- 무료 자료 — 가로 스크롤 레일(좌우 화살표·여유 표시)과 「더보기」 같은 페이지 상세 뷰.
-     목적지 암호문·비밀번호 확인은 위 #shareVault 스크립트가 맡고, 여기서는 보기만 바꾼다. -->
+     카드 버튼은 목적지로 바로 가는 <a href>이고, 여기서는 보기만 바꿉니다. -->
 <script>
 (function () {
   "use strict";
