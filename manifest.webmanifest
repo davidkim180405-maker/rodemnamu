@@ -1,0 +1,15 @@
+{
+  "name": "로뎀나무EDU",
+  "short_name": "로뎀나무EDU",
+  "description": "유치원·어린이집 교재·교구 납품, 특강 강사 파견, 무료 자료와 교실 도구를 만나는 로뎀나무EDU",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBFAF4",
+  "theme_color": "#FBFAF4",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

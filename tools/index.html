@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>선생님 무료 도구함 13종 | 로뎀나무EDU</title>
+<meta name="description" content="유치원·어린이집 선생님을 위한 무료 도구 13종: 이미지 분할인쇄, 얼굴 가리기, 배경 지우기, 사진 용량 줄이기, 이름표, QR 코드, 정리 타이머·순서 뽑기, PDF 변환, HEIC 변환, 사진 모음, 칭찬 상장. 로그인·설치 없이, 사진과 파일은 기기 안에서만 처리됩니다.">
+<meta name="theme-color" content="#FBF8F3">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="선생님 무료 도구함">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/" id="brandLink" aria-label="선생님 무료 도구함 처음으로">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="8.4" width="16.8" height="10.8" rx="3"/><path d="M8.6 8.4V6.6a1.8 1.8 0 0 1 1.8-1.8h3.2a1.8 1.8 0 0 1 1.8 1.8v1.8"/><path d="M3.6 13.2h16.8"/><path d="M10.4 13.2v2.2h3.2v-2.2"/></svg>
+      </span>
+      <span class="tt">
+        <span class="brand-name">선생님 무료 도구함</span>
+        <span class="brand-sub">로뎀나무EDU · 무료 교사 도구 13종</span>
+      </span>
+    </a>
+    <span class="grow"></span>
+    <span class="safe-chip" title="사진과 파일은 서버로 보내지 않고 이 기기 안에서만 처리됩니다">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l7 2.5v5.4c0 4.2-2.9 7.6-7 8.5-4.1-.9-7-4.3-7-8.5V6.3z"/><path d="M9.2 12.1l2 2 3.6-3.8"/></svg>
+      <span>기기 안에서만 처리</span>
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="home" aria-label="도구 목록">
+    <div class="hero">
+      <div class="hero-main">
+        <span class="eyebrow">RODEM NAMU EDU · FREE TOOLKIT</span>
+        <h2>선생님 무료 도구함</h2>
+        <p class="hero-sub">유치원·어린이집 선생님의 하루를 가볍게 해 주는 <b>13가지 작은 도구</b></p>
+        <p class="lead">분할인쇄부터 얼굴 가리기, 이름표, QR 코드, PDF 변환, 콜라주, 칭찬 상장까지. 쓰고 싶은 카드를 눌러 바로 시작하세요.</p>
+      </div>
+      <div class="safe-banner" role="note">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8l7 2.5v5.4c0 4.2-2.9 7.6-7 8.5-4.1-.9-7-4.3-7-8.5V6.3z"/><path d="M9.2 12.1l2 2 3.6-3.8"/></svg>
+        </span>
+        <div class="sb-tx">
+          <p><b>로그인 X · 설치 X · 사진과 파일은 서버로 가지 않고 내 기기 안에서만 처리됩니다</b></p>
+          <small>아이들 사진과 이름이 안전하게, 브라우저 안에서만 머물러요. 무엇을 만들어도 어디로도 전송되지 않습니다.</small>
+        </div>
+      </div>
+    </div>
+    <div class="catbar" id="catbar" role="tablist" aria-label="도구 분류"></div>
+    <div class="cards" id="toolCards"></div>
+  </section>
+
+  <section id="toolView" hidden aria-label="도구 작업 화면">
+    <div class="toolbar">
+      <button type="button" class="back" id="backBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span>도구함</span>
+      </button>
+      <div class="tabs" id="toolTabs" role="tablist" aria-label="도구 전환"></div>
+    </div>
+    <div class="tool-head">
+      <h2 class="tool-title" id="toolTitle"></h2>
+      <p class="tool-sub" id="toolSub"></p>
+    </div>
+    <div id="toolPanels"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <img class="foot-logo" src="../logo-rodemnamu.png" alt="로뎀나무EDU 로고" width="264" height="88" loading="lazy">
+    <p class="foot-brand">로뎀나무EDU · 선생님 무료 도구함</p>
+    <p class="foot-note">모든 사진과 파일은 이 기기 안에서만 처리되며 어디에도 저장·전송되지 않습니다.</p>
+    <div class="foot-links">
+      <a href="https://qr.kakao.com/talk/1jgT_81.9kFPM0onQvUVxIa7DQw-" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.8c0 3.4-3.6 6.2-8 6.2-.8 0-1.6-.1-2.4-.3L5.5 20l1.1-3C5.3 15.6 4 13.8 4 11.8 4 8.4 7.6 5.6 12 5.6s8 2.8 8 6.2z"/></svg>
+        카톡으로 문의하기</a>
+      <a href="https://davidkim180405-maker.github.io/rodemnamu/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V19a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9.5"/></svg>
+        로뎀나무EDU 홈페이지</a>
+    </div>
+    <p class="foot-copy">© 로뎀나무EDU. 선생님들의 하루에 작은 도움이 되기를.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+<script src="tools1.js"></script>
+<script src="tools2.js"></script>
+<script src="tools3.js"></script>
+<script>window.addEventListener('DOMContentLoaded', function(){ Tools.boot(); });</script>
+</body>
+</html>
