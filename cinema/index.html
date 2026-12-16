@@ -3271,6 +3271,33 @@ function wrapLines(c, text, maxW){
   });
   return out;
 }
+function loadVideoFrame(src){
+  return new Promise(function(res){
+    var v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = src;
+    var done = false;
+    function finish(){
+      if(done) return; done = true;
+      try{
+        if(!v.videoWidth){ res(null); return; }
+        var cv = document.createElement('canvas');
+        cv.width = v.videoWidth; cv.height = v.videoHeight;
+        cv.getContext('2d').drawImage(v, 0, 0, cv.width, cv.height);
+        var im = new Image();
+        im.onload = function(){ res(im); };
+        im.onerror = function(){ res(null); };
+        im.src = cv.toDataURL('image/jpeg', .9);
+      }catch(e){ res(null); }
+    }
+    v.addEventListener('loadeddata', function(){
+      var t = Math.min(.6, (v.duration || 1) * .25);
+      try{ v.currentTime = t; }catch(e){ finish(); }
+    }, {once:true});
+    v.addEventListener('seeked', finish, {once:true});
+    v.addEventListener('error', function(){ res(null); }, {once:true});
+    setTimeout(finish, 5000);
+  });
+}
 function loadImage(src){
   return new Promise(function(res){
     var im = new Image();
@@ -3332,11 +3359,15 @@ var Export = {
     film.scenes.forEach(function(s){
       if(s.kind === 'image' || s.kind === 'art'){
         jobs.push(loadImage(s.src).then(function(im){ map.scene[s.id] = im; }));
+      }else if(s.kind === 'video'){
+        jobs.push(loadVideoFrame(s.src).then(function(im){ map.scene[s.id] = im; }));
       }
     });
     film.ng.forEach(function(s){
       if(s.kind === 'image' || s.kind === 'art'){
         jobs.push(loadImage(s.src).then(function(im){ map.ng[s.id] = im; }));
+      }else if(s.kind === 'video'){
+        jobs.push(loadVideoFrame(s.src).then(function(im){ map.ng[s.id] = im; }));
       }
     });
     Object.keys(state.faces).forEach(function(k){
@@ -3663,7 +3694,7 @@ var Export = {
       if(s.kind === 'video'){
         c.textAlign = 'center'; c.fillStyle = 'rgba(255,240,225,.55)';
         c.font = '800 24px Pretendard, "Noto Sans KR", sans-serif';
-        c.fillText('동영상 장면은 영상 저장에서 한 장면으로 담깁니다', this.W/2, this.H/2);
+        c.fillText('동영상 장면', this.W/2, this.H/2);
       }
     }
     var alpha = clamp((p - 0.12)/0.18, 0, 1) * clamp((1 - p)/0.14, 0, 1);
