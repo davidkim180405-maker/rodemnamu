@@ -875,6 +875,426 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
 .rec-row .btn{min-height:46px;padding:11px 16px;font-size:14.5px}
 .rec-note{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:10px;line-height:1.65}
 .video-hint{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:10px;line-height:1.65}
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-16 — 행사 테마 9종 · 칠판 배경 21종 확장
+   · 기본 3종(졸업·수료식 / 재롱잔치 / 1년 성장)은 값이 같아 화면도 그대로입니다.
+   · 새 테마 6종만 body[data-concept] 로 팔레트·로비·커튼·배지·엔딩 색을 바꿉니다.
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --topbg:rgba(255,253,248,.93);
+  --barbg:rgba(255,253,248,.96);
+  --lobby-bg:#FCF2E4;
+  --lobby-stage-bg:radial-gradient(circle at 50% 26%,#FFF6E4 0%,#F3DEC4 52%,#E3C6A8 100%);
+  --lobby-curtain:repeating-linear-gradient(90deg,rgba(120,40,40,.14) 0 3px,rgba(255,236,226,.14) 3px 10px,rgba(120,40,40,.05) 10px 26px),linear-gradient(90deg,#E49992,#D2787A 40%,#C4645F 78%,#B85B57);
+  --lobby-valance:linear-gradient(180deg,#E69590,#D47873 70%,#C96A66);
+  --lobby-valance-dot:#C96A66;
+  --lobby-floor:linear-gradient(180deg,#E3C6AC,#D6B296);
+  --lobby-wall:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,rgba(214,175,140,.16) 2px 28px),linear-gradient(180deg,#FFF8EC,#F8E7D5 70%,#F1DDC8);
+  --lobby-wainscot:linear-gradient(180deg,#E7C9AC,#DEC0A2);
+  --lobby-hallfloor:linear-gradient(180deg,#D3B294,#C39F80 60%,#B8916F);
+  --lobby-carpet:linear-gradient(90deg,#E6BE86 0 7px,#E0867E 7px calc(100% - 7px),#E6BE86 calc(100% - 7px));
+  --lobby-door:linear-gradient(90deg,#D87E76,#BE625C 58%,#AC544E);
+  --lobby-marquee:linear-gradient(180deg,#FFF9ED,#FFEBCB);
+  --lobby-marquee-border:#DCAF72;
+  --lobby-marquee-ink:#8A5A2B;
+  --lobby-marquee-b:#C1544E;
+  --lobby-marquee-in:#FFFDF7;
+  --lobby-marquee-shadow:rgba(160,110,70,.22);
+  --lobby-stub:linear-gradient(160deg,#DC817B,#C25F5A);
+  --lobby-stub-border:#C25F5A;
+  --lobby-skip:#9C7C68;
+  --lobby-art-border:#EBD3B8;
+  --stage-curtain:repeating-linear-gradient(90deg,rgba(70,16,20,.20) 0 3px,rgba(255,235,225,.12) 3px 9px,rgba(70,16,20,.06) 9px 24px,rgba(255,235,225,.08) 24px 30px),linear-gradient(90deg,#9C4649,#C8695F 34%,#B85D58 58%,#8B3B3F);
+  --stage-valance:linear-gradient(180deg,#CE6F68,#A94F51 75%,#964347);
+  --stage-valance-dot:#964347;
+  --poster-bg:linear-gradient(165deg,#55403F,#3E2F2F 55%,#2E2323);
+  --endcard-bg:radial-gradient(circle at 50% 40%,#2A1E20,#0D0909 72%);
+  --award-badge-g:linear-gradient(180deg,#FFE8B4,#F1CC84);
+  --award-badge-ink:#6B4E14;
+  --award-medal-g:radial-gradient(circle at 35% 30%,#FFF0C8,#F0C97E 55%,#C79A4E);
+  --credits-role:#E6BE8A;
+  --seats-filter:none;
+}
+/* 테마 색을 쓰는 자리 — 값은 위 :root 기본값과 같아 기본 테마 화면은 그대로입니다 */
+.top{background:var(--topbg)}
+.actionbar{background:var(--barbg)}
+.lobby{background:var(--lobby-bg)}
+.lobby-stage{background:var(--lobby-stage-bg)}
+.lst-curtain{background:var(--lobby-curtain)}
+.lst-valance{background:var(--lobby-valance)}
+.lst-valance::before{background:radial-gradient(circle at 50% 0,var(--lobby-valance-dot) 0 17px,transparent 17.5px) 0 0/44px 100% repeat-x}
+.lst-floor{background:var(--lobby-floor)}
+.lst-seats svg{filter:var(--seats-filter)}
+.lhall-wall{background:var(--lobby-wall)}
+.lhall-wainscot{background:var(--lobby-wainscot)}
+.lhall-floor{background:var(--lobby-hallfloor)}
+.lhall-carpet{background:var(--lobby-carpet)}
+.ldoor{background:var(--lobby-door)}
+.lhall-art{border-color:var(--lobby-art-border)}
+.lmarquee{background:var(--lobby-marquee);border-color:var(--lobby-marquee-border);color:var(--lobby-marquee-ink);
+  box-shadow:0 12px 26px var(--lobby-marquee-shadow),inset 0 0 0 2px var(--lobby-marquee-in)}
+.lmarquee b{color:var(--lobby-marquee-b)}
+.lticket .lt-stub{background:var(--lobby-stub);border-color:var(--lobby-stub-border)}
+.lskip{color:var(--lobby-skip)}
+.lskip:hover{color:var(--lobby-skip);filter:brightness(.86)}
+.curtain{background:var(--stage-curtain)}
+.valance{background:var(--stage-valance)}
+.valance::before{background:radial-gradient(circle at 50% 0,var(--stage-valance-dot) 0 15px,transparent 15.5px) 0 0/32px 100% repeat-x}
+.poster{background:var(--poster-bg)}
+.endcard{background:var(--endcard-bg)}
+.award-badge{background:var(--award-badge-g);color:var(--award-badge-ink)}
+.award-medal{background:var(--award-medal-g)}
+.roll .c-role{color:var(--credits-role)}
+
+/* ── 테마 4 · 크리스마스 · 겨울 상영회 ────────────────── */
+body[data-concept="xmas"]{
+  --cream:#FFFCFA; --cream2:#FEF5F2; --paper:#FFFFFF;
+  --ink:#392A2B; --ink2:#4B3738; --muted:#8A7678; --muted2:#B2A0A1;
+  --line:#F4E4E1; --line2:#F0DBD7;
+  --coral:#C8433D; --coral-soft:#FDECEA; --coral-ink:#B03A36; --coral-ink2:#92302D;
+  --butter:#FFF4D6; --butter-deep:#C9A227; --butter-ink:#6B5210;
+  --mint:#E7F2E9; --mint-ink:#2E6B4C; --mint-ink2:#24553A;
+  --lav:#F1EEF7; --gold:#C8A34B;
+  --shadow:0 10px 26px rgba(160,70,70,.13); --shadow-lg:0 18px 44px rgba(160,70,70,.18);
+  --topbg:rgba(255,252,250,.94); --barbg:rgba(255,252,250,.96);
+  --lobby-bg:#0F1F18;
+  --lobby-stage-bg:radial-gradient(circle at 50% 24%,#1C3A2C 0%,#12251C 55%,#08130E 100%);
+  --lobby-curtain:repeating-linear-gradient(90deg,rgba(0,0,0,.24) 0 3px,rgba(255,236,220,.10) 3px 10px,rgba(0,0,0,.08) 10px 26px),linear-gradient(90deg,#1E5C3F,#2C7A54 40%,#1D5B3E 78%,#154732);
+  --lobby-valance:linear-gradient(180deg,#B33A34,#8E2C28 70%,#7A2422);
+  --lobby-valance-dot:#7A2422;
+  --lobby-floor:linear-gradient(180deg,#20382C,#14241B);
+  --lobby-wall:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,rgba(0,0,0,.10) 2px 28px),linear-gradient(180deg,#1B3A2B,#153022 70%,#102418);
+  --lobby-wainscot:linear-gradient(180deg,#2B4C39,#20402F);
+  --lobby-hallfloor:linear-gradient(180deg,#22392C,#1A2E23 60%,#142419);
+  --lobby-carpet:linear-gradient(90deg,#C8A34B 0 7px,#B33A34 7px calc(100% - 7px),#C8A34B calc(100% - 7px));
+  --lobby-door:linear-gradient(90deg,#2E7A54,#1E5C3F 58%,#174B33);
+  --lobby-marquee:linear-gradient(180deg,#FFF8E8,#FBE6B8); --lobby-marquee-border:#C8A34B;
+  --lobby-marquee-ink:#7A2A26; --lobby-marquee-b:#B33A34; --lobby-marquee-in:#FFFDF3;
+  --lobby-marquee-shadow:rgba(0,0,0,.34);
+  --lobby-stub:linear-gradient(160deg,#B33A34,#8E2C28); --lobby-stub-border:#8E2C28;
+  --lobby-skip:#E3CFA6; --lobby-art-border:#C8A34B;
+  --stage-curtain:repeating-linear-gradient(90deg,rgba(0,0,0,.26) 0 3px,rgba(255,236,220,.10) 3px 9px,rgba(0,0,0,.10) 9px 24px,rgba(255,236,220,.07) 24px 30px),linear-gradient(90deg,#1B563B,#2A7550 34%,#1E5F41 58%,#123C2A);
+  --stage-valance:linear-gradient(180deg,#B33A34,#8E2C28 75%,#7A2422);
+  --stage-valance-dot:#7A2422;
+  --poster-bg:linear-gradient(165deg,#1E3A2B,#152C21 55%,#0C1A13);
+  --endcard-bg:radial-gradient(circle at 50% 40%,#16352A,#08130E 72%);
+  --award-badge-g:linear-gradient(180deg,#FFEAB4,#D9B45E); --award-badge-ink:#5C4310;
+  --award-medal-g:radial-gradient(circle at 35% 30%,#FFF4CC,#E7C87A 55%,#B98E3E);
+  --credits-role:#E3C079;
+  --seats-filter:saturate(.72) brightness(.82);
+  background-image:
+    radial-gradient(circle at 6% 2%, rgba(179,58,52,.10), transparent 34%),
+    radial-gradient(circle at 94% 8%, rgba(46,107,76,.13), transparent 32%),
+    radial-gradient(circle at 82% 92%, rgba(200,163,75,.10), transparent 30%);
+}
+body[data-concept="xmas"] .lst-glitter{opacity:.9}
+body[data-concept="xmas"] .lhall-bulbs{filter:drop-shadow(0 0 9px rgba(255,214,130,1))}
+
+/* ── 테마 5 · 생일 축하 ──────────────────────────────── */
+body[data-concept="bday"]{
+  --cream:#FFFBFC; --cream2:#FFF5F9; --paper:#FFFFFF;
+  --ink:#4A3944; --ink2:#5D4A56; --muted:#8D7A85; --muted2:#B5A3AE;
+  --line:#F7E7EF; --line2:#F3E0EA;
+  --coral:#E884B2; --coral-soft:#FDEBF4; --coral-ink:#C75F92; --coral-ink2:#AC4C7B;
+  --butter:#FFF6DA; --butter-deep:#E2BE55; --butter-ink:#7A5F14;
+  --mint:#E8F5EC; --mint-ink:#4C8A69; --mint-ink2:#3D7457;
+  --lav:#F1EBFB; --gold:#D7A94E;
+  --shadow:0 10px 26px rgba(190,120,150,.14); --shadow-lg:0 18px 44px rgba(190,120,150,.20);
+  --topbg:rgba(255,251,252,.94); --barbg:rgba(255,251,252,.96);
+  --lobby-bg:#FFF2F8;
+  --lobby-stage-bg:radial-gradient(circle at 50% 26%,#FFF9FC 0%,#FDE3EF 55%,#F7CFE2 100%);
+  --lobby-curtain:repeating-linear-gradient(90deg,rgba(190,90,140,.14) 0 3px,rgba(255,240,248,.16) 3px 10px,rgba(190,90,140,.05) 10px 26px),linear-gradient(90deg,#F2A7C8,#E88CB2 40%,#DB7BA3 78%,#C96A92);
+  --lobby-valance:linear-gradient(180deg,#F0A0C4,#E489B0 70%,#D97AA2);
+  --lobby-valance-dot:#D97AA2;
+  --lobby-floor:linear-gradient(180deg,#F6D9E7,#EFC7DA);
+  --lobby-wall:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 2px,rgba(220,150,185,.14) 2px 28px),linear-gradient(180deg,#FFFBFD,#FDEBF4 70%,#FBE0EE);
+  --lobby-wainscot:linear-gradient(180deg,#F7DDEA,#F1CFE1);
+  --lobby-hallfloor:linear-gradient(180deg,#F3D2E2,#EBC2D6 60%,#E2B4CB);
+  --lobby-carpet:linear-gradient(90deg,#F0C06A 0 7px,#E884B2 7px calc(100% - 7px),#F0C06A calc(100% - 7px));
+  --lobby-door:linear-gradient(90deg,#EE97BE,#DC7BA7 58%,#C96A92);
+  --lobby-marquee:linear-gradient(180deg,#FFFBFE,#FCE7F2); --lobby-marquee-border:#E884B2;
+  --lobby-marquee-ink:#9C4370; --lobby-marquee-b:#C75F92; --lobby-marquee-in:#FFFDFE;
+  --lobby-marquee-shadow:rgba(190,110,150,.24);
+  --lobby-stub:linear-gradient(160deg,#E884B2,#C75F92); --lobby-stub-border:#C75F92;
+  --lobby-skip:#B07F97; --lobby-art-border:#F2C9DD;
+  --stage-curtain:repeating-linear-gradient(90deg,rgba(150,50,95,.18) 0 3px,rgba(255,240,248,.14) 3px 9px,rgba(150,50,95,.05) 9px 24px,rgba(255,240,248,.09) 24px 30px),linear-gradient(90deg,#D2749E,#E894B8 34%,#DE85AC 58%,#C0668C);
+  --stage-valance:linear-gradient(180deg,#E89BBE,#D2749E 75%,#C0668C);
+  --stage-valance-dot:#C0668C;
+  --poster-bg:linear-gradient(165deg,#5B3A4A,#432B37 55%,#31202A);
+  --endcard-bg:radial-gradient(circle at 50% 40%,#3C2431,#150C12 72%);
+  --award-badge-g:linear-gradient(180deg,#FFD9EA,#F2AFCC); --award-badge-ink:#8A3E63;
+  --award-medal-g:radial-gradient(circle at 35% 30%,#FFF0F6,#F6C6DC 55%,#D896B6);
+  --credits-role:#E8B0CB;
+  background-image:
+    radial-gradient(circle at 6% 2%, rgba(232,132,178,.13), transparent 34%),
+    radial-gradient(circle at 94% 8%, rgba(241,235,251,.9), transparent 32%),
+    radial-gradient(circle at 82% 92%, rgba(255,246,218,.85), transparent 30%);
+}
+
+/* ── 테마 6 · 입학 · 새 학기 ─────────────────────────── */
+body[data-concept="school"]{
+  --cream:#FFFEF7; --cream2:#FBFBEC; --paper:#FFFFFF;
+  --ink:#3E4436; --ink2:#525B48; --muted:#828A76; --muted2:#A9AF9C;
+  --line:#EDF1DE; --line2:#E7ECDA;
+  --coral:#8CC46A; --coral-soft:#F1F8E4; --coral-ink:#5A9642; --coral-ink2:#497C35;
+  --butter:#FFFAE0; --butter-deep:#E0C24A; --butter-ink:#6E5A12;
+  --mint:#EAF5E3; --mint-ink:#4F8A5E; --mint-ink2:#406F4B;
+  --lav:#EDF3FB; --lav-ink:#657FA6; --gold:#D4B24A;
+  --shadow:0 10px 26px rgba(150,175,110,.16); --shadow-lg:0 18px 44px rgba(150,175,110,.22);
+  --topbg:rgba(255,254,247,.94); --barbg:rgba(255,254,247,.96);
+  --lobby-bg:#F5FAEC;
+  --lobby-stage-bg:radial-gradient(circle at 50% 26%,#FDFFEF 0%,#EDF7D7 55%,#DEEDBE 100%);
+  --lobby-curtain:repeating-linear-gradient(90deg,rgba(80,120,60,.14) 0 3px,rgba(250,255,240,.18) 3px 10px,rgba(80,120,60,.05) 10px 26px),linear-gradient(90deg,#9FCF7C,#8CC46A 40%,#7DB75C 78%,#6BA34C);
+  --lobby-valance:linear-gradient(180deg,#A8D488,#8CBF6C 70%,#7CB05D);
+  --lobby-valance-dot:#7CB05D;
+  --lobby-floor:linear-gradient(180deg,#E2EDCC,#D3E2B6);
+  --lobby-wall:repeating-linear-gradient(90deg,rgba(255,255,255,.65) 0 2px,rgba(170,200,130,.14) 2px 28px),linear-gradient(180deg,#FEFFF4,#F3F9E2 70%,#EBF4D6);
+  --lobby-wainscot:linear-gradient(180deg,#E6F0CF,#DAE8BD);
+  --lobby-hallfloor:linear-gradient(180deg,#DCE8C4,#CFDFB2 60%,#C2D4A2);
+  --lobby-carpet:linear-gradient(90deg,#F6D97E 0 7px,#8CC46A 7px calc(100% - 7px),#F6D97E calc(100% - 7px));
+  --lobby-door:linear-gradient(90deg,#9AC97A,#85BA64 58%,#74AB55);
+  --lobby-marquee:linear-gradient(180deg,#FFFFF6,#F2FADF); --lobby-marquee-border:#A8D488;
+  --lobby-marquee-ink:#4E7A33; --lobby-marquee-b:#5A9642; --lobby-marquee-in:#FFFFFB;
+  --lobby-marquee-shadow:rgba(120,160,90,.24);
+  --lobby-stub:linear-gradient(160deg,#8CC46A,#6BA34C); --lobby-stub-border:#6BA34C;
+  --lobby-skip:#8D9B74; --lobby-art-border:#DDEBC4;
+  --stage-curtain:repeating-linear-gradient(90deg,rgba(60,100,40,.16) 0 3px,rgba(250,255,240,.16) 3px 9px,rgba(60,100,40,.05) 9px 24px,rgba(250,255,240,.10) 24px 30px),linear-gradient(90deg,#7DB75C,#98CE74 34%,#89C167 58%,#6BA34C);
+  --stage-valance:linear-gradient(180deg,#9ACB79,#7DB35D 75%,#6BA34C);
+  --stage-valance-dot:#6BA34C;
+  --poster-bg:linear-gradient(165deg,#3E4F33,#2F3D26 55%,#212C1B);
+  --endcard-bg:radial-gradient(circle at 50% 40%,#293823,#0E1509 72%);
+  --award-badge-g:linear-gradient(180deg,#EAF8C8,#C6E58C); --award-badge-ink:#41630E;
+  --award-medal-g:radial-gradient(circle at 35% 30%,#F6FFDC,#D6EDA2 55%,#A9C96A);
+  --credits-role:#D5E6A6;
+  background-image:
+    radial-gradient(circle at 6% 2%, rgba(140,196,106,.16), transparent 34%),
+    radial-gradient(circle at 94% 8%, rgba(237,243,251,.9), transparent 32%),
+    radial-gradient(circle at 82% 92%, rgba(255,250,224,.9), transparent 30%);
+}
+
+/* ── 테마 7 · 운동회 · 가족 참여 ─────────────────────── */
+body[data-concept="sports"]{
+  --cream:#FFFDF6; --cream2:#FFF9EE; --paper:#FFFFFF;
+  --ink:#333B44; --ink2:#45515B; --muted:#79838C; --muted2:#A1AAB2;
+  --line:#E9EFF3; --line2:#E2EAEF;
+  --coral:#EF8A4B; --coral-soft:#FEF0E3; --coral-ink:#D4712F; --coral-ink2:#B75E24;
+  --butter:#FFF6D8; --butter-deep:#E2B23F; --butter-ink:#6E5613;
+  --mint:#E6F6EC; --mint-ink:#2F8F55; --mint-ink2:#257344;
+  --lav:#E9F2FC; --lav-ink:#3F72A8; --gold:#D8A93F;
+  --shadow:0 10px 26px rgba(120,150,180,.16); --shadow-lg:0 18px 44px rgba(120,150,180,.22);
+  --topbg:rgba(255,253,246,.94); --barbg:rgba(255,253,246,.96);
+  --lobby-bg:#EFF7FB;
+  --lobby-stage-bg:radial-gradient(circle at 50% 26%,#F5FCFF 0%,#DCEEF8 55%,#C3E2F1 100%);
+  --lobby-curtain:repeating-linear-gradient(90deg,rgba(30,90,130,.14) 0 3px,rgba(240,250,255,.16) 3px 10px,rgba(30,90,130,.05) 10px 26px),linear-gradient(90deg,#5FAED2,#4A9CC6 40%,#3E8AB5 78%,#337BA3);
+  --lobby-valance:linear-gradient(180deg,#6FB8D8,#4A9CC6 70%,#3E8AB5);
+  --lobby-valance-dot:#3E8AB5;
+  --lobby-floor:linear-gradient(180deg,#BFDCC8,#A8CBAF);
+  --lobby-wall:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 2px,rgba(120,170,200,.14) 2px 28px),linear-gradient(180deg,#FBFEFF,#E8F5FC 68%,#D8EDF8);
+  --lobby-wainscot:linear-gradient(180deg,#CBE6F3,#BBDBEC);
+  --lobby-hallfloor:linear-gradient(180deg,#A9CFB2,#95BE9E 60%,#85AE8F);
+  --lobby-carpet:linear-gradient(90deg,#F2C35C 0 7px,#E4713B 7px calc(100% - 7px),#F2C35C calc(100% - 7px));
+  --lobby-door:linear-gradient(90deg,#5AA6CB,#4694BE 58%,#3A83AB);
+  --lobby-marquee:linear-gradient(180deg,#FFFFFF,#E6F4FB); --lobby-marquee-border:#6FB8D8;
+  --lobby-marquee-ink:#23688E; --lobby-marquee-b:#D4712F; --lobby-marquee-in:#FFFFFF;
+  --lobby-marquee-shadow:rgba(70,130,160,.24);
+  --lobby-stub:linear-gradient(160deg,#EF8A4B,#D4712F); --lobby-stub-border:#D4712F;
+  --lobby-skip:#77909E; --lobby-art-border:#CBE6F3;
+  --stage-curtain:repeating-linear-gradient(90deg,rgba(20,70,100,.18) 0 3px,rgba(240,250,255,.14) 3px 9px,rgba(20,70,100,.06) 9px 24px,rgba(240,250,255,.08) 24px 30px),linear-gradient(90deg,#3E8AB5,#57A7CD 34%,#4A9CC6 58%,#2E729A);
+  --stage-valance:linear-gradient(180deg,#5FAED2,#3E8AB5 75%,#2E729A);
+  --stage-valance-dot:#2E729A;
+  --poster-bg:linear-gradient(165deg,#2F4657,#233744 55%,#182630);
+  --endcard-bg:radial-gradient(circle at 50% 40%,#1E3441,#091216 72%);
+  --award-badge-g:linear-gradient(180deg,#FFE1BE,#F3B27A); --award-badge-ink:#7A3D0E;
+  --award-medal-g:radial-gradient(circle at 35% 30%,#FFF3D6,#F2C97E 45%,#D4712F);
+  --credits-role:#F0C089;
+  --seats-filter:hue-rotate(150deg) saturate(.8) brightness(.95);
+  background-image:
+    radial-gradient(circle at 6% 2%, rgba(239,138,75,.13), transparent 34%),
+    radial-gradient(circle at 94% 8%, rgba(70,180,110,.13), transparent 32%),
+    radial-gradient(circle at 82% 92%, rgba(120,190,230,.18), transparent 30%);
+}
+
+/* ── 테마 8 · 어린이날 · 봄 소풍 ─────────────────────── */
+body[data-concept="kidsday"]{
+  --cream:#FFFDF2; --cream2:#FFFBE0; --paper:#FFFFFF;
+  --ink:#43402F; --ink2:#565242; --muted:#8B8470; --muted2:#B1AA96;
+  --line:#F5EFD6; --line2:#F1EACD;
+  --coral:#F0C955; --coral-soft:#FFF8DC; --coral-ink:#B98C16; --coral-ink2:#99730F;
+  --butter:#FFF8CE; --butter-deep:#E2B23F; --butter-ink:#6E5613;
+  --mint:#E8F5E0; --mint-ink:#528A46; --mint-ink2:#427038;
+  --lav:#E8F2FC; --lav-ink:#4A7FB0; --gold:#D8A93F;
+  --shadow:0 10px 26px rgba(180,160,90,.16); --shadow-lg:0 18px 44px rgba(180,160,90,.22);
+  --topbg:rgba(255,253,242,.94); --barbg:rgba(255,253,242,.96);
+  --lobby-bg:#FFFCEB;
+  --lobby-stage-bg:radial-gradient(circle at 50% 26%,#FFFEF6 0%,#FBF6D6 55%,#F3ECBB 100%);
+  --lobby-curtain:repeating-linear-gradient(90deg,rgba(170,140,40,.14) 0 3px,rgba(255,252,230,.18) 3px 10px,rgba(170,140,40,.05) 10px 26px),linear-gradient(90deg,#F2DA84,#EFC955 40%,#E5BC42 78%,#D6AC34);
+  --lobby-valance:linear-gradient(180deg,#F5DE8B,#E7C24C 70%,#D9B23C);
+  --lobby-valance-dot:#D9B23C;
+  --lobby-floor:linear-gradient(180deg,#E7E0B4,#DAD29C);
+  --lobby-wall:repeating-linear-gradient(90deg,rgba(255,255,255,.65) 0 2px,rgba(210,200,140,.14) 2px 28px),linear-gradient(180deg,#FFFEF8,#FCF8E2 70%,#F7F1D3);
+  --lobby-wainscot:linear-gradient(180deg,#F0E8C0,#E8DEAB);
+  --lobby-hallfloor:linear-gradient(180deg,#E4DCAE,#D8CF9C 60%,#CBC28C);
+  --lobby-carpet:linear-gradient(90deg,#8FC46B 0 7px,#EFC955 7px calc(100% - 7px),#8FC46B calc(100% - 7px));
+  --lobby-door:linear-gradient(90deg,#EDCD6A,#E0BC4C 58%,#CEA93E);
+  --lobby-marquee:linear-gradient(180deg,#FFFFFB,#FBF3CF); --lobby-marquee-border:#E7C24C;
+  --lobby-marquee-ink:#7A6413; --lobby-marquee-b:#C57A1E; --lobby-marquee-in:#FFFFFD;
+  --lobby-marquee-shadow:rgba(170,150,60,.26);
+  --lobby-stub:linear-gradient(160deg,#EFC955,#C79C22); --lobby-stub-border:#C79C22;
+  --lobby-skip:#9A9070; --lobby-art-border:#F1EACD;
+  --stage-curtain:repeating-linear-gradient(90deg,rgba(150,120,20,.16) 0 3px,rgba(255,252,230,.16) 3px 9px,rgba(150,120,20,.05) 9px 24px,rgba(255,252,230,.10) 24px 30px),linear-gradient(90deg,#D9B23C,#EFC955 34%,#E7C24C 58%,#C9A32F);
+  --stage-valance:linear-gradient(180deg,#F0D472,#D9B23C 75%,#C9A32F);
+  --stage-valance-dot:#C9A32F;
+  --poster-bg:linear-gradient(165deg,#54502F,#3F3B22 55%,#2C2A17);
+  --endcard-bg:radial-gradient(circle at 50% 40%,#36331C,#12100A 72%);
+  --award-badge-g:linear-gradient(180deg,#FFF3BE,#F0D070); --award-badge-ink:#6E5613;
+  --award-medal-g:radial-gradient(circle at 35% 30%,#FFFBDA,#F6E08C 55%,#C9A63E);
+  --credits-role:#F0D489;
+  --seats-filter:hue-rotate(-18deg) saturate(.95);
+  background-image:
+    radial-gradient(circle at 6% 2%, rgba(240,201,85,.18), transparent 34%),
+    radial-gradient(circle at 94% 8%, rgba(232,242,252,.95), transparent 32%),
+    radial-gradient(circle at 82% 92%, rgba(232,245,224,.9), transparent 30%);
+}
+
+/* ── 테마 9 · 여름 물놀이 · 캠프 ─────────────────────── */
+body[data-concept="water"]{
+  --cream:#F9FDFE; --cream2:#EFF9FC; --paper:#FFFFFF;
+  --ink:#2E3F47; --ink2:#41545D; --muted:#78909A; --muted2:#A2B7BF;
+  --line:#E4F0F4; --line2:#DCEBF1;
+  --coral:#4FB4D6; --coral-soft:#E9F7FC; --coral-ink:#2C8CAF; --coral-ink2:#237494;
+  --butter:#FFF7D9; --butter-deep:#E2BE55; --butter-ink:#6E5A14;
+  --mint:#E2F6F2; --mint-ink:#2A8C7E; --mint-ink2:#227065;
+  --lav:#EAF2FC; --lav-ink:#4A7FB0; --gold:#D8B04A;
+  --shadow:0 10px 26px rgba(100,160,180,.16); --shadow-lg:0 18px 44px rgba(100,160,180,.22);
+  --topbg:rgba(249,253,254,.94); --barbg:rgba(249,253,254,.96);
+  --lobby-bg:#EDFAFE;
+  --lobby-stage-bg:radial-gradient(circle at 50% 26%,#F7FEFF 0%,#DCF3FA 55%,#BEE7F3 100%);
+  --lobby-curtain:repeating-linear-gradient(90deg,rgba(20,100,130,.14) 0 3px,rgba(240,254,255,.18) 3px 10px,rgba(20,100,130,.05) 10px 26px),linear-gradient(90deg,#6FCCE4,#4FB4D6 40%,#43A5C8 78%,#3895B6);
+  --lobby-valance:linear-gradient(180deg,#7FD4EA,#4FB4D6 70%,#43A5C8);
+  --lobby-valance-dot:#43A5C8;
+  --lobby-floor:linear-gradient(180deg,#F2E7C8,#E7D9B0);
+  --lobby-wall:repeating-linear-gradient(90deg,rgba(255,255,255,.65) 0 2px,rgba(120,200,220,.14) 2px 28px),linear-gradient(180deg,#FBFFFF,#E8F8FD 70%,#D8F1FA);
+  --lobby-wainscot:linear-gradient(180deg,#CDEFF8,#BEE6F2);
+  --lobby-hallfloor:linear-gradient(180deg,#EFE1BE,#E3D2A7 60%,#D5C294);
+  --lobby-carpet:linear-gradient(90deg,#F2D488 0 7px,#4FB4D6 7px calc(100% - 7px),#F2D488 calc(100% - 7px));
+  --lobby-door:linear-gradient(90deg,#63C6DF,#4AAECF 58%,#3D9BBE);
+  --lobby-marquee:linear-gradient(180deg,#FFFFFF,#E4F6FC); --lobby-marquee-border:#7FD4EA;
+  --lobby-marquee-ink:#1F7091; --lobby-marquee-b:#2C8CAF; --lobby-marquee-in:#FFFFFF;
+  --lobby-marquee-shadow:rgba(80,160,190,.24);
+  --lobby-stub:linear-gradient(160deg,#4FB4D6,#2C8CAF); --lobby-stub-border:#2C8CAF;
+  --lobby-skip:#71909C; --lobby-art-border:#CDEFF8;
+  --stage-curtain:repeating-linear-gradient(90deg,rgba(10,80,110,.18) 0 3px,rgba(240,254,255,.16) 3px 9px,rgba(10,80,110,.06) 9px 24px,rgba(240,254,255,.10) 24px 30px),linear-gradient(90deg,#3895B6,#5BC0DC 34%,#4FB4D6 58%,#2C7C99);
+  --stage-valance:linear-gradient(180deg,#6FCCE4,#3895B6 75%,#2C7C99);
+  --stage-valance-dot:#2C7C99;
+  --poster-bg:linear-gradient(165deg,#234C5A,#193B46 55%,#102830);
+  --endcard-bg:radial-gradient(circle at 50% 40%,#16333D,#061318 72%);
+  --award-badge-g:linear-gradient(180deg,#D6F6FF,#9FE0F0); --award-badge-ink:#14556B;
+  --award-medal-g:radial-gradient(circle at 35% 30%,#E6FBFF,#A8E4F2 55%,#4FB4D6);
+  --credits-role:#9FD9E8;
+  --seats-filter:hue-rotate(160deg) saturate(.85) brightness(1.02);
+  background-image:
+    radial-gradient(circle at 6% 2%, rgba(79,180,214,.16), transparent 34%),
+    radial-gradient(circle at 94% 8%, rgba(226,246,242,.95), transparent 32%),
+    radial-gradient(circle at 82% 92%, rgba(255,247,217,.9), transparent 30%);
+}
+
+/* ══ 행사 테마 9칸 — 새 테마 카드의 색 띠 ═══════════════ */
+.theme .tone{display:flex;gap:4px;margin-top:9px}
+.theme .tone i{display:block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.theme.is-on .tone i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),0 0 0 2px rgba(255,255,255,.9)}
+.theme.flash{animation:themeFlash 1s ease both}
+@keyframes themeFlash{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,0);transform:none}
+  18%{box-shadow:0 0 0 6px rgba(255,214,150,.55),0 12px 26px rgba(0,0,0,.10);transform:translateY(-2px)}
+  100%{box-shadow:0 0 0 0 rgba(255,255,255,0);transform:none}
+}
+@media(max-width:659px){
+  .themes{grid-template-columns:1fr 1fr;gap:8px}
+  .theme{padding:12px 11px 13px;border-radius:17px}
+  .theme .em{font-size:23px}
+  .theme strong{font-size:14px;margin-top:6px}
+  .theme span{font-size:11.5px;line-height:1.4}
+  .theme .tone i{width:12px;height:12px}
+}
+
+/* ══ 칠판 배경 21종 ════════════════════════════════════ */
+.chapters{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:7px}
+.chapter{padding:0;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.chapter .ch-thumb{position:relative;height:46px;background:#eee;display:grid;place-items:center;font-size:17px;
+  box-shadow:inset 0 -8px 14px rgba(0,0,0,.06)}
+.chapter .ch-thumb span{filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
+.chapter strong{font-size:11.5px;font-weight:900;padding:6px 3px 7px;letter-spacing:-.03em;line-height:1.25}
+.chapter.is-on{border-color:var(--coral);box-shadow:0 6px 16px rgba(233,139,139,.18),inset 0 0 0 1px var(--coral)}
+.ch-group{grid-column:1/-1;font-size:12px;font-weight:900;color:var(--muted2);letter-spacing:.02em;margin:14px 0 0}
+.ch-group:first-child{margin-top:4px}
+
+/* ══ 오프닝 칠판 위 그림(이모지 워터마크) ═══════════════ */
+.open-board{position:relative;overflow:hidden}
+.b-art{position:absolute;right:3%;bottom:-8%;font-size:clamp(64px,15vw,150px);line-height:1;opacity:.16;
+  transform:rotate(-8deg);pointer-events:none;filter:saturate(1.1) drop-shadow(0 6px 18px rgba(0,0,0,.25));z-index:0}
+.board .b-art{font-size:clamp(34px,9vw,70px);opacity:.15;right:2%;bottom:-10%}
+.open-board>*:not(.b-art){position:relative;z-index:1}
+
+/* ══ 오프닝 칠판 ‘오늘의 주인공’ 줄 ════════════════════ */
+.ob-hero{margin-top:clamp(8px,1.4vh,14px);font-size:clamp(12px,1.7vw,17px);font-weight:800;color:var(--bd-sub,#D9E9CE);
+  letter-spacing:-.01em;line-height:1.5}
+.ob-hero b{color:var(--bd-ink,#FFFDF2);font-weight:900}
+
+/* ══ 로비 장식 (테마별 이모지 · 눈 · 색종이) ═══════════ */
+.lobby-decor{position:absolute;inset:0;z-index:11;pointer-events:none;overflow:hidden}
+.lobby-decor .de{position:absolute;line-height:1;font-size:clamp(22px,5vw,40px);opacity:.95;
+  filter:drop-shadow(0 8px 16px rgba(60,30,20,.28));animation:deFloat 5.6s ease-in-out infinite}
+@keyframes deFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.snowfield{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+.snowfield i{position:absolute;top:-8%;border-radius:50%;background:#fff;
+  box-shadow:0 0 6px rgba(255,255,255,.85);animation:snowFall linear infinite}
+@keyframes snowFall{from{transform:translate3d(0,-10%,0)}to{transform:translate3d(28px,112vh,0)}}
+.bubbles{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+.bubbles i{position:absolute;bottom:-10%;border-radius:50%;border:2px solid rgba(255,255,255,.85);
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9),rgba(190,240,255,.25));
+  animation:bubbleUp linear infinite}
+@keyframes bubbleUp{from{transform:translate3d(0,0,0)}to{transform:translate3d(-16px,-112vh,0)}}
+@media(prefers-reduced-motion:reduce){
+  .lobby-decor .de,.snowfield i,.bubbles i{animation:none}
+}
+
+/* ══ 생일 축하 순간 (케이크 · 초 · 색종이) ══════════════ */
+.bd-conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bd-conf i{position:absolute;top:-4%;width:8px;height:13px;border-radius:2px;opacity:.9;animation:confFall linear infinite}
+@keyframes confFall{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(112vh) rotate(300deg)}}
+.bday-wrap{position:relative}
+.bd-kicker{font-size:clamp(12px,1.8vw,16px);font-weight:900;letter-spacing:.14em;color:#FFD98F}
+.bd-name{font-size:clamp(38px,8.4vw,84px);font-weight:900;letter-spacing:-.05em;line-height:1.1;color:#FFFDF5;
+  text-shadow:0 6px 26px rgba(255,180,150,.4)}
+.bd-face{width:clamp(64px,12vw,104px);height:clamp(64px,12vw,104px);border-radius:50%;background:#FFF9F0;
+  display:grid;place-items:center;font-size:clamp(30px,6vw,50px);overflow:visible;
+  box-shadow:0 0 0 5px rgba(255,224,170,.35),0 14px 34px rgba(0,0,0,.42)}
+.bd-face img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.bd-cake{position:relative;width:clamp(140px,25vw,220px);height:clamp(74px,13vw,112px);margin-top:clamp(46px,7vh,66px);
+  border-radius:14px 14px 22px 22px;
+  background:linear-gradient(180deg,#FFF0F6 0 30%,#F8C3D8 30% 64%,#F3AEC9 64% 100%);
+  box-shadow:0 20px 42px rgba(0,0,0,.42),inset 0 -10px 0 rgba(255,255,255,.22)}
+.bd-cake::before{content:"";position:absolute;left:-7px;right:-7px;top:-11px;height:24px;border-radius:14px;
+  background:linear-gradient(180deg,#FFF7FB,#FFD9E8);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.bd-cake::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:18px;border-radius:0 0 22px 22px;
+  background:linear-gradient(180deg,#E9C08F,#D8A874);z-index:-1}
+.bd-candle{position:absolute;bottom:100%;width:7px;height:clamp(18px,3vw,28px);transform:translateX(-50%);
+  background:linear-gradient(180deg,#FFFBE6,#F0D689);border-radius:3px 3px 2px 2px}
+.bd-candle::before{content:"";position:absolute;left:50%;top:-13px;transform:translateX(-50%);
+  width:9px;height:14px;border-radius:50% 50% 46% 46%;
+  background:radial-gradient(circle at 50% 68%,#FFF6C0,#FFB43B 58%,#EE7A16);
+  box-shadow:0 0 16px 6px rgba(255,180,80,.55);animation:flame 1.2s ease-in-out infinite}
+@keyframes flame{0%,100%{transform:translateX(-50%) scale(1) rotate(-3deg)}50%{transform:translateX(-50%) scale(1.08) rotate(3deg)}}
+.bd-msg{font-size:clamp(13px,2vw,19px);font-weight:800;color:#FFE6D6;letter-spacing:-.02em;line-height:1.55}
+.bd-count{font-size:clamp(11px,1.5vw,14px);color:rgba(255,246,234,.6);font-weight:800;letter-spacing:.08em}
+.bd-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.bd-chip{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:9px 14px;font-size:13.5px;
+  font-weight:800;min-height:42px;color:var(--ink2)}
+.bd-chip.is-on{border-color:#C75F92;background:#FDEBF4;color:#AC4C7B;box-shadow:0 4px 12px rgba(199,95,146,.18)}
+.bd-chip.is-on::before{content:"🎂 "}
+#bdayCard{display:none}
+body[data-concept="bday"] #bdayCard{display:block}
+
 </style>
 </head>
 <body>
@@ -891,7 +1311,7 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
     <div class="lst-glitter" aria-hidden="true"></div>
     <div class="lticket" id="lobbyTicket">
       <div class="lt-body">
-        <span class="lt-kicker">특별 상영</span>
+        <span class="lt-kicker" id="lobbyKicker">특별 상영</span>
         <div class="lt-name">우리반 작은 영화관</div>
         <p class="lt-desc">사진 몇 장이면 우리 반이 영화가 됩니다</p>
         <div class="lt-meta"><span>🎬 오프닝</span><span>📷 장면</span><span>🏅 시상식</span><span>💌 편지</span><span>🎞️ NG</span></div>
@@ -910,13 +1330,13 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
     <div class="lhall-wall" aria-hidden="true"></div>
     <div class="lhall-wainscot" aria-hidden="true"></div>
     <div class="lhall-bulbs" aria-hidden="true"></div>
-    <div class="lhall-art l" aria-hidden="true"><span>🌷</span></div>
-    <div class="lhall-art r" aria-hidden="true"><span>🌙</span></div>
+    <div class="lhall-art l" aria-hidden="true"><span id="lhallArtL">🌷</span></div>
+    <div class="lhall-art r" aria-hidden="true"><span id="lhallArtR">🌙</span></div>
     <div class="lhall-lamp l" aria-hidden="true"></div>
     <div class="lhall-lamp r" aria-hidden="true"></div>
     <div class="lhall-carpet" aria-hidden="true"></div>
     <div class="lhall-floor" aria-hidden="true"></div>
-    <div class="lmarquee"><b>1관</b> · 우리반 작은 영화관 <span class="dot" aria-hidden="true"></span> 상영중</div>
+    <div class="lmarquee"><b>1관</b> · <span id="lobbyMarquee">우리반 작은 영화관</span> <span class="dot" aria-hidden="true"></span> 상영중</div>
     <div class="ldoorway">
       <div class="ldoorframe" aria-hidden="true"></div>
       <div class="ldoors">
@@ -929,6 +1349,9 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
       <button class="lskip" id="lobbySkip">바로 만들기</button>
     </div>
   </div>
+  <div class="lobby-decor" id="lobbyDecor" aria-hidden="true"></div>
+  <div class="snowfield" id="lobbySnow" aria-hidden="true"></div>
+  <div class="bubbles" id="lobbyBubbles" aria-hidden="true"></div>
 </div>
 
 <header class="top">
@@ -1023,6 +1446,48 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
             <strong>1년 성장 기록</strong>
             <span>처음과 지금을 나란히 보여 주기</span>
           </label>
+          <label class="theme" data-theme="xmas">
+            <input type="radio" name="theme" value="xmas">
+            <span class="em" aria-hidden="true">🎄</span>
+            <strong>크리스마스 · 겨울 상영회</strong>
+            <span>산타 · 트리 · 눈, 캐롤 오르골</span>
+            <i class="tone" aria-hidden="true"><i style="background:#B33A34"></i><i style="background:#1E5C3F"></i><i style="background:#C8A34B"></i></i>
+          </label>
+          <label class="theme" data-theme="bday">
+            <input type="radio" name="theme" value="bday">
+            <span class="em" aria-hidden="true">🎂</span>
+            <strong>생일 축하</strong>
+            <span>오늘의 주인공, 케이크와 초</span>
+            <i class="tone" aria-hidden="true"><i style="background:#E884B2"></i><i style="background:#FFF6DA"></i><i style="background:#F1EBFB"></i></i>
+          </label>
+          <label class="theme" data-theme="school">
+            <input type="radio" name="theme" value="school">
+            <span class="em" aria-hidden="true">🌱</span>
+            <strong>입학 · 새 학기</strong>
+            <span>3월, 새 반을 환영하는 날</span>
+            <i class="tone" aria-hidden="true"><i style="background:#8CC46A"></i><i style="background:#FFF3B0"></i><i style="background:#EDF3FB"></i></i>
+          </label>
+          <label class="theme" data-theme="sports">
+            <input type="radio" name="theme" value="sports">
+            <span class="em" aria-hidden="true">🏃</span>
+            <strong>운동회 · 가족 참여</strong>
+            <span>가족 운동회, 깃발과 메달</span>
+            <i class="tone" aria-hidden="true"><i style="background:#3E8AB5"></i><i style="background:#EF8A4B"></i><i style="background:#2F8F55"></i></i>
+          </label>
+          <label class="theme" data-theme="kidsday">
+            <input type="radio" name="theme" value="kidsday">
+            <span class="em" aria-hidden="true">🦋</span>
+            <strong>어린이날 · 봄 소풍</strong>
+            <span>5월, 볕과 나비와 소풍</span>
+            <i class="tone" aria-hidden="true"><i style="background:#EFC955"></i><i style="background:#8FC46B"></i><i style="background:#BFE3F7"></i></i>
+          </label>
+          <label class="theme" data-theme="water">
+            <input type="radio" name="theme" value="water">
+            <span class="em" aria-hidden="true">🏖️</span>
+            <strong>여름 물놀이 · 캠프</strong>
+            <span>물빛 · 튜브 · 모래사장</span>
+            <i class="tone" aria-hidden="true"><i style="background:#4FB4D6"></i><i style="background:#E2F6F2"></i><i style="background:#F2D488"></i></i>
+          </label>
         </div>
       </div>
       <div class="two">
@@ -1065,6 +1530,7 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
         <div class="chips" id="titleChips"></div>
       </div>
       <div class="board" id="board" aria-live="polite">
+        <span class="b-art" id="boardArt" aria-hidden="true"></span>
         <span class="b-tag">칠판 미리보기</span>
         <div class="b-org" id="boardOrg">행복유치원 · 햇살반</div>
         <div class="b-title" id="boardTitle">햇살반, 1년의 작은 영화</div>
@@ -1099,6 +1565,7 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
         </div>
       </div>
       <div class="board v-board" id="boardPreview" aria-live="polite">
+        <span class="b-art" id="pvArt" aria-hidden="true"></span>
         <span class="b-tag">칠판 미리보기</span>
         <div class="b-org" id="pvOrg">행복유치원 · 햇살반</div>
         <div class="b-title" id="pvTitle">햇살반, 1년의 작은 영화</div>
@@ -1175,6 +1642,23 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
         <label>친구들 얼굴 꾸미기 <span class="hint">선택 · 시상식과 엔딩 크레딧에 나옵니다</span></label>
         <div class="cast" id="kidCast"></div>
         <div class="cast-note" id="castNote">위쪽에 친구들 이름을 넣으면 여기에 한 명씩 생겨요.</div>
+      </div>
+    </div>
+
+    <div class="card rose" id="bdayCard">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">🎂</span>
+        <div>
+          <h3>생일자 고르기</h3>
+          <p>생일 축하 테마에서만 나옵니다. 위 명단에서 오늘 생일인 친구를 눌러 주세요 — 고른 친구마다 자기 이름이 들어간 생일 장면이 차례로 나옵니다.</p>
+        </div>
+        <div class="right"><span class="chip" id="bdayCount" style="background:var(--coral-soft);border-color:#F7DEDE;color:var(--coral-ink2)">0명</span></div>
+      </div>
+      <div class="bd-chips" id="bdayChips"></div>
+      <div class="cast-note" id="bdayNote">위쪽에 친구들 이름을 넣으면 여기에 한 명씩 생겨요.</div>
+      <div class="chips">
+        <button class="chip small" id="bdayAll">🎂 명단 전부 생일자로</button>
+        <button class="chip small" id="bdayClear">🧹 생일자 비우기</button>
       </div>
     </div>
 
@@ -1283,7 +1767,7 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
         <label class="sw"><input type="checkbox" id="cheerSw" aria-label="함성 게이지"><i></i></label>
       </div>
       <div class="switch">
-        <div class="lab">배경음악 <small>따뜻한 오르골 · 피아노</small></div>
+        <div class="lab">배경음악 <small id="bgmHint">따뜻한 오르골 · 피아노</small></div>
         <label class="sw"><input type="checkbox" id="bgmSw" checked aria-label="배경음악"><i></i></label>
       </div>
       <div class="switch">
@@ -1552,9 +2036,64 @@ var THEMES = {
            titles:['오늘은 우리가 주인공','노래하는 {cls}','작은 무대, 큰 박수'] },
   growth:{ label:'1년 성장 기록', emoji:'🌱',
            subs:['처음과 지금을 나란히','한 뼘 더 자란 우리'],
-           titles:['처음과 지금, 우리의 1년','한 뼘 더 자란 {cls}','{cls} 성장 일기'] }
+           titles:['처음과 지금, 우리의 1년','한 뼘 더 자란 {cls}','{cls} 성장 일기'] },
+  xmas:  { label:'크리스마스 · 겨울 상영회', emoji:'🎄',
+           subs:['산타와 트리, 눈 내리는 밤','메리 크리스마스, 우리 반'],
+           titles:['{cls}의 크리스마스 상영회','메리 크리스마스, {cls}','겨울밤, 우리 반 영화관'] },
+  bday:  { label:'생일 축하', emoji:'🎂',
+           subs:['오늘의 주인공을 위한 상영회','케이크와 초, 그리고 우리 반'],
+           titles:['오늘의 주인공, 우리 반','생일 축하해, {cls}','{cls}의 생일 상영회'] },
+  school:{ label:'입학 · 새 학기', emoji:'🌱',
+           subs:['3월, 새 반의 첫 상영회','처음 만난 우리 반'],
+           titles:['{cls} 첫 상영회','안녕, 새 학기','우리의 첫 장면'] },
+  sports:{ label:'운동회 · 가족 참여', emoji:'🏃',
+           subs:['가족과 함께 뛴 운동회','깃발과 메달, 그리고 함성'],
+           titles:['{cls} 가족 운동회','달려라, 우리 반','함성 가득한 운동장'] },
+  kidsday:{ label:'어린이날 · 봄 소풍', emoji:'🦋',
+           subs:['5월의 볕, 나비와 소풍','어린이날 특별 상영회'],
+           titles:['어린이날, 우리 반 소풍','5월의 {cls}','나비 따라 소풍 가는 날'] },
+  water: { label:'여름 물놀이 · 캠프', emoji:'🏖️',
+           subs:['물빛 가득한 여름 캠프','튜브와 모래사장'],
+           titles:['{cls} 여름 물놀이','시원한 여름, 우리 반','물빛 캠프의 하루'] }
 };
-var THEME_ORDER = ['grad','party','growth'];
+var THEME_ORDER = ['grad','party','growth','xmas','bday','school','sports','kidsday','water'];
+var BASE_THEMES = { grad:1, party:1, growth:1 };
+
+/* 테마가 함께 바꾸는 것들 — 로비 장식 · 마퀴 문구 · 티켓 배지 ·
+   시상식 이름 · 엔딩 그림 · 오르골 · 기본 칠판 배경.
+   기본 3종은 값이 지금과 같아 화면이 그대로입니다. */
+var THEME_ART = {
+  grad:  { marquee:'우리반 작은 영화관', arts:['🌷','🌙'], kicker:'특별 상영',
+           award:'🏅 성장 시상식', ending:'🎬', bgm:'따뜻한 오르골 · 피아노', chapters:[], decor:'' },
+  party: { marquee:'우리반 작은 영화관', arts:['🌷','🌙'], kicker:'특별 상영',
+           award:'🏅 성장 시상식', ending:'🎬', bgm:'따뜻한 오르골 · 피아노', chapters:[], decor:'' },
+  growth:{ marquee:'우리반 작은 영화관', arts:['🌷','🌙'], kicker:'특별 상영',
+           award:'🏅 성장 시상식', ending:'🎬', bgm:'따뜻한 오르골 · 피아노', chapters:[], decor:'' },
+  xmas:  { marquee:'크리스마스 특별 상영회', arts:['🎄','🎁'], kicker:'🎄 크리스마스 특별 상영',
+           badge:'🎄 크리스마스 상영회', award:'🎄 성탄 시상식', ending:'🎅',
+           bgm:'캐롤 풍 오르골 (직접 만든 멜로디)',
+           chapters:['tree','snownight','workshop'], decor:'xmas' },
+  bday:  { marquee:'생일 축하 상영회', arts:['🎈','🎁'], kicker:'🎂 생일 축하 상영',
+           badge:'🎂 생일 축하 상영회', award:'🎂 생일 축하', ending:'🎂',
+           bgm:'생일 풍 오르골 (직접 만든 멜로디)',
+           chapters:['cake','balloons'], decor:'bday' },
+  school:{ marquee:'새 학기 첫 상영회', arts:['🌸','🌱'], kicker:'🌱 새 학기 첫 상영',
+           badge:'🌱 새 학기 첫 상영회', award:'🌱 새 학기 시상식', ending:'🌱',
+           bgm:'봄볕 오르골 (직접 만든 멜로디)',
+           chapters:['garden','newclass'], decor:'school' },
+  sports:{ marquee:'가족 운동회 상영회', arts:['🚩','🏅'], kicker:'🏃 가족 운동회 상영',
+           badge:'🏃 가족 운동회 상영회', award:'🏅 운동회 시상식', ending:'🏅',
+           bgm:'씩씩한 행진 오르골 (직접 만든 멜로디)',
+           chapters:['field','track'], decor:'sports' },
+  kidsday:{ marquee:'어린이날 · 봄 소풍 상영회', arts:['🦋','🌼'], kicker:'🦋 어린이날 봄 소풍 상영',
+           badge:'🦋 어린이날 상영회', award:'🌼 어린이날 시상식', ending:'🦋',
+           bgm:'소풍 가는 날 오르골 (직접 만든 멜로디)',
+           chapters:['orchard','picnic'], decor:'kidsday' },
+  water: { marquee:'여름 물놀이 · 캠프 상영회', arts:['🛟','🍉'], kicker:'🏖️ 여름 캠프 상영',
+           badge:'🏖️ 여름 캠프 상영회', award:'🏖️ 여름 캠프 시상식', ending:'🏖️',
+           bgm:'물빛 오르골 (직접 만든 멜로디)',
+           chapters:['pool','beach'], decor:'water' }
+};
 
 var PRESETS = [
   { award:'웃음천사상',     reason:'하루도 빠짐없이 교실을 환하게 웃음으로 채워 주었어요.' },
@@ -1600,6 +2139,59 @@ var ART = (function(){
   };
   return function(key){ return map[key] || map.art1; };
 })();
+
+/* ══════════════════════════════════════════════════════════════
+   3-1. 테마별 오르골 악보 — 음계·템포만 바꿉니다 (오디오 파일 추가 없음)
+   기본 3종은 예전 값 그대로(err)라 소리가 바뀌지 않습니다.
+   ══════════════════════════════════════════════════════════════ */
+var BASE_SCORE = {
+  beat:.86, pat:[0,2,1,3,2,1,3,2],
+  prog:[
+    {bass:130.81, ch:[329.63,392.00,523.25,659.25]},   /* C  */
+    {bass:196.00, ch:[293.66,392.00,493.88,587.33]},   /* G  */
+    {bass:220.00, ch:[329.63,440.00,523.25,659.25]},   /* Am */
+    {bass:174.61, ch:[349.23,440.00,523.25,698.46]}    /* F  */
+  ]
+};
+var SCORES = {
+  /* 크리스마스 — 느린 종소리, F–Dm–B♭–C (캐롤 분위기의 자체 아르페지오) */
+  xmas:  { beat:1.02, pat:[0,3,2,3,1,3,0,2], prog:[
+    {bass:174.61, ch:[349.23,440.00,523.25,698.46]},
+    {bass:146.83, ch:[293.66,369.99,440.00,587.33]},
+    {bass:116.54, ch:[233.08,293.66,349.23,466.16]},
+    {bass:130.81, ch:[261.63,329.63,392.00,523.25]} ] },
+  /* 생일 — 밝고 통통 튀는 높은 오르골, C–G–Am–F */
+  bday:  { beat:.62, pat:[0,1,2,3,2,3,1,2], prog:[
+    {bass:196.00, ch:[392.00,493.88,587.33,783.99]},
+    {bass:261.63, ch:[523.25,659.25,783.99,1046.50]},
+    {bass:220.00, ch:[440.00,523.25,659.25,880.00]},
+    {bass:174.61, ch:[349.23,440.00,523.25,698.46]} ] },
+  /* 입학 — 맑고 천천히 오르는 G–C–Em–D */
+  school:{ beat:.92, pat:[0,2,1,3,3,1,2,0], prog:[
+    {bass:196.00, ch:[392.00,493.88,587.33,783.99]},
+    {bass:261.63, ch:[523.25,659.25,783.99,1046.50]},
+    {bass:164.81, ch:[329.63,392.00,493.88,659.25]},
+    {bass:293.66, ch:[587.33,739.99,880.00,1174.66]} ] },
+  /* 운동회 — 빠른 행진, F–C–Dm–B♭ */
+  sports:{ beat:.58, pat:[0,1,0,2,1,0,3,2], prog:[
+    {bass:174.61, ch:[349.23,440.00,523.25,698.46]},
+    {bass:261.63, ch:[523.25,659.25,783.99,1046.50]},
+    {bass:146.83, ch:[293.66,349.23,440.00,587.33]},
+    {bass:233.08, ch:[466.16,587.33,698.46,932.33]} ] },
+  /* 어린이날 — 가볍게 뛰는 C–Am–F–G */
+  kidsday:{ beat:.78, pat:[0,2,3,1,2,3,0,1], prog:[
+    {bass:261.63, ch:[523.25,659.25,783.99,1046.50]},
+    {bass:220.00, ch:[440.00,523.25,659.25,880.00]},
+    {bass:174.61, ch:[349.23,440.00,523.25,698.46]},
+    {bass:196.00, ch:[392.00,493.88,587.33,783.99]} ] },
+  /* 여름 물놀이 — 잔물결처럼 오르내리는 Dm–B♭–F–G */
+  water: { beat:.72, pat:[0,1,2,1,3,2,1,0], prog:[
+    {bass:146.83, ch:[293.66,369.99,440.00,587.33]},
+    {bass:116.54, ch:[233.08,293.66,349.23,466.16]},
+    {bass:174.61, ch:[349.23,440.00,523.25,698.46]},
+    {bass:196.00, ch:[392.00,493.88,587.33,783.99]} ] }
+};
+function scoreFor(theme){ return SCORES[theme] || BASE_SCORE; }
 
 /* ══════════════════════════════════════════════════════════════
    3. 소리 — Web Audio 로 직접 만든 오르골·효과음 (외부 파일 없음)
@@ -1662,13 +2254,8 @@ var Sound = {
     this.playing = true;
     if(typeof UserMusic !== 'undefined' && UserMusic.el){ UserMusic.play(); return; }
     var self = this;
-    var prog = [
-      {bass:130.81, ch:[329.63,392.00,523.25,659.25]},   /* C  */
-      {bass:196.00, ch:[293.66,392.00,493.88,587.33]},   /* G  */
-      {bass:220.00, ch:[329.63,440.00,523.25,659.25]},   /* Am */
-      {bass:174.61, ch:[349.23,440.00,523.25,698.46]}    /* F  */
-    ];
-    var beat = .86, pat = [0,2,1,3,2,1,3,2];
+    var sc = scoreFor(state && state.theme);
+    var prog = sc.prog, beat = sc.beat, pat = sc.pat;
     var barDur = beat*4, loopDur = barDur*prog.length;
     function schedule(){
       if(!self.playing) return;
@@ -1766,7 +2353,8 @@ var state = {
   awards:[], letterText:'', letterAuto:true,
   dur:4, speed:'normal', bgm:true, sfx:true,
   step:1,
-  chapter:'class', boardTitle:'', boardCap:'', advance:'auto', cheer:false, faces:{}, musicName:''
+  chapter:'class', chapterAuto:true, bdayKids:[],
+  boardTitle:'', boardCap:'', advance:'auto', cheer:false, faces:{}, musicName:''
 };
 
 function defaultTitle(){
@@ -1896,6 +2484,7 @@ function renderKids(){
     ? kids.map(function(k){ return '<span class="kid">'+esc(k)+'</span>'; }).join('')
     : '<span class="kid blank">이름을 넣으면 여기에 차례대로 보여요</span>';
   renderCast();
+  renderBday();
   updateSummary();
 }
 
@@ -1918,6 +2507,29 @@ function renderPresets(){
   $('#presetChips').innerHTML = PRESETS.map(function(p){
     return '<button class="chip small" data-preset="'+esc(p.award)+'">'+esc(p.award)+'</button>';
   }).join('');
+}
+
+/* ── 생일 축하 — 반 명단에서 생일자를 여러 명 골라 각자 장면을 만듭니다 ── */
+var CONF_COLORS = ['#F2AFCC','#FFD98F','#A8DCC0','#B8CDF5','#F7C6A0','#E0C3F2'];
+function bdayKidsFromState(){
+  var kids = parseKids(state.kidsRaw);
+  return state.bdayKids.filter(function(n){ return kids.indexOf(n) >= 0; });
+}
+function renderBday(){
+  var box = $('#bdayChips'); if(!box) return;
+  var kids = parseKids(state.kidsRaw);
+  var sel = bdayKidsFromState();
+  box.innerHTML = kids.map(function(n){
+    var on = sel.indexOf(n) >= 0;
+    return '<button type="button" class="bd-chip'+(on?' is-on':'')+'" data-bd="'+esc(n)+'" aria-pressed="'+on+'">'+esc(n)+'</button>';
+  }).join('');
+  var note = $('#bdayNote'); if(note) note.hidden = kids.length > 0;
+  var cnt = $('#bdayCount'); if(cnt) cnt.textContent = sel.length + '명';
+}
+function toggleBday(name){
+  var i = state.bdayKids.indexOf(name);
+  if(i >= 0) state.bdayKids.splice(i,1); else state.bdayKids.push(name);
+  renderBday();
 }
 
 function updateSummary(){
@@ -2066,9 +2678,20 @@ function openHTML(f){
   var tag = THEMES[f.theme] || THEMES.grad;
   var ch = chapterOf(f.chapter);
   var bstyle = '--bd-bg:'+ch.bg+';--bd-frame1:'+ch.f1+';--bd-frame2:'+ch.f2+';--bd-ink:'+ch.ink+';--bd-sub:'+ch.sub;
+  var art = ch.art ? '<span class="b-art" aria-hidden="true">'+ch.art+'</span>' : '';
+  var hero = '';
+  if(f.theme === 'bday'){
+    var bk = (f.bdayKids || []).filter(Boolean);
+    if(bk.length){
+      hero = '<div class="ob-hero">🎂 오늘의 주인공 <b>'+esc(bk.slice(0,3).join(' · '))
+        + (bk.length > 3 ? ' 외 '+(bk.length-3)+'명' : '')+'</b></div>';
+    }
+  }
   return '<div class="moment"><div class="open-board" style="'+bstyle+'">'
+    + art
     + '<div class="ob-org">'+esc((f.org||'우리 원')+' · '+(f.cls||'우리 반'))+'</div>'
     + '<h2>'+esc((f.boardTitle||'').trim() || f.title)+'</h2>'
+    + hero
     + '<div class="ob-line"></div>'
     + '<div class="ob-sub">'+esc(tag.label)+'</div>'
     + '<div class="ob-date">'+esc(MONTH_LABEL)+'</div>'
@@ -2082,6 +2705,50 @@ function sceneHTML(s, dur){
   }
   return '<div class="bgimg" style="background-image:url(&quot;'+esc(s.src)+'&quot;)"></div>'
     + '<img class="media kb" style="--kb:'+dur+'s" src="'+esc(s.src)+'" alt="">';
+}
+function bdayHTML(name, i, total){
+  var face = faceOf(name);
+  var head = face ? '<div class="bd-face">'+faceInner(face)+'</div>' : '';
+  var candles = '';
+  [26,50,74].forEach(function(left){
+    candles += '<span class="bd-candle" style="left:'+left+'%"></span>';
+  });
+  var conf = '';
+  for(var k=0;k<14;k++){
+    conf += '<i style="left:'+(k*7+3)+'%;background:'+CONF_COLORS[k%6]
+      + ';animation-duration:'+(2.6+(k%5)*0.5).toFixed(1)+'s;animation-delay:'+((k%7)*0.22).toFixed(2)+'s"></i>';
+  }
+  return '<div class="moment bday-wrap">'
+    + '<span class="bd-conf" aria-hidden="true">'+conf+'</span>'
+    + '<div class="bd-count">'+(total>1 ? (i+1)+' / '+total : '생일 축하')+'</div>'
+    + '<div class="bd-kicker">🎂 오늘의 주인공</div>'
+    + head
+    + '<div class="bd-name">'+esc((name||'').trim() || '우리 반 친구')+'</div>'
+    + '<div class="bd-cake">'+candles+'</div>'
+    + '<div class="bd-msg">생일 축하해! 우리 반 친구들이 다 같이 노래해요 🎶</div>'
+    + '</div>';
+}
+async function segBday(f, token){
+  var kids = (f.bdayKids || []).filter(Boolean);
+  if(!kids.length) return 'ok';
+  setHud('🎂 생일 축하');
+  setCaption('');
+  setSlide('<div class="moment bday-wrap"><div class="bd-kicker">🎂 오늘의 주인공</div>'
+    + '<div class="award-name" style="font-size:clamp(26px,5vw,48px)">생일 축하합니다!</div>'
+    + '<div class="bd-msg">'+(kids.length>1 ? kids.length+'명의 생일을 한 번에 🎉' : '케이크의 초를 불어 볼까요?')+'</div></div>');
+  Sound.sparkle();
+  if(await nap(2200, token) === 'abort') return 'abort';
+  for(var i=0;i<kids.length;i++){
+    /* ‘다음’을 누르면 다음 생일자로 넘어갑니다(전체를 건너뛰지 않음) */
+    Show.skip = false;
+    await swapCard(bdayHTML(kids[i], i, kids.length), token);
+    Sound.chime();
+    sparkle();
+    if(await nap(5400, token) === 'abort') return 'abort';
+  }
+  Sound.applause();
+  await nap(1600, token);
+  return 'ok';
 }
 function awardHTML(a, i, total){
   var face = faceOf(a.name);
@@ -2241,7 +2908,7 @@ async function segScene(f, s, token, idx, total){
 async function segAwards(f, token){
   var list = f.awards.filter(function(a){ return (a.name||'').trim() || (a.award||'').trim(); });
   if(!list.length) return 'ok';
-  setHud('🏅 성장 시상식');
+  setHud((THEME_ART[f.theme] || {}).award || '🏅 성장 시상식');
   setCaption('');
   setSlide('<div class="moment award-wrap"><div class="award-medal">🏆</div>'
     + '<div class="award-count">성장 시상식</div>'
@@ -2325,7 +2992,9 @@ async function segNg(f, s, token, i, total){
 function buildSegments(f){
   var segs = [{t:'open'}];
   f.scenes.forEach(function(s,i){ segs.push({t:'scene', s:s, i:i, n:f.scenes.length}); });
-  if(f.awards.filter(function(a){return (a.name||'').trim()||(a.award||'').trim();}).length) segs.push({t:'awards'});
+  var bkids = (f.bdayKids || []).filter(Boolean);
+  if(f.theme === 'bday' && bkids.length) segs.push({t:'bday'});
+  else if(f.awards.filter(function(a){return (a.name||'').trim()||(a.award||'').trim();}).length) segs.push({t:'awards'});
   if((f.letter||'').trim()) segs.push({t:'letter'});
   segs.push({t:'credits'});
   f.ng.forEach(function(s,i){ segs.push({t:'ng', s:s, i:i, n:f.ng.length}); });
@@ -2365,6 +3034,7 @@ async function playFilm(film){
     if(seg.t === 'open') r = await segOpen(film, token);
     else if(seg.t === 'scene') r = await segScene(film, seg.s, token, seg.i, seg.n);
     else if(seg.t === 'awards') r = await segAwards(film, token);
+    else if(seg.t === 'bday') r = await segBday(film, token);
     else if(seg.t === 'letter') r = await segLetter(film, token);
     else if(seg.t === 'credits') r = await segCredits(film, token);
     else if(seg.t === 'ng') r = await segNg(film, seg.s, token, seg.i, seg.n);
@@ -2437,6 +3107,7 @@ function filmFromState(){
     firstCaption: (state.boardCap||'').trim(),
     advance: state.advance,
     cheer: !!state.cheer,
+    bdayKids: bdayKidsFromState(),
     faces: state.faces
   };
 }
@@ -2466,11 +3137,7 @@ function bind(){
   ['org','cls','director','teacher'].forEach(function(id){ $('#'+id).addEventListener('input', onPlan); });
 
   $$('.theme').forEach(function(lab){
-    lab.addEventListener('click', function(){
-      state.theme = lab.dataset.theme;
-      $$('.theme').forEach(function(x){ x.classList.toggle('is-on', x===lab); });
-      renderTitleChips(); renderBoard(); updateSummary();
-    });
+    lab.addEventListener('click', function(){ setTheme(lab.dataset.theme, true); });
   });
 
   $('#title').addEventListener('input', function(){
@@ -2760,10 +3427,60 @@ var CHAPTERS = {
   autumn:   { name:'가을',   em:'🍂', c1:'#F8E5C9', c2:'#EFCBA4', bg:'linear-gradient(160deg,#F8E5C9,#EFCBA4)', f1:'#C99C6A', f2:'#B4864F', ink:'#6B4A28', sub:'#8A6436' },
   winter:   { name:'겨울',   em:'❄️', c1:'#EDF4FA', c2:'#D2E3F2', bg:'linear-gradient(160deg,#EDF4FA,#D2E3F2)', f1:'#AFC7DC', f2:'#96B2CB', ink:'#3E5C77', sub:'#5B7C98' },
   night:    { name:'밤하늘', em:'🌙', c1:'#3E3D5A', c2:'#232338', bg:'radial-gradient(1.5px 1.5px at 18% 22%,#FFF6D8 0 55%,transparent 60%),radial-gradient(1.5px 1.5px at 34% 62%,#FFF6D8 0 55%,transparent 60%),radial-gradient(1.3px 1.3px at 58% 18%,#FFF6D8 0 55%,transparent 60%),radial-gradient(1.4px 1.4px at 76% 48%,#FFF6D8 0 55%,transparent 60%),radial-gradient(1.3px 1.3px at 88% 24%,#FFF6D8 0 55%,transparent 60%),radial-gradient(1.2px 1.2px at 46% 84%,#FFF6D8 0 55%,transparent 60%),linear-gradient(160deg,#3E3D5A,#232338)', f1:'#7C7B9E', f2:'#615F80', ink:'#FFF7E6', sub:'#D6D2EE' },
-  festival: { name:'축제',   em:'🎉', c1:'#FFE8CA', c2:'#F9D6D0', bg:'linear-gradient(160deg,#FFE8CA,#F9D6D0)', f1:'#E7B08C', f2:'#D89A74', ink:'#7A3E3E', sub:'#9C5F55' }
+  festival: { name:'축제',   em:'🎉', c1:'#FFE8CA', c2:'#F9D6D0', bg:'linear-gradient(160deg,#FFE8CA,#F9D6D0)', f1:'#E7B08C', f2:'#D89A74', ink:'#7A3E3E', sub:'#9C5F55' },
+
+  /* ── 새로 늘어난 배경 (CSS 그라디언트·점·문양만으로 그림) ── */
+  board:    { name:'칠판', em:'🧑‍🏫', art:'', c1:'#42513F', c2:'#2E3A31',
+    bg:'repeating-linear-gradient(102deg,rgba(255,255,255,.055) 0 2px,transparent 2px 36px),repeating-linear-gradient(16deg,rgba(255,255,255,.035) 0 1.5px,transparent 1.5px 44px),linear-gradient(160deg,#42513F,#2E3A31)',
+    f1:'#C9C2B2', f2:'#A9A292', ink:'#F4F6EC', sub:'#CBD6C6' },
+  tree:     { name:'트리 앞', em:'🎄', art:'🎄', c1:'#173F2E', c2:'#0B1E16',
+    bg:'radial-gradient(2.6px 2.6px at 14% 24%,#FFE9A6 0 60%,transparent 62%),radial-gradient(2.2px 2.2px at 38% 12%,#FFF3CC 0 60%,transparent 62%),radial-gradient(2.4px 2.4px at 66% 28%,#FFD98F 0 60%,transparent 62%),radial-gradient(2px 2px at 86% 16%,#FFF6D8 0 60%,transparent 62%),radial-gradient(2px 2px at 52% 44%,#FFE9A6 0 60%,transparent 62%),radial-gradient(1.8px 1.8px at 24% 60%,#FFF6D8 0 60%,transparent 62%),linear-gradient(180deg,#173F2E,#0B1E16 70%,#07120D)',
+    f1:'#C8A34B', f2:'#A9832F', ink:'#FFF7E4', sub:'#D8E8C9' },
+  snownight:{ name:'눈 내리는 밤', em:'🌨️', art:'🌨️', c1:'#22314F', c2:'#0D1730',
+    bg:'radial-gradient(2px 2px at 12% 18%,#FFFFFF 0 60%,transparent 62%),radial-gradient(1.6px 1.6px at 30% 40%,#EAF2FF 0 60%,transparent 62%),radial-gradient(1.8px 1.8px at 54% 22%,#FFFFFF 0 60%,transparent 62%),radial-gradient(1.4px 1.4px at 72% 46%,#DCE8FF 0 60%,transparent 62%),radial-gradient(1.6px 1.6px at 86% 26%,#FFFFFF 0 60%,transparent 62%),radial-gradient(1.4px 1.4px at 42% 66%,#EAF2FF 0 60%,transparent 62%),linear-gradient(160deg,#22314F,#131F3A 60%,#0B1428)',
+    f1:'#93A8C9', f2:'#748CB0', ink:'#F6FAFF', sub:'#C6D6EE' },
+  workshop: { name:'산타 작업실', em:'🎅', art:'🎁', c1:'#5A3A26', c2:'#3A2416',
+    bg:'repeating-linear-gradient(90deg,rgba(255,220,170,.07) 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,rgba(255,220,170,.06) 0 2px,transparent 2px 58px),radial-gradient(3px 3px at 22% 34%,#FFD98F 0 60%,transparent 62%),radial-gradient(3px 3px at 68% 28%,#FFCF8A 0 60%,transparent 62%),linear-gradient(165deg,#5A3A26,#40281A 62%,#2E1C12)',
+    f1:'#C8A34B', f2:'#A9832F', ink:'#FFF3E0', sub:'#F0D0AC' },
+  cake:     { name:'케이크 테이블', em:'🎂', art:'🎂', c1:'#FFF0F6', c2:'#F6D6E4',
+    bg:'radial-gradient(3px 3px at 18% 26%,#F2AFCC 0 60%,transparent 62%),radial-gradient(2.6px 2.6px at 44% 18%,#FFD98F 0 60%,transparent 62%),radial-gradient(2.6px 2.6px at 74% 30%,#A8DCC0 0 60%,transparent 62%),radial-gradient(2.2px 2.2px at 88% 16%,#B8CDF5 0 60%,transparent 62%),linear-gradient(180deg,#FFF7FB 0 58%,#F3D3E2 58% 74%,#E7BFD2 74% 100%)',
+    f1:'#E884B2', f2:'#C75F92', ink:'#8A3E63', sub:'#B0718F' },
+  balloons: { name:'풍선 가득한 방', em:'🎈', art:'🎈', c1:'#F3E9FB', c2:'#FCE5F1',
+    bg:'radial-gradient(22px 26px at 16% 28%,rgba(232,132,178,.75) 0 60%,transparent 66%),radial-gradient(18px 22px at 38% 16%,rgba(255,214,120,.72) 0 60%,transparent 66%),radial-gradient(20px 24px at 62% 32%,rgba(168,220,192,.7) 0 60%,transparent 66%),radial-gradient(16px 20px at 84% 20%,rgba(184,205,245,.7) 0 60%,transparent 66%),linear-gradient(170deg,#F7EEFC,#FCE2F0 65%,#F6D6E6)',
+    f1:'#E884B2', f2:'#C75F92', ink:'#7A3B5C', sub:'#A46F8A' },
+  garden:   { name:'봄꽃 화단', em:'🌷', art:'🌷', c1:'#EDF8DF', c2:'#CFE9B4',
+    bg:'radial-gradient(2.6px 2.6px at 14% 30%,#F2A7C8 0 60%,transparent 62%),radial-gradient(2.6px 2.6px at 30% 22%,#FFF0A8 0 60%,transparent 62%),radial-gradient(2.6px 2.6px at 48% 32%,#F5B7D2 0 60%,transparent 62%),radial-gradient(2.6px 2.6px at 66% 20%,#FFF6BE 0 60%,transparent 62%),radial-gradient(2.6px 2.6px at 82% 30%,#E8A9C9 0 60%,transparent 62%),linear-gradient(180deg,#F3FAE7 0 52%,#D3E9BC 52% 76%,#BEDCA2 76% 100%)',
+    f1:'#9CCB75', f2:'#7FB55C', ink:'#41632F', sub:'#6E8F53' },
+  newclass: { name:'새 칠판', em:'🖍️', art:'✏️', c1:'#2F6150', c2:'#204A3C',
+    bg:'repeating-linear-gradient(100deg,rgba(255,255,255,.06) 0 2px,transparent 2px 38px),radial-gradient(2.4px 2.4px at 24% 30%,rgba(255,255,255,.4) 0 60%,transparent 62%),radial-gradient(2.2px 2.2px at 62% 24%,rgba(255,255,255,.32) 0 60%,transparent 62%),linear-gradient(160deg,#2F6150,#204A3C)',
+    f1:'#D9C79A', f2:'#C0A97A', ink:'#F7FBF0', sub:'#D3E8D8' },
+  field:    { name:'운동장', em:'🏃', art:'🚩', c1:'#CFE9F7', c2:'#8FCB6B',
+    bg:'radial-gradient(2.4px 2.4px at 18% 16%,#FFFFFF 0 60%,transparent 62%),radial-gradient(2px 2px at 78% 12%,#FFFFFF 0 60%,transparent 62%),repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 3px,transparent 3px 60px),linear-gradient(180deg,#D6EEF9 0 38%,#9FD47A 38% 74%,#7FB95D 74% 100%)',
+    f1:'#E2A05E', f2:'#C9853F', ink:'#2F4A22', sub:'#4C6B38' },
+  track:    { name:'트랙', em:'🏁', art:'🏁', c1:'#F6B48F', c2:'#E59A72',
+    bg:'repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 3px,transparent 3px 42px),repeating-linear-gradient(0deg,rgba(160,70,40,.12) 0 1px,transparent 1px 14px),linear-gradient(180deg,#F9C6A4,#E89C74 55%,#D98860)',
+    f1:'#B8663C', f2:'#9B5330', ink:'#5C2C14', sub:'#7E4522' },
+  orchard:  { name:'과수원', em:'🍎', art:'🍎', c1:'#EAF6CF', c2:'#CBE4A0',
+    bg:'radial-gradient(4px 4px at 16% 26%,#E96B5A 0 60%,transparent 62%),radial-gradient(4px 4px at 34% 18%,#E96B5A 0 60%,transparent 62%),radial-gradient(3.6px 3.6px at 52% 30%,#F08070 0 60%,transparent 62%),radial-gradient(4px 4px at 70% 20%,#E96B5A 0 60%,transparent 62%),radial-gradient(3.6px 3.6px at 88% 28%,#F08070 0 60%,transparent 62%),linear-gradient(180deg,#F4FADF 0 48%,#D6E8AC 48% 74%,#BCD692 74% 100%)',
+    f1:'#A8C46E', f2:'#8DAC55', ink:'#3F5523', sub:'#647F3D' },
+  picnic:   { name:'소풍 돗자리', em:'🧺', art:'🧺', c1:'#DCEEF9', c2:'#B9DE9C',
+    bg:'repeating-conic-gradient(from 0deg at 50% 96%,rgba(255,255,255,.34) 0 25%,rgba(232,132,178,.26) 0 50%) 50% 100%/46px 46px no-repeat,repeating-conic-gradient(from 0deg at 50% 96%,rgba(255,255,255,.3) 0 25%,rgba(232,132,178,.22) 0 50%) 0 100%/46px 46px no-repeat,linear-gradient(180deg,#E3F3FB 0 46%,#BFE59F 46% 100%)',
+    f1:'#7FAF5F', f2:'#67954A', ink:'#2E4A24', sub:'#54703F' },
+  pool:     { name:'물놀이장', em:'🏊', art:'🛟', c1:'#BEEBF7', c2:'#7FD3EC',
+    bg:'repeating-radial-gradient(circle at 26% 88%,rgba(255,255,255,.5) 0 2px,transparent 2px 22px),repeating-radial-gradient(circle at 74% 92%,rgba(255,255,255,.4) 0 2px,transparent 2px 26px),linear-gradient(180deg,#D6F4FC 0 26%,#8ED9EE 26% 64%,#5FC0DE 64% 100%)',
+    f1:'#5FAECB', f2:'#4895B2', ink:'#104E63', sub:'#2C6E86' },
+  beach:    { name:'모래사장', em:'🏖️', art:'🏖️', c1:'#BEE6F5', c2:'#6FC7E0',
+    bg:'repeating-radial-gradient(circle at 20% 62%,rgba(255,255,255,.45) 0 2px,transparent 2px 24px),radial-gradient(2.4px 2.4px at 12% 14%,#FFFFFF 0 60%,transparent 62%),radial-gradient(2px 2px at 42% 10%,#FFFFFF 0 60%,transparent 62%),linear-gradient(180deg,#CDEDF9 0 38%,#6FC7E0 38% 55%,#F7E3B4 55% 78%,#EFD59B 78% 100%)',
+    f1:'#D8B27A', f2:'#BE9557', ink:'#2A4A57', sub:'#496C79' }
 };
-var CHAPTER_ORDER = ['class','spring','summer','autumn','winter','night','festival'];
+var CHAPTER_ORDER = ['class','board','night','festival','spring','summer','autumn','winter',
+                     'tree','snownight','workshop','cake','balloons','garden','newclass',
+                     'field','track','orchard','picnic','pool','beach'];
 function chapterOf(key){ return CHAPTERS[key] || CHAPTERS['class']; }
+function chapterGroups(theme){
+  var own = ((THEME_ART[theme]||{}).chapters) || [];
+  return { own: own, rest: CHAPTER_ORDER.filter(function(k){ return own.indexOf(k) < 0; }) };
+}
 function applyBoard(node, key){
   if(!node) return;
   var c = chapterOf(key);
@@ -2772,13 +3489,25 @@ function applyBoard(node, key){
   node.style.setProperty('--bd-frame2', c.f2);
   node.style.setProperty('--bd-ink', c.ink);
   node.style.setProperty('--bd-sub', c.sub);
+  var art = node.querySelector('.b-art');
+  if(art){ art.textContent = c.art || ''; art.hidden = !c.art; }
 }
 function renderChapterList(){
   var box = $('#chapterList'); if(!box) return;
-  box.innerHTML = CHAPTER_ORDER.map(function(k){
+  var g = chapterGroups(state.theme);
+  function chip(k){
+    var c = CHAPTERS[k];
     return '<button type="button" class="chapter'+(state.chapter===k?' is-on':'')+'" data-chapter="'+k+'" role="radio" aria-checked="'+(state.chapter===k)+'">'
-      + '<span class="em" aria-hidden="true">'+CHAPTERS[k].em+'</span><strong>'+CHAPTERS[k].name+'</strong></button>';
-  }).join('');
+      + '<span class="ch-thumb" style="background:'+c.bg+'"><span aria-hidden="true">'+c.em+'</span></span>'
+      + '<strong>'+c.name+'</strong></button>';
+  }
+  var html = '';
+  if(g.own.length){
+    html += '<div class="ch-group">'+esc(THEMES[state.theme].label)+' 배경</div>' + g.own.map(chip).join('');
+    html += '<div class="ch-group">공통 · 계절 배경</div>';
+  }
+  html += g.rest.map(chip).join('');
+  box.innerHTML = html;
 }
 
 /* ── 친구들 얼굴 ─────────────────────────────────────── */
@@ -2836,6 +3565,8 @@ var TICKET_NO = 'A-0001';
 function renderTicket(){
   var box = $('#ticketPreview'); if(!box) return;
   var tag = THEMES[state.theme] || THEMES.grad;
+  var art = THEME_ART[state.theme] || {};
+  var badgeText = art.badge || (tag.emoji + ' ' + tag.label);
   var org = state.org.trim() || '행복유치원';
   var cls = state.cls.trim() || '햇살반';
   var title = currentTitle();
@@ -2844,7 +3575,7 @@ function renderTicket(){
   var date = today.getFullYear() + '.' + (today.getMonth()+1) + '.' + today.getDate();
   box.innerHTML =
       '<div class="tk-main">'
-    +   '<span class="tk-badge">'+esc(tag.emoji)+' '+esc(tag.label)+'</span>'
+    +   '<span class="tk-badge">'+esc(badgeText)+'</span>'
     +   '<div class="tk-title">'+esc(title)+'</div>'
     +   '<div class="tk-grid">'
     +     '<div class="tk-cell"><b>상영관</b><span>'+esc(org)+' · '+esc(cls)+'</span></div>'
@@ -2860,6 +3591,84 @@ function renderTicket(){
     +   '<span class="tk-no">No. '+TICKET_NO+'</span>'
     +   '<span class="tk-bar" aria-hidden="true"></span>'
     + '</div>';
+}
+
+/* ── 테마가 함께 바꾸는 것들 — 로비 장식 · 마퀴 · 음악 · 엔딩 · 기본 배경 ── */
+var DECOR = {
+  xmas:    { items:[{e:'🎄',x:'3%',y:'56%',s:1.2},{e:'🎁',x:'91%',y:'66%'},{e:'⛄',x:'12%',y:'71%'},{e:'🎄',x:'93%',y:'48%',s:.8},{e:'⭐',x:'7%',y:'33%'}] },
+  bday:    { items:[{e:'🎈',x:'4%',y:'40%',s:1.15},{e:'🎈',x:'92%',y:'34%'},{e:'🎉',x:'14%',y:'66%'},{e:'🎁',x:'88%',y:'68%'},{e:'🎈',x:'78%',y:'46%',s:.75}] },
+  school:  { items:[{e:'🌱',x:'5%',y:'64%'},{e:'🌸',x:'91%',y:'44%',s:1.1},{e:'☀️',x:'82%',y:'16%'},{e:'🌷',x:'13%',y:'38%'}] },
+  sports:  { items:[{e:'🚩',x:'4%',y:'44%',s:1.1},{e:'🏅',x:'91%',y:'62%'},{e:'🎽',x:'14%',y:'68%'},{e:'🏁',x:'86%',y:'33%'}] },
+  kidsday: { items:[{e:'🦋',x:'8%',y:'38%',s:1.1},{e:'🌼',x:'90%',y:'60%'},{e:'🧺',x:'12%',y:'70%'},{e:'☀️',x:'88%',y:'24%'}] },
+  water:   { items:[{e:'🛟',x:'5%',y:'60%',s:1.1},{e:'🍉',x:'91%',y:'40%'},{e:'🐠',x:'14%',y:'36%'},{e:'🏖️',x:'88%',y:'68%'}] }
+};
+function snowHTML(n){
+  var out = '';
+  for(var i=0;i<n;i++){
+    var size = 3 + (i%4)*2, left = (i*97)%100, dur = 7 + (i%6)*1.6, del = (i%9)*0.9;
+    out += '<i style="left:'+left+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+dur+'s;animation-delay:'+del+'s;opacity:'+(0.45+(i%5)*0.12).toFixed(2)+'"></i>';
+  }
+  return out;
+}
+function bubbleHTML(n){
+  var out = '';
+  for(var i=0;i<n;i++){
+    var size = 10 + (i%5)*7, left = (i*83)%96, dur = 9 + (i%5)*2, del = (i%7)*1.3;
+    out += '<i style="left:'+left+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+dur+'s;animation-delay:'+del+'s;opacity:.6"></i>';
+  }
+  return out;
+}
+function buildDecor(){
+  var box = $('#lobbyDecor'), snowBox = $('#lobbySnow'), bubBox = $('#lobbyBubbles');
+  if(!box) return;
+  var key = (THEME_ART[state.theme] || {}).decor || '';
+  var d = DECOR[key];
+  box.innerHTML = d ? d.items.map(function(it,i){
+    return '<span class="de" style="left:'+it.x+';top:'+it.y+';animation-delay:'+(i*0.6).toFixed(1)+'s;transform:scale('+(it.s||1)+')">'+it.e+'</span>';
+  }).join('') : '';
+  if(snowBox) snowBox.innerHTML = (key === 'xmas') ? snowHTML(28) : '';
+  if(bubBox) bubBox.innerHTML = (key === 'water') ? bubbleHTML(14) : '';
+}
+function paintThemeBits(){
+  var t = THEME_ART[state.theme] || {};
+  var mq = $('#lobbyMarquee'); if(mq) mq.textContent = t.marquee || '우리반 작은 영화관';
+  var kick = $('#lobbyKicker'); if(kick) kick.textContent = t.kicker || '특별 상영';
+  var a = t.arts || ['🌷','🌙'];
+  var al = $('#lhallArtL'), ar = $('#lhallArtR');
+  if(al) al.textContent = a[0];
+  if(ar) ar.textContent = a[1];
+  var bh = $('#bgmHint'); if(bh) bh.textContent = t.bgm || '따뜻한 오르골 · 피아노';
+  var ec = document.querySelector('.endcard .ec-emoji'); if(ec) ec.textContent = t.ending || '🎬';
+  buildDecor();
+}
+function flashThemeCard(id){
+  var lab = document.querySelector('.theme[data-theme="'+id+'"]');
+  if(!lab) return;
+  lab.classList.remove('flash');
+  void lab.offsetWidth;
+  lab.classList.add('flash');
+  setTimeout(function(){ lab.classList.remove('flash'); }, 1100);
+}
+function setTheme(id, flash){
+  if(!THEMES[id]) return;
+  state.theme = id;
+  $$('.theme').forEach(function(x){
+    var on = x.dataset.theme === id;
+    x.classList.toggle('is-on', on);
+    var r = x.querySelector('input'); if(r) r.checked = on;
+  });
+  if(BASE_THEMES[id]) document.body.removeAttribute('data-concept');
+  else document.body.setAttribute('data-concept', id);
+  var t = THEME_ART[id] || {};
+  if(state.chapterAuto) state.chapter = (t.chapters && t.chapters[0]) || 'class';
+  try{ sessionStorage.setItem('cinemaTheme', id); }catch(e){}
+  renderTitleChips();
+  renderChapterList();
+  renderBoard();
+  renderBday();
+  updateSummary();
+  paintThemeBits();
+  if(flash) flashThemeCard(id);
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -3391,7 +4200,12 @@ var Export = {
     var scenes = film.scenes;
     scenes.forEach(function(s,i){ add('scene', sd, '장면 ' + (i+1) + ' / ' + scenes.length, { s:s, i:i }); });
     var awards = film.awards;
-    if(awards.length){
+    var bkids = (film.bdayKids || []).filter(Boolean);
+    if(film.theme === 'bday' && bkids.length){
+      add('bdayTitle', fast ? 1.4 : 2.6, '생일 축하');
+      bkids.forEach(function(nm,i){ add('bday', fast ? 2.2 : 4.6, '생일 ' + (i+1) + ' / ' + bkids.length, { name:nm, i:i, n:bkids.length }); });
+      add('applause', fast ? .8 : 1.8, '박수');
+    } else if(awards.length){
       add('awardTitle', fast ? 1.4 : 2.6, '성장 시상식');
       awards.forEach(function(a,i){ add('award', fast ? 1.6 : 3.4, '시상식 ' + (i+1) + ' / ' + awards.length, { a:a, i:i, n:awards.length }); });
       add('applause', fast ? .8 : 1.8, '박수');
@@ -3458,7 +4272,7 @@ var Export = {
         var cu = cues[cueIdx++];
         if(state.sfx){
           if(cu.type === 'open') Sound.curtain();
-          else if(cu.type === 'award') Sound.chime();
+          else if(cu.type === 'award' || cu.type === 'bday') Sound.chime();
           else if(cu.type === 'applause') Sound.applause();
           else if(cu.type === 'ngIntro') Sound.fanfare();
           else if(cu.type === 'ng') Sound.applause();
@@ -3601,6 +4415,8 @@ var Export = {
       if(seg.type === 'open') this.drawOpen(this.film, p);
       else if(seg.type === 'scene') this.drawScene(this.film, seg.s, p);
       else if(seg.type === 'awardTitle') this.drawAwardTitle(p);
+      else if(seg.type === 'bdayTitle') this.drawBdayTitle(p);
+      else if(seg.type === 'bday') this.drawBday(seg.name, seg.i, seg.n, p);
       else if(seg.type === 'award') this.drawAward(seg.a, seg.i, seg.n, p);
       else if(seg.type === 'applause') this.drawApplause(p);
       else if(seg.type === 'letter') this.drawLetter(this.film, p);
@@ -3643,6 +4459,15 @@ var Export = {
       c.globalAlpha = Math.min(1, p*3.2);
     }
     c.textAlign = 'center';
+    if(ch.art){
+      c.save();
+      c.globalAlpha = Math.min(1, p*3.2) * .18;
+      c.textAlign = 'right';
+      c.font = '150px serif';
+      c.fillText(ch.art, bx + bw - 26, by + bh - 34);
+      c.restore();
+      c.textAlign = 'center';
+    }
     c.fillStyle = ch.sub;
     c.font = '800 22px Pretendard, "Noto Sans KR", sans-serif';
     c.fillText((f.org||'우리 원') + ' · ' + (f.cls||'우리 반'), W/2, by + 86);
@@ -3658,6 +4483,14 @@ var Export = {
     c.beginPath(); c.moveTo(W/2-38, by + bh*0.5 + tfs*0.35 + 28); c.lineTo(W/2+38, by + bh*0.5 + tfs*0.35 + 28); c.stroke();
     c.fillStyle = ch.ink; c.font = '800 23px Pretendard, "Noto Sans KR", sans-serif';
     c.fillText((THEMES[f.theme] || THEMES.grad).label, W/2, by + bh - 74);
+    if(f.theme === 'bday'){
+      var bk = (f.bdayKids || []).filter(Boolean);
+      if(bk.length){
+        c.fillStyle = ch.sub;
+        c.font = '800 21px Pretendard, "Noto Sans KR", sans-serif';
+        c.fillText('🎂 오늘의 주인공 ' + bk.slice(0,3).join(' · ') + (bk.length > 3 ? ' 외 '+(bk.length-3)+'명' : ''), W/2, by + bh - 110);
+      }
+    }
     c.font = '700 17px Pretendard, "Noto Sans KR", sans-serif';
     c.fillStyle = ch.sub;
     c.fillText(MONTH_LABEL, W/2, by + bh - 42);
@@ -3700,6 +4533,71 @@ var Export = {
     var alpha = clamp((p - 0.12)/0.18, 0, 1) * clamp((1 - p)/0.14, 0, 1);
     this.caption(s.caption, alpha);
     this.fadeEdges(p, .06, .06);
+  },
+
+  drawBdayTitle:function(p){
+    var c = this.ctx2, W = this.W, H = this.H;
+    var g = c.createRadialGradient(W/2, H*0.42, 40, W/2, H*0.42, W*0.7);
+    g.addColorStop(0,'#3A2430'); g.addColorStop(1,'#0B0709');
+    c.fillStyle = g; c.fillRect(0,0,W,H);
+    c.save();
+    c.textAlign = 'center';
+    c.globalAlpha = Math.min(1, p*2.4);
+    c.fillStyle = '#FFD98F';
+    c.font = '900 34px Pretendard, "Noto Sans KR", sans-serif';
+    c.fillText('🎂 오늘의 주인공', W/2, H*0.42);
+    c.fillStyle = '#FFFDF5';
+    c.font = '900 54px Pretendard, "Noto Sans KR", sans-serif';
+    c.fillText('생일 축하합니다!', W/2, H*0.42 + 84);
+    c.restore();
+    this.fadeEdges(p, .08, .08);
+  },
+
+  drawBday:function(name, i, n, p){
+    var c = this.ctx2, W = this.W, H = this.H;
+    var g = c.createRadialGradient(W/2, H*0.38, 40, W/2, H*0.38, W*0.72);
+    g.addColorStop(0,'#3C2431'); g.addColorStop(1,'#0C0709');
+    c.fillStyle = g; c.fillRect(0,0,W,H);
+    c.save();
+    for(var k=0;k<20;k++){
+      var cx2 = (k*163) % W, cy2 = ((k*97) + p*460) % H;
+      c.globalAlpha = .5;
+      c.fillStyle = CONF_COLORS[k % CONF_COLORS.length];
+      c.fillRect(cx2, cy2, 9, 14);
+    }
+    c.restore();
+    c.save();
+    c.textAlign = 'center';
+    c.fillStyle = 'rgba(255,246,234,.6)';
+    c.font = '800 17px Pretendard, sans-serif';
+    c.fillText((i+1) + ' / ' + n, W/2, 74);
+    c.fillStyle = '#FFD98F';
+    c.font = '800 22px Pretendard, "Noto Sans KR", sans-serif';
+    c.fillText('🎂 오늘의 주인공', W/2, 152);
+    var nm = (name||'').trim() || '우리 반 친구';
+    var nfs = 66;
+    c.font = '900 ' + nfs + 'px Pretendard, "Noto Sans KR", sans-serif';
+    var nw = c.measureText(nm).width;
+    if(nw > W - 200){ nfs = Math.max(32, Math.floor(nfs*(W-200)/nw)); c.font = '900 ' + nfs + 'px Pretendard, "Noto Sans KR", sans-serif'; }
+    c.fillStyle = '#FFFDF5';
+    c.fillText(nm, W/2, 248);
+
+    var cw = 340, chh = 168, cx0 = (W-cw)/2, cy0 = 336;
+    c.fillStyle = '#F8C3D8'; rrPath(c, cx0, cy0, cw, chh, 22); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.28)'; rrPath(c, cx0, cy0 + chh*0.34, cw, chh*0.66, 18); c.fill();
+    c.fillStyle = '#FFF0F6'; rrPath(c, cx0-10, cy0-28, cw+20, 62, 22); c.fill();
+    [0.28, 0.5, 0.72].forEach(function(fx){
+      var x = cx0 + cw*fx;
+      c.fillStyle = '#F0D689'; c.fillRect(x-4, cy0-80, 8, 54);
+      var fg = c.createRadialGradient(x, cy0-90, 2, x, cy0-88, 17);
+      fg.addColorStop(0,'#FFF6C0'); fg.addColorStop(.55,'#FFB43B'); fg.addColorStop(1,'rgba(238,122,22,0)');
+      c.fillStyle = fg; c.beginPath(); c.arc(x, cy0-88, 15, 0, Math.PI*2); c.fill();
+    });
+    c.fillStyle = '#FFE6D6';
+    c.font = '800 27px Pretendard, "Noto Sans KR", sans-serif';
+    c.fillText('생일 축하해! 다 같이 노래해요 🎶', W/2, cy0 + chh + 76);
+    c.restore();
+    this.fadeEdges(p, .08, .1);
   },
 
   drawAwardTitle:function(p){
@@ -4073,6 +4971,7 @@ function bindExtras(){
   $('#chapterList').addEventListener('click', function(e){
     var b = e.target.closest('[data-chapter]'); if(!b) return;
     state.chapter = b.dataset.chapter;
+    state.chapterAuto = false;
     renderChapterList(); renderBoard();
   });
   $('#boardTitleIn').addEventListener('input', function(){
@@ -4083,6 +4982,21 @@ function bindExtras(){
     state.boardCap = $('#boardCapIn').value;
     renderBoard();
   });
+
+  /* 생일자 고르기 */
+  var bdBox = $('#bdayChips');
+  if(bdBox) bdBox.addEventListener('click', function(e){
+    var b = e.target.closest('[data-bd]'); if(!b) return;
+    toggleBday(b.dataset.bd);
+  });
+  var bdAll = $('#bdayAll');
+  if(bdAll) bdAll.addEventListener('click', function(){
+    state.bdayKids = parseKids(state.kidsRaw).slice(0,80);
+    renderBday();
+    toast('명단 전부를 생일자로 골랐어요. 실제 생일인 친구만 남겨 주세요.');
+  });
+  var bdClear = $('#bdayClear');
+  if(bdClear) bdClear.addEventListener('click', function(){ state.bdayKids = []; renderBday(); });
 
   /* 친구들 얼굴 */
   $('#kidCast').addEventListener('click', function(e){
@@ -4183,6 +5097,11 @@ function init(){
   renderKids();
   renderAwards();
   renderPresets();
+  renderBday();
+  var savedTheme = '';
+  try{ savedTheme = sessionStorage.getItem('cinemaTheme') || ''; }catch(e){}
+  if(savedTheme && THEMES[savedTheme]) setTheme(savedTheme, false);
+  else paintThemeBits();
   $('#letter').value = state.letterText;
   $('#letterCount').textContent = state.letterText.length + '자';
   $('#kids').value = state.kidsRaw;
