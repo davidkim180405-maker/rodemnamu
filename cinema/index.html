@@ -913,7 +913,7 @@ var EXAMPLE_KIDS = ['김하준','이서연','박도윤','최지아','정민서',
 var EXAMPLE_CAPS = {
   art1:'첫 만남, 울음도 웃음도 많았던 봄',
   art2:'물감 묻은 손으로 완성한 우리 그림',
-  art3:'같이 먹으니 더 맛있는 점심시간',
+  art3:'생일 케이크 앞에서 다 같이 노래했어요',
   art4:'가을 운동장, 바람보다 빠르게 달렸어요',
   ng1:'다 같이 찍었는데… 한 명이 눈을 감았어요'
 };
@@ -1028,54 +1028,101 @@ var ART = (function(){
     var defs = '<linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7EC"/><stop offset="1" stop-color="#FDEFE0"/></linearGradient>';
     var b = '<rect width="800" height="450" fill="url(#s2)"/>'
       + '<rect y="330" width="800" height="120" fill="#F0D9B8"/>'
-      + '<rect y="326" width="800" height="8" fill="#E4C8A2"/>'
-      + '<rect x="546" y="58" width="180" height="150" rx="10" fill="#CFE6EA" stroke="#FFF" stroke-width="8"/>'
-      + '<path d="M636 58 v150 M546 133 h180" stroke="#FFF" stroke-width="7"/>'
-      + '<circle cx="716" cy="92" r="16" fill="#F9D07E"/>'
-      + '<g transform="translate(96 96)"><circle r="30" fill="#FBEAEA"/><path d="M-12 6 a12 12 0 0 1 24 0" fill="none" stroke="#E98B8B" stroke-width="4"/><circle cx="-7" cy="-8" r="3" fill="#E98B8B"/><circle cx="7" cy="-8" r="3" fill="#E98B8B"/></g>'
-      + kid(310,326,1.0,{shirt:'#B7D8B7',pants:'#6A8A6E',hair:'#3B3230'})
-      + kid(492,326,1.02,{shirt:'#C9B8E8',pants:'#7D6B8F',hair:'#5B4436',skin:'#EFC09F',wave:true})
-      + '<rect x="150" y="292" width="500" height="26" rx="10" fill="#E0B98C"/>'
-      + '<rect x="176" y="314" width="18" height="60" rx="6" fill="#C9A27E"/>'
-      + '<rect x="606" y="314" width="18" height="60" rx="6" fill="#C9A27E"/>'
-      + '<g transform="translate(400 262) rotate(-3)">'
-      +   '<rect x="-86" y="-46" width="172" height="120" rx="6" fill="#fff" stroke="#F1E3D0" stroke-width="2"/>'
-      +   '<path d="M-58 44 a34 34 0 0 1 68 0" fill="none" stroke="#E98B8B" stroke-width="9" stroke-linecap="round"/>'
-      +   '<path d="M-38 44 a14 14 0 0 1 28 0" fill="none" stroke="#F5D48E" stroke-width="9" stroke-linecap="round"/>'
-      +   '<path d="M6 44 a34 34 0 0 1 68 0" fill="none" stroke="#A8C8E8" stroke-width="9" stroke-linecap="round"/>'
-      +   '<circle cx="60" cy="-24" r="10" fill="#F9D07E"/>'
+      + '<rect y="326" width="800" height="7" fill="#E5C9A4"/>'
+      /* 액자 속 꽃 그림 */
+      + '<g transform="translate(96 84)">'
+      +   '<rect width="112" height="104" rx="8" fill="#FFFDF6" stroke="#E6D6BF" stroke-width="5"/>'
+      +   '<path d="M56 92 V56" stroke="#8FB183" stroke-width="6" stroke-linecap="round"/>'
+      +   '<circle cx="56" cy="42" r="15" fill="#F2A0A0"/><circle cx="38" cy="52" r="12" fill="#F7B7B0"/>'
+      +   '<circle cx="74" cy="52" r="12" fill="#F7B7B0"/><circle cx="56" cy="58" r="9" fill="#F9D07E"/>'
       + '</g>'
-      + '<g transform="translate(586 262)"><rect x="-26" y="-6" width="52" height="16" rx="5" fill="#E98B8B"/>'
-      +   '<rect x="-20" y="-34" width="10" height="30" rx="5" fill="#F5D48E"/>'
-      +   '<rect x="-6" y="-38" width="10" height="34" rx="5" fill="#A8C8E8"/>'
-      +   '<rect x="8" y="-30" width="10" height="26" rx="5" fill="#B7D8B7"/></g>'
-      + '<g fill="#F4A9A9" opacity=".55"><circle cx="212" cy="196" r="6"/><circle cx="232" cy="180" r="4"/><circle cx="330" cy="150" r="5"/><circle cx="520" cy="176" r="5"/></g>';
+      /* 창문 */
+      + '<g transform="translate(528 74)">'
+      +   '<rect width="176" height="152" rx="10" fill="#D6EBEF" stroke="#FFFDF6" stroke-width="8"/>'
+      +   '<path d="M88 0 V152 M0 76 H176" stroke="#FFFDF6" stroke-width="7"/>'
+      +   '<circle cx="140" cy="32" r="15" fill="#F9D07E"/>'
+      +   '<path d="M10 120 q30 -22 62 0 q30 22 62 0" fill="none" stroke="#BFD9C6" stroke-width="7"/>'
+      + '</g>'
+      /* 아이들 */
+      + kid(306,350,1.16,{shirt:'#B7D8B7',pants:'#6A8A6E',hair:'#3B3230'})
+      + kid(486,350,1.16,{shirt:'#C9B8E8',pants:'#7D6B8F',hair:'#5B4436',skin:'#EFC09F'})
+      /* 책상 */
+      + '<rect x="188" y="298" width="436" height="42" rx="12" fill="#EDCB9F"/>'
+      + '<rect x="188" y="334" width="436" height="66" rx="10" fill="#DBB287"/>'
+      + '<rect x="188" y="298" width="436" height="10" rx="5" fill="#F6DCB8"/>'
+      /* 그림 (책상 위에 놓인 도화지) */
+      + '<g transform="translate(402 322) rotate(-4)">'
+      +   '<rect x="-72" y="-26" width="144" height="66" rx="5" fill="#fff" stroke="#EFE2D0" stroke-width="2"/>'
+      +   '<path d="M-48 26 a26 26 0 0 1 52 0" fill="none" stroke="#E98B8B" stroke-width="7" stroke-linecap="round"/>'
+      +   '<path d="M-30 26 a8 8 0 0 1 16 0" fill="none" stroke="#F5D48E" stroke-width="7" stroke-linecap="round"/>'
+      +   '<path d="M6 26 a26 26 0 0 1 52 0" fill="none" stroke="#A8C8E8" stroke-width="7" stroke-linecap="round"/>'
+      +   '<circle cx="48" cy="-8" r="8" fill="#F9D07E"/>'
+      + '</g>'
+      /* 크레용 통 */
+      + '<g transform="translate(548 300)">'
+      +   '<rect x="-18" y="-38" width="8" height="30" rx="4" fill="#F5D48E"/>'
+      +   '<rect x="-6" y="-44" width="8" height="36" rx="4" fill="#A8C8E8"/>'
+      +   '<rect x="6" y="-34" width="8" height="26" rx="4" fill="#B7D8B7"/>'
+      +   '<rect x="-22" y="-12" width="46" height="24" rx="7" fill="#F2A0A0"/>'
+      + '</g>'
+      /* 책상 위 손 */
+      + '<circle cx="300" cy="312" r="7" fill="#F6D3B6"/><circle cx="338" cy="312" r="7" fill="#F6D3B6"/>'
+      + '<circle cx="456" cy="312" r="7" fill="#EFC09F"/><circle cx="494" cy="312" r="7" fill="#EFC09F"/>'
+      + '<g fill="#F4A9A9" opacity=".5"><circle cx="240" cy="196" r="6"/><circle cx="262" cy="176" r="4"/></g>'
+      + '<g fill="#A8C8E8" opacity=".45"><circle cx="700" cy="270" r="5"/><circle cx="726" cy="252" r="4"/></g>';
     return wrap(800,450,defs,b);
   }
 
   function art3(){
-    var defs = '<linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3FAF1"/><stop offset="1" stop-color="#E8F3E8"/></linearGradient>';
+    var defs = '<linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7F5"/><stop offset="1" stop-color="#FBEAEA"/></linearGradient>';
     var b = '<rect width="800" height="450" fill="url(#s3)"/>'
-      + '<rect y="336" width="800" height="114" fill="#F0D9B8"/>'
-      + '<ellipse cx="400" cy="392" rx="300" ry="58" fill="#F7D9D9"/>'
-      + '<ellipse cx="400" cy="392" rx="300" ry="58" fill="none" stroke="#F2C4C4" stroke-width="6"/>'
-      + kid(296,364,1.0,{shirt:'#A8C8E8',pants:'#6E8AA8',hair:'#2E2A28',skin:'#D9A279'})
-      + kid(504,364,1.0,{shirt:'#F2A0A0',pants:'#7D6B8F',hair:'#5B4436',skin:'#EFC09F'})
-      + '<g transform="translate(400 322)">'
-      +   '<rect x="-92" y="-28" width="184" height="64" rx="14" fill="#FFFDF6" stroke="#E8D6BE" stroke-width="3"/>'
-      +   '<circle cx="-46" cy="4" r="22" fill="#FFF3D9" stroke="#EBD9B8" stroke-width="2"/>'
-      +   '<circle cx="4" cy="-2" r="15" fill="#F9D07E"/>'
-      +   '<path d="M24 12 q16 -22 40 -6" fill="none" stroke="#A8C89A" stroke-width="9" stroke-linecap="round"/>'
-      +   '<circle cx="72" cy="4" r="9" fill="#F2A0A0"/>'
+      + '<rect y="352" width="800" height="98" fill="#F3E0CB"/>'
+      + '<rect y="348" width="800" height="6" fill="#E9CFB4"/>'
+      /* 가랜드 */
+      + '<path d="M-10 46 q200 54 410 30 q200 -22 410 14" fill="none" stroke="#E7D3C2" stroke-width="3"/>'
+      + '<g>'
+      +   '<path d="M60 66 l26 -2 l-12 34 z" fill="#F2A0A0"/><path d="M150 82 l26 -2 l-12 34 z" fill="#F5D48E"/>'
+      +   '<path d="M240 88 l26 -1 l-12 34 z" fill="#A8C8E8"/><path d="M330 86 l26 -1 l-12 34 z" fill="#B7D8B7"/>'
+      +   '<path d="M420 80 l26 -2 l-12 34 z" fill="#C9B8E8"/><path d="M510 72 l26 -3 l-12 34 z" fill="#F5D48E"/>'
+      +   '<path d="M600 68 l26 -2 l-12 34 z" fill="#F2A0A0"/><path d="M690 62 l26 -1 l-12 34 z" fill="#A8C8E8"/>'
       + '</g>'
-      + '<g transform="translate(240 300)"><rect x="-56" y="-24" width="112" height="44" rx="10" fill="#FFF6E6" stroke="#EAD8BC" stroke-width="3"/>'
-      +   '<circle cx="-26" cy="-2" r="15" fill="#FFF3D9"/><rect x="-4" y="-16" width="44" height="12" rx="6" fill="#F5D48E"/>'
-      +   '<ellipse cx="16" cy="6" rx="12" ry="8" fill="#B7D8B7"/></g>'
-      + '<g stroke="#fff" stroke-width="4" fill="none" opacity=".85" stroke-linecap="round">'
-      +   '<path d="M382 268 q10 -14 0 -28 q-10 -14 0 -26"/><path d="M420 272 q10 -14 0 -28 q-10 -14 0 -24"/></g>'
-      + '<g transform="translate(600 352)"><rect x="-34" y="-18" width="68" height="40" rx="8" fill="#FFFDF6" stroke="#E8D6BE" stroke-width="3"/>'
-      +   '<circle cx="-8" cy="2" r="12" fill="#F9D07E"/><rect x="10" y="-8" width="18" height="18" rx="6" fill="#A8C89A"/></g>'
-      + '<g fill="#E7C9A8" opacity=".5"><rect x="120" y="404" width="60" height="6" rx="3"/><rect x="620" y="412" width="72" height="6" rx="3"/></g>';
+      /* 풍선 */
+      + '<g transform="translate(112 152)"><ellipse cx="0" cy="0" rx="26" ry="31" fill="#E98B8B"/><circle cx="-9" cy="-8" r="7" fill="#fff" opacity=".45"/>'
+      +   '<path d="M0 31 q-8 44 4 70" stroke="#C58F86" stroke-width="2.5" fill="none"/></g>'
+      + '<g transform="translate(700 140)"><ellipse cx="0" cy="0" rx="24" ry="29" fill="#A8C8E8"/><circle cx="-8" cy="-7" r="6" fill="#fff" opacity=".5"/>'
+      +   '<path d="M0 29 q8 40 -4 64" stroke="#9DB0BD" stroke-width="2.5" fill="none"/></g>'
+      /* 아이들 */
+      + kid(196,378,1.02,{shirt:'#F2A0A0',pants:'#6E8AA8',hair:'#3B3230',wave:true})
+      + kid(604,378,1.0,{shirt:'#B7D8B7',pants:'#7D6B8F',hair:'#5B4436',skin:'#EFC09F',wave:true})
+      /* 상 */
+      + '<rect x="238" y="304" width="324" height="34" rx="10" fill="#EFD3AE"/>'
+      + '<rect x="238" y="334" width="324" height="58" rx="8" fill="#E0BE93"/>'
+      + '<rect x="238" y="304" width="324" height="9" rx="4" fill="#F9E2C3"/>'
+      /* 케이크 */
+      + '<g transform="translate(400 300)">'
+      +   '<ellipse cx="0" cy="8" rx="86" ry="14" fill="#E7C6C6" opacity=".55"/>'
+      +   '<rect x="-76" y="-38" width="152" height="46" rx="12" fill="#F7D9D9"/>'
+      +   '<ellipse cx="0" cy="-38" rx="76" ry="15" fill="#FFF6EC"/>'
+      +   '<rect x="-60" y="-62" width="120" height="28" rx="10" fill="#FBE7E7"/>'
+      +   '<ellipse cx="0" cy="-62" rx="60" ry="12" fill="#FFFDF6"/>'
+      +   '<g fill="#F2A0A0"><circle cx="-44" cy="-16" r="5"/><circle cx="-14" cy="-8" r="5"/><circle cx="20" cy="-18" r="5"/><circle cx="50" cy="-10" r="5"/></g>'
+      +   '<g fill="#F9D07E"><circle cx="-30" cy="-6" r="4"/><circle cx="34" cy="-4" r="4"/></g>'
+      +   '<g>'
+      +     '<rect x="-30" y="-92" width="8" height="30" rx="4" fill="#A8C8E8"/><rect x="-4" y="-100" width="8" height="38" rx="4" fill="#F2A0A0"/>'
+      +     '<rect x="22" y="-92" width="8" height="30" rx="4" fill="#B7D8B7"/>'
+      +     '<ellipse cx="-26" cy="-98" rx="5" ry="8" fill="#F9C86A"/><ellipse cx="0" cy="-106" rx="5" ry="8" fill="#F9C86A"/>'
+      +     '<ellipse cx="26" cy="-98" rx="5" ry="8" fill="#F9C86A"/>'
+      +   '</g>'
+      + '</g>'
+      /* 색종이 */
+      + '<g opacity=".85">'
+      +   '<rect x="150" y="220" width="9" height="6" rx="2" fill="#F2A0A0" transform="rotate(24 150 220)"/>'
+      +   '<rect x="260" y="150" width="9" height="6" rx="2" fill="#F5D48E" transform="rotate(-18 260 150)"/>'
+      +   '<rect x="520" y="188" width="9" height="6" rx="2" fill="#A8C8E8" transform="rotate(32 520 188)"/>'
+      +   '<rect x="600" y="238" width="9" height="6" rx="2" fill="#C9B8E8" transform="rotate(-26 600 238)"/>'
+      +   '<rect x="330" y="126" width="9" height="6" rx="2" fill="#B7D8B7" transform="rotate(12 330 126)"/>'
+      +   '<rect x="450" y="160" width="9" height="6" rx="2" fill="#F2A0A0" transform="rotate(-12 450 160)"/>'
+      + '</g>';
     return wrap(800,450,defs,b);
   }
 
@@ -1110,10 +1157,7 @@ var ART = (function(){
       + kid(428,394,1.02,{shirt:'#F5D48E',pants:'#6A8A6E',hair:'#2E2A28',skin:'#D9A279',eyes:'closed'})
       + kid(534,392,.98,{shirt:'#C9B8E8',pants:'#6E8AA8',hair:'#5B4436',eyes:'closed',wave:true})
       + kid(628,394,.9,{shirt:'#B7D8B7',pants:'#8A6C5E',hair:'#3B3230',skin:'#EFC09F',eyes:'closed'})
-      + '<g transform="translate(400 108) rotate(-8)" opacity=".5">'
-      +   '<rect x="-74" y="-34" width="148" height="68" rx="12" fill="#fff" opacity=".2"/>'
-      +   "<text x=\"0\" y=\"18\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"52\" font-weight=\"900\" fill=\"#F07070\" opacity=\".35\" letter-spacing=\"4\">NG</text>"
-      + '</g>'
+      + '<g opacity=".35" fill="#fff"><circle cx="150" cy="120" r="30"/><circle cx="700" cy="90" r="22"/></g>'
       + '<g fill="#fff" opacity=".5"><circle cx="150" cy="120" r="30"/><circle cx="700" cy="90" r="22"/></g>';
     return wrap(800,450,defs,b);
   }
