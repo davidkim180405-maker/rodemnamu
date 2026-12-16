@@ -1511,6 +1511,13 @@ function setCaption(text){
   if(!text){ c.classList.remove('on'); t.textContent=''; return; }
   t.textContent = text; c.classList.add('on');
 }
+/* 카드 ↔ 카드는 겹쳐 보이지 않게 한 번 지운 뒤 띄운다 */
+async function swapCard(html, token){
+  var cur = frontIsA ? el('slideA') : el('slideB');
+  cur.classList.remove('on');
+  await nap(340, token);
+  return setSlide(html);
+}
 function setHud(label){ el('hudLabel').textContent = label; }
 function buildDots(n){
   var d = el('dots'); d.innerHTML = '';
@@ -1694,7 +1701,7 @@ async function segAwards(f, token){
   Sound.sparkle();
   if(await nap(2400, token) === 'abort') return 'abort';
   for(var i=0;i<list.length;i++){
-    setSlide(awardHTML(list[i], i, list.length));
+    await swapCard(awardHTML(list[i], i, list.length), token);
     Sound.chime();
     sparkle();
     var reasonLen = (list[i].reason||'').length;
@@ -1710,7 +1717,7 @@ async function segAwards(f, token){
 async function segLetter(f, token){
   setHud('💌 선생님의 편지');
   setCaption('');
-  var node = setSlide(letterHTML(f));
+  var node = await swapCard(letterHTML(f), token);
   Sound.chime();
   var body = fitLetterBody(node);
   var len = (f.letter||'').length;
@@ -1733,7 +1740,7 @@ async function segLetter(f, token){
 async function segCredits(f, token){
   setHud('🎬 엔딩 크레딧');
   setCaption('');
-  var node = setSlide(creditsHTML(f));
+  var node = await swapCard(creditsHTML(f), token);
   var credits = node.querySelector('#credits');
   var roll = node.querySelector('#roll');
   var speedPx = f.speed === 'slow' ? 26 : f.speed === 'fast' ? 72 : 44;
@@ -1756,11 +1763,11 @@ async function segNg(f, s, token, i, total){
     + '<div class="award-reason">크레딧 뒤에 몰래 준비했어요 🙈</div></div>');
   Sound.fanfare();
   if(await nap(2000, token) === 'abort') return 'abort';
-  setSlide('<div class="moment"><div class="ng-frame"><div class="film">'
+  await swapCard('<div class="moment"><div class="ng-frame"><div class="film">'
     + '<img src="'+esc(s.src)+'" alt="">'
     + '</div><div class="ng-stamp">NG</div></div>'
     + (s.caption? '<div class="ng-cap">'+esc(s.caption)+'</div>' : '')
-    + '</div>');
+    + '</div>', token);
   Sound.applause();
   sparkle();
   if(await nap(3600, token) === 'abort') return 'abort';
