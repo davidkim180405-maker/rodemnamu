@@ -517,7 +517,7 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
 
 /* 무대(문 뒤) */
 .lobby-stage{position:absolute;inset:0;z-index:1;overflow:hidden;
-  background:radial-gradient(circle at 50% 30%,#FFF8EC 0%,#F6E4CE 55%,#EBD2BA 100%)}
+  background:radial-gradient(circle at 50% 26%,#FFF6E4 0%,#F3DEC4 52%,#E3C6A8 100%)}
 .lst-valance{position:absolute;top:0;left:0;right:0;height:clamp(26px,7vh,64px);z-index:4;
   background:linear-gradient(180deg,#E69590,#D47873 70%,#C96A66)}
 .lst-valance::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;
@@ -2911,8 +2911,8 @@ var Lobby = {
     for(i=0;i<nFront;i++){
       var fw = Math.min(142, stepF * 0.7);
       var fx = i * stepF + (stepF - fw) / 2;
-      out += seat(fx, 142, fw, 84, '#D67F77', '#BC655F');
-      out += kid(fx + fw/2, 122, fw * 0.21, hairs[(i+2)%6], skins[(i+1)%4], styles[(i+3)%6]);
+      out += seat(fx, 134, fw, 82, '#D67F77', '#BC655F');
+      out += kid(fx + fw/2, 114, fw * 0.21, hairs[(i+2)%6], skins[(i+1)%4], styles[(i+3)%6]);
     }
     out += '</svg>';
     return out;
