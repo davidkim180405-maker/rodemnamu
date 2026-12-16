@@ -1597,7 +1597,12 @@ body.scrolled .hdr{box-shadow:0 12px 30px rgba(74,86,62,.12);background:rgba(255
       a.setAttribute("download", filename || "");
     } else {
       a.target = "_blank";
-      a.rel = "noopener noreferrer";
+      /* 같은 사이트 안의 앱 링크는 rel="opener" — 새 탭이 이 탭의 sessionStorage
+         (이미 맞힌 비밀번호 기억)를 이어받아, 잠금을 풀고 연 자료는 다시 묻지 않는다.
+         (target=_blank 는 기본이 noopener 라 opener 를 명시해야 한다.) */
+      var same = false;
+      try { same = new URL(it.href, location.href).origin === location.origin; } catch (e) { same = false; }
+      a.rel = same ? "opener" : "noopener noreferrer";
     }
     document.body.appendChild(a);
     a.click();
