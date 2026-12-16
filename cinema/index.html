@@ -440,10 +440,6 @@ textarea{min-height:120px;line-height:1.7;resize:vertical}
 .roll .c-value{font-size:clamp(17px,2.6vw,26px);font-weight:800;color:#FFF8EC;letter-spacing:-.03em;line-height:1.5;margin-top:6px}
 .roll .c-value.small{font-size:clamp(14px,2vw,19px);color:#F1E0D2;font-weight:700;line-height:1.7}
 .roll .c-names{font-size:clamp(14px,2.1vw,20px);color:#FFEFE0;font-weight:700;line-height:1.9;max-width:32em;margin:6px auto 0}
-.roll .c-logo{margin:clamp(18px,3vh,30px) auto 0;background:#FFFDF8;border-radius:20px;padding:14px 22px;display:inline-block;box-shadow:0 14px 34px rgba(0,0,0,.4)}
-.roll .c-logo img{height:clamp(30px,4vw,44px);width:auto}
-.roll .c-made{margin-top:12px;font-size:11.5px;color:#C9B6A8;font-weight:700;letter-spacing:.02em;line-height:1.8}
-.roll .c-made a{color:#FFD98F;text-decoration:none;font-weight:800}
 .roll .c-end{font-size:clamp(15px,2.2vw,21px);font-weight:800;color:#FFE6C4;letter-spacing:.02em}
 
 /* NG 컷 */
@@ -2818,11 +2814,6 @@ function creditsHTML(f){
   }
   out += block('촬영 · 편집', f.teacher ? (f.teacher + '과 친구들') : '우리 반 친구들');
   out += block('함께한 시간', MONTH_LABEL);
-  out += '<div class="c-block">'
-    + '<span class="c-logo"><img src="../logo-rodemnamu.png" alt="로뎀나무EDU"></span>'
-    + '<div class="c-made">우리반 작은 영화관 · 로뎀나무EDU<br>'
-    + '<a href="https://qr.kakao.com/talk/1jgT_81.9kFPM0onQvUVxIa7DQw-" target="_blank" rel="noopener">카톡으로 문의하기</a></div>'
-    + '</div>';
   out += '<div class="c-block"><div class="c-end">우리 반의 1년을 함께해 주셔서 고맙습니다</div></div>';
   out += '<div style="height:40vh"></div></div></div>';
   return out;
@@ -4185,7 +4176,6 @@ var Export = {
         jobs.push(loadImage(f.src).then(function(im){ map.face[k] = im; }));
       }
     });
-    jobs.push(loadImage('../logo-rodemnamu.png').then(function(im){ map.logo = im; }));
     return Promise.all(jobs).then(function(){ return map; });
   },
   planFor:function(film, fast){
@@ -4777,7 +4767,7 @@ var Export = {
       layout.push({ b:b, lines:lines, strip:strip, h:h1 + strip + h2 + 34 });
       totalH += h1 + strip + h2 + 34;
     });
-    var logoTail = 220;
+    var logoTail = 100;
     totalH += logoTail;
     var travel = totalH + H + 80;
     var base = H - p * travel;
@@ -4814,26 +4804,11 @@ var Export = {
       y += 34;
     });
 
-    // 로뎀나무 배지
-    var badgeW = 330, badgeH = 96;
-    var bx = (W - badgeW)/2, by = y + 10;
-    if(this.imgs.logo){
-      c.save();
-      c.fillStyle = '#FFFDF8'; rrPath(c, bx, by, badgeW, badgeH, 20); c.fill();
-      var logo = this.imgs.logo;
-      var lw = logo.naturalWidth || logo.width, lh2 = logo.naturalHeight || logo.height;
-      var sc2 = Math.min((badgeW-44)/lw, (badgeH-28)/lh2);
-      var dw = lw*sc2, dh = lh2*sc2;
-      c.drawImage(logo, bx + (badgeW-dw)/2, by + (badgeH-dh)/2, dw, dh);
-      c.restore();
-    }
+    // 마지막 감사 문구 — 바로 위 크레딧 블록과 같은 간격으로 이어서 배치
     c.textAlign = 'center';
-    c.fillStyle = '#C9B6A8';
-    c.font = '700 16px Pretendard, "Noto Sans KR", sans-serif';
-    c.fillText('우리반 작은 영화관 · 로뎀나무EDU', W/2, by + badgeH + 34);
     c.fillStyle = '#FFE6C4';
     c.font = '900 22px Pretendard, "Noto Sans KR", sans-serif';
-    c.fillText('우리 반의 1년을 함께해 주셔서 고맙습니다', W/2, by + badgeH + 78);
+    c.fillText('우리 반의 1년을 함께해 주셔서 고맙습니다', W/2, y + 18);
     this.fadeEdges(p, .04, .04);
   },
 
