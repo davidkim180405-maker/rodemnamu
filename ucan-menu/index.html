@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>유캔AI 강의 메뉴판 — 유캔AI 교육연구소 김인율 소장</title>
+<meta name="description" content="필요한 AI 교육만 쏙 골라 담는 강의 메뉴판. 원장교육·교사교육·1인기업·소상공인 18가지 실전 AI 강의. AI 설계·구조화 실습, AI 비서·자동화, 노션·미리캔버스. 유캔 오픈카톡으로 문의하세요.">
+<meta name="theme-color" content="#F8F7F4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="유캔AI 강의 메뉴판">
+<meta property="og:title" content="유캔AI 강의 메뉴판 — 필요한 AI 교육만 쏙 골라 담는">
+<meta property="og:description" content="원장교육 · 교사교육 · 1인기업·소상공인 실전 AI 강의 18가지. AI 설계·구조화, AI 비서·자동화, 노션·미리캔버스. 유캔 오픈카톡 문의.">
+<meta property="og:url" content="https://davidkim180405-maker.github.io/rodemnamu/ucan-menu/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231D4ED8'/%3E%3Cpath d='M12 12v9c0 4.4 3.6 8 8 8s8-3.6 8-8v-9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   유캔AI 강의 메뉴판 · 단일 HTML (2026-12-24)
+   팔레트: 웜 아이보리 #F8F7F4 · 잉크 #141923 · 코발트 #1D4ED8 · 네이비 #0F2942
+   카카오 옐로 #FEE500 은 카카오톡 문의 버튼에만 사용
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#F8F7F4;
+  --bg-2:#F2F0EA;
+  --surface:#FFFFFF;
+  --ink:#141923;
+  --ink-2:#2A3140;
+  --body:#475062;
+  --muted:#6C7482;
+  --faint:#9299A4;
+  --line:#E7E5DF;
+  --line-2:#DAD7CF;
+  --cobalt:#1D4ED8;
+  --cobalt-2:#1740B4;
+  --cobalt-soft:#EEF3FE;
+  --navy:#0F2942;
+  --navy-2:#0A1E31;
+  --teal:#0E7490;
+  --teal-soft:#E7F4F3;
+  --rose:#A63A5A;
+  --rose-soft:#FBEBF0;
+  --sand:#7A5B2E;
+  --sand-soft:#F4EFE4;
+  --kakao:#FEE500;
+  --kakao-ink:#191600;
+  --radius-xl:28px;
+  --radius-lg:22px;
+  --radius-md:16px;
+  --radius-sm:12px;
+  --shadow-sm:0 1px 2px rgba(15,41,66,.04), 0 8px 22px rgba(15,41,66,.05);
+  --shadow-md:0 2px 4px rgba(15,41,66,.04), 0 20px 46px -12px rgba(15,41,66,.14);
+  --max:1060px;
+  --appbar-h:58px;
+  --font:'Pretendard','Pretendard Variable','Pretendard JP','Noto Sans KR','Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);
+  font-size:15px;line-height:1.6;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:clip;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 100% -8%, rgba(29,78,216,.10), transparent 62%),
+    radial-gradient(760px 560px at -12% 14%, rgba(15,41,66,.055), transparent 62%),
+    linear-gradient(180deg,#FCFBF8 0%, var(--bg) 42%);
+}
+body.sheet-open{overflow:hidden}
+[hidden]{display:none !important}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+ul,ol{list-style:none;margin:0;padding:0}
+p{margin:0}
+::selection{background:rgba(29,78,216,.16)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:10px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+@media (min-width:760px){.container{padding:0 32px}}
+
+/* ── 공용 버튼 ─────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:15px;padding:14px 18px;font-size:15px;font-weight:700;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;text-align:center}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn .ic{width:18px;height:18px}
+.btn-primary{background:linear-gradient(180deg,#17385C 0%,#0F2942 100%);color:#fff;box-shadow:0 10px 24px -8px rgba(15,41,66,.5), inset 0 1px 0 rgba(255,255,255,.14)}
+.btn-primary:hover{background:linear-gradient(180deg,#1B4069 0%,#122F4C 100%)}
+.btn-cobalt{background:linear-gradient(180deg,#2558E6 0%,#1A45C4 100%);color:#fff;box-shadow:0 10px 24px -8px rgba(29,78,216,.55)}
+.btn-kakao{background:var(--kakao);color:var(--kakao-ink);border:1px solid rgba(25,22,0,.07);box-shadow:0 10px 24px -10px rgba(214,186,0,.55);font-weight:800}
+.btn-kakao:hover{background:#FFEB3D}
+.btn-ghost{background:#fff;border:1px solid var(--line-2);color:var(--ink);box-shadow:0 2px 8px rgba(15,41,66,.04)}
+.btn-ghost:hover{border-color:#C6D3F6;color:var(--cobalt)}
+.btn.full{width:100%}
+.btn.sm{padding:11px 14px;font-size:13px;border-radius:13px}
+
+/* ── 상단 바 ─────────────────────────────── */
+.appbar{position:sticky;top:0;z-index:60;height:var(--appbar-h);background:rgba(248,247,244,.95);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(231,229,223,.85)}
+.appbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2558E6 0%,#0F2942 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 4px 10px rgba(29,78,216,.25);flex:none}
+.mark svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.brand-text{display:flex;align-items:baseline;gap:7px;min-width:0}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.brand-sub{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
+.brand-dot{width:3px;height:3px;border-radius:50%;background:var(--line-2);align-self:center;flex:none}
+.appbar-actions{display:flex;align-items:center;gap:8px}
+.nav-pill{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--ink);white-space:nowrap;box-shadow:0 2px 8px rgba(15,41,66,.04)}
+.nav-pill .ic{width:14px;height:14px}
+.nav-pill.kakao{background:var(--kakao);border-color:rgba(25,22,0,.07);color:var(--kakao-ink);font-weight:800}
+body[data-view="cover"] #navKakao,body[data-view="cover"] #navBack{display:none}
+body[data-view="menu"] #navMenu,body[data-view="menu"] #navBack{display:none}
+body[data-view="detail"] #navMenu,body[data-view="detail"] #navKakao{display:none}
+@media (max-width:379px){.brand-sub,.brand-dot{display:none}}
+
+/* ── 커버 히어로 ─────────────────────────────── */
+.cover-hero{padding:22px 0 4px;position:relative}
+.hero-grid{display:grid;gap:22px}
+@media (min-width:900px){
+  .cover-hero{padding:52px 0 18px}
+  .hero-grid{grid-template-columns:1.06fr .94fr;gap:44px;align-items:center}
+}
+.eyebrow-line{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--cobalt);text-transform:uppercase;margin-bottom:14px}
+.eyebrow-line::before{content:"";width:18px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,var(--cobalt),#7FA2FF)}
+.eyebrow-line .thin{color:var(--faint);font-weight:650;letter-spacing:.08em}
+h1.hero-title{margin:0 0 12px;font-size:clamp(31px,8.4vw,52px);line-height:1.2;font-weight:800;letter-spacing:-.05em;color:var(--ink);word-break:keep-all}
+h1.hero-title em{font-style:normal;display:inline-block;background:linear-gradient(96deg,#1D4ED8 0%,#0F2942 92%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+h1.hero-title em::after{content:"";position:absolute;left:1px;right:2px;bottom:.04em;height:.14em;border-radius:99px;background:linear-gradient(90deg,rgba(29,78,216,.22),rgba(29,78,216,.04));z-index:-1}
+.hero-lead{font-size:15px;line-height:1.66;color:var(--body);max-width:540px;margin:0 0 13px;word-break:keep-all}
+@media (min-width:900px){.hero-lead{font-size:16px}}
+.kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.kw{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line);font-size:11.5px;font-weight:650;color:var(--ink-2);letter-spacing:-.015em;white-space:nowrap;box-shadow:0 1px 4px rgba(15,41,66,.03)}
+.kw .dot{width:5px;height:5px;border-radius:50%;background:var(--cobalt)}
+.kw:nth-child(2) .dot{background:var(--teal)}
+.kw:nth-child(3) .dot{background:var(--rose)}
+.principle-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:11px;font-weight:650;color:var(--muted);margin:0 0 2px}
+.principle-line .pl-label{font-size:10px;font-weight:750;letter-spacing:.08em;color:var(--faint);margin-right:1px}
+.principle-line .pl-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.principle-line .pl-item i{font-style:normal;font-size:9px;font-weight:800;color:var(--cobalt);letter-spacing:.02em}
+.principle-line .pl-arrow{display:none;color:var(--line-2);font-size:10px}
+.principle-line .pl-item + .pl-item{border-left:1px solid var(--line-2);padding-left:6px}
+@media (min-width:640px){.principle-line .pl-arrow{display:inline}.principle-line .pl-item + .pl-item{border-left:0;padding-left:0}}
+
+/* 명함 카드 */
+.idcard{position:relative;overflow:hidden;background:linear-gradient(178deg,#FFFFFF 0%,#FDFCF9 100%);border:1px solid rgba(231,229,223,.95);border-radius:26px;padding:20px 20px 18px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 28px 60px -24px rgba(15,41,66,.26), 0 4px 14px rgba(15,41,66,.04)}
+.idcard::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-110px;top:-130px;background:radial-gradient(circle,rgba(29,78,216,.13),rgba(29,78,216,0) 68%);pointer-events:none}
+.idcard::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#1D4ED8,#0F2942 55%,rgba(15,41,66,0))}
+@media (min-width:900px){.idcard{padding:24px 24px 20px}}
+.id-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;position:relative}
+.id-brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:750;color:var(--ink-2);letter-spacing:-.02em}
+.id-brand .mark{width:26px;height:26px;border-radius:8px}
+.id-brand .mark svg{width:16px;height:16px}
+.id-tag{font-size:10px;font-weight:750;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px;background:rgba(255,255,255,.7);white-space:nowrap}
+.id-person{display:flex;align-items:center;gap:13px;margin-bottom:14px;position:relative}
+.monogram{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,#17385C 0%,#0F2942 55%,#1D4ED8 135%);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.04em;box-shadow:0 10px 22px -10px rgba(15,41,66,.5), inset 0 1px 0 rgba(255,255,255,.2);flex:none}
+.id-person strong{font-size:23px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.id-person .role-suffix{font-size:13px;font-weight:650;color:var(--muted);margin-left:4px;letter-spacing:-.01em}
+.id-role{font-size:12px;font-weight:600;color:var(--body);margin-top:4px;letter-spacing:-.01em}
+.id-list{display:flex;flex-direction:column;gap:8px;padding:13px 0 14px;border-top:1px solid #EFEDE7;border-bottom:1px solid #EFEDE7;margin-bottom:13px;position:relative}
+.id-item{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.id-item .ic{width:15px;height:15px;margin-top:2px;color:var(--cobalt);stroke-width:2}
+.id-contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.id-contact a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.id-contact a .ic{width:14px;height:14px;color:var(--muted)}
+.id-contact a:hover{color:var(--cobalt)}
+.id-contact .sep{width:1px;height:11px;background:var(--line);margin:0 2px}
+.id-contact-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* 히어로 하단 CTA */
+.hero-bottom{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+@media (min-width:900px){.hero-bottom{margin-top:26px}}
+.hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hero-cta .btn{padding:15px 12px;font-size:14.5px}
+@media (min-width:560px){.hero-cta{display:flex;flex-wrap:wrap}.hero-cta .btn{flex:0 0 auto;padding:15px 22px;font-size:15px}}
+.hero-caption{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;word-break:keep-all}
+.hero-caption .ic{width:13px;height:13px;color:var(--faint)}
+.hero-caption b{color:var(--ink-2);font-weight:700}
+
+/* ── 커버 섹션 공통 ─────────────────────────────── */
+.cover-block{padding:40px 0 0}
+@media (min-width:900px){.cover-block{padding:66px 0 0}}
+.sec-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:750;letter-spacing:.15em;color:var(--cobalt);text-transform:uppercase;margin-bottom:8px}
+.sec-kicker::before{content:"";width:14px;height:1.5px;border-radius:2px;background:currentColor}
+.sec-head{max-width:620px;margin-bottom:20px}
+.sec-head h2{font-size:clamp(22px,5.2vw,32px);line-height:1.3;letter-spacing:-.04em;font-weight:800;margin:0 0 8px;word-break:keep-all}
+.sec-head h2 em{font-style:normal;color:var(--cobalt)}
+.sec-head p{font-size:13.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+
+/* 3축 기둥 카드 */
+.pillar-grid{display:grid;gap:12px}
+@media (min-width:820px){.pillar-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.pillar{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 18px 18px;box-shadow:var(--shadow-sm);overflow:hidden}
+.pillar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.pillar-no{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--faint);font-variant-numeric:tabular-nums}
+.pillar h3{font-size:20px;font-weight:800;letter-spacing:-.04em;margin:0 0 6px}
+.pillar-lead{font-size:13.5px;font-weight:650;line-height:1.55;color:var(--ink-2);margin:0 0 10px;word-break:keep-all}
+.pillar-desc{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0 0 14px;word-break:keep-all}
+.pillar-links{margin-top:auto;display:flex;flex-direction:column;gap:7px;padding-top:12px;border-top:1px dashed var(--line)}
+.pillar-links a{display:flex;align-items:flex-start;gap:6px;font-size:12px;font-weight:700;line-height:1.45;color:var(--cobalt);word-break:keep-all}
+.pillar-links a .ic{width:14px;height:14px;margin-top:2px;flex:none}
+.pillar.featured{background:linear-gradient(158deg,#0D2138 0%,#123459 52%,#1844B0 135%);border-color:transparent;color:#fff;box-shadow:0 24px 50px -22px rgba(15,41,66,.6)}
+.pillar.featured::before{content:"";position:absolute;right:-70px;top:-80px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 26px rgba(255,255,255,.035), 0 0 0 54px rgba(255,255,255,.02);pointer-events:none}
+.pillar.featured .pillar-no{color:#A9C1FF}
+.pillar.featured h3{color:#fff}
+.pillar.featured .pillar-lead{color:#EAF0FF}
+.pillar.featured .pillar-desc{color:rgba(255,255,255,.7)}
+.pillar.featured .badge{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.22);color:#fff}
+.pillar.featured .pillar-links{border-top-color:rgba(255,255,255,.16)}
+.pillar.featured .pillar-links a{color:#C7D8FF}
+.pillar-steps{display:flex;flex-direction:column;gap:6px;margin:2px 0 12px;position:relative;z-index:1}
+.pillar-steps li{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#fff;line-height:1.4}
+.pillar-steps li i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.14);font-size:9.5px;font-weight:800;color:#C7D8FF;flex:none;letter-spacing:.02em}
+.pillar-steps li small{font-size:11px;font-weight:550;color:rgba(255,255,255,.6);margin-left:auto;white-space:nowrap}
+
+/* 샘플 리본 */
+.sample-ribbon{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.sr-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.sr-head strong{font-size:12.5px;font-weight:750;color:var(--ink)}
+.sr-head span{font-size:11.5px;color:var(--muted)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.15);flex:none}
+.sr-links{display:flex;flex-wrap:wrap;gap:6px}
+.sr-links a{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:11.5px;font-weight:650;color:var(--ink-2);white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.sr-links a:hover{border-color:#BFD1F8;color:var(--cobalt);background:#F6F9FF}
+.sr-links a .ic{width:12px;height:12px;color:var(--faint)}
+
+/* 카테고리 미리보기 */
+.cat-grid{display:grid;gap:10px}
+@media (min-width:820px){.cat-grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+.cat-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow-sm);transition:transform .18s ease, box-shadow .2s ease, border-color .2s ease;position:relative;overflow:hidden}
+.cat-card:hover{transform:translateY(-2px);border-color:#C9D6F5;box-shadow:var(--shadow-md)}
+.cat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cat-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--cobalt-soft);color:var(--cobalt)}
+.cat-icon .ic{width:20px;height:20px}
+.cat-card[data-cat="teacher"] .cat-icon{background:var(--teal-soft);color:var(--teal)}
+.cat-card[data-cat="solo"] .cat-icon{background:var(--rose-soft);color:var(--rose)}
+.cat-count{font-size:11px;font-weight:750;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:4px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+.cat-en{font-size:9.5px;font-weight:750;letter-spacing:.13em;color:var(--faint);margin-bottom:3px}
+.cat-card h3{font-size:19px;font-weight:800;letter-spacing:-.035em;margin:0 0 5px}
+.cat-card p{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0 0 14px;word-break:keep-all}
+.cat-more{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--cobalt);padding-top:11px;border-top:1px dashed var(--line)}
+.cat-more .ic{width:16px;height:16px;transition:transform .18s}
+.cat-card:hover .cat-more .ic{transform:translateX(3px)}
+
+/* ── 메뉴판 뷰 ─────────────────────────────── */
+.menu-wrap{padding-top:24px;padding-bottom:8px}
+@media (min-width:760px){.menu-wrap{padding-top:38px}}
+.page-head{margin-bottom:16px}
+.page-head h2{font-size:clamp(26px,6.4vw,38px);line-height:1.22;letter-spacing:-.045em;font-weight:800;margin:0 0 9px;word-break:keep-all}
+.page-lead{font-size:13.5px;line-height:1.65;color:var(--body);max-width:600px;word-break:keep-all}
+.spotlight{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;background:linear-gradient(120deg,#0D2138 0%,#13365C 58%,#1B49BE 135%);color:#fff;border-radius:20px;padding:15px 16px;box-shadow:0 18px 36px -20px rgba(15,41,66,.6);margin:16px 0 12px}
+@media (min-width:720px){.spotlight{flex-direction:row;align-items:center;justify-content:space-between;padding:15px 20px;gap:18px}}
+.spotlight::after{content:"";position:absolute;right:-54px;top:-80px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 22px rgba(255,255,255,.03), 0 0 0 46px rgba(255,255,255,.018);pointer-events:none}
+.sp-copy{position:relative;z-index:1}
+.sp-kicker{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:750;letter-spacing:.14em;color:#A9C1FF;margin-bottom:3px}
+.sp-kicker .ic{width:11px;height:11px}
+.sp-copy h3{font-size:14.5px;font-weight:750;letter-spacing:-.03em;margin:0 0 2px;line-height:1.4;word-break:keep-all}
+.sp-copy p{font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.7);word-break:keep-all}
+.sp-actions{display:flex;gap:6px;position:relative;z-index:1;flex-shrink:0}
+.sp-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);font-size:11px;font-weight:700;color:#fff;white-space:nowrap;transition:background .15s}
+.sp-btn:hover{background:rgba(255,255,255,.2)}
+.sp-btn .ic{width:12px;height:12px}
+@media (min-width:720px){.sp-btn{flex:none;padding:8px 13px;font-size:11.5px}}
+
+.filter-shell{position:sticky;top:var(--appbar-h);z-index:40;background:#F8F7F4;margin:0;padding:0;border-bottom:1px solid rgba(231,229,223,.75)}
+.filter-inner{padding-top:10px;padding-bottom:10px;display:flex;align-items:center;gap:10px}
+.tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0;flex:1;max-width:100%;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:center;gap:4px;padding:9px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap;transition:all .18s ease;flex:none;letter-spacing:-.02em}
+@media (min-width:400px){.tabs{gap:6px}.tab{padding:9px 13px;font-size:12.5px;gap:5px}}
+.tab span{font-size:10px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+@media (min-width:400px){.tab span{font-size:10.5px}}
+.tab:hover{border-color:#C7D4F5;color:var(--cobalt)}
+.tab.active{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 16px -8px rgba(15,41,66,.5)}
+.tab.active span{color:rgba(255,255,255,.6)}
+
+.menu-group{margin-top:18px}
+.menu-group:first-child{margin-top:8px}
+.group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px;padding:0 2px}
+.group-kicker{display:block;font-size:9.5px;font-weight:750;letter-spacing:.14em;color:var(--faint);margin-bottom:2px}
+.group-head h3{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:800;letter-spacing:-.04em;margin:0;line-height:1.25}
+.group-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--cobalt-soft);color:var(--cobalt);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+.group-desc{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.45;padding-bottom:2px;word-break:keep-all;display:none}
+@media (min-width:560px){.group-desc{display:block}}
+.course-grid{display:grid;gap:12px}
+@media (min-width:760px){.course-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+
+.course-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .18s ease, box-shadow .2s ease, border-color .2s ease}
+.course-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:#D3DDF5}
+.course-card.is-added{border-color:rgba(29,78,216,.42);box-shadow:0 0 0 1px rgba(29,78,216,.2), var(--shadow-sm)}
+.card-main{display:flex;flex-direction:column;flex:1;padding:17px 17px 12px;min-width:0}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;border:1px solid transparent;font-size:10.5px;font-weight:750;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+.badge .ic{width:11px;height:11px;stroke-width:2.1}
+.b-sig{background:linear-gradient(135deg,#0F2942 0%,#1D4ED8 135%);color:#fff;letter-spacing:.06em;font-size:10px}
+.b-best{background:var(--cobalt);color:#fff;letter-spacing:.04em}
+.b-spec{background:#EAF0FE;color:#1A45C4;border-color:#D4E0FC}
+.b-sample{background:var(--teal-soft);color:var(--teal);border-color:#CCE7E3}
+.b-notion{background:#fff;color:var(--ink);border-color:#C6C9D0}
+.b-miri{background:var(--rose-soft);color:var(--rose);border-color:#F4D3DF}
+.b-season{background:var(--sand-soft);color:var(--sand);border-color:#E8DDC7}
+.card-code{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+.course-card h4{font-size:18px;line-height:1.38;letter-spacing:-.035em;font-weight:750;margin:0 0 6px;color:var(--ink);word-break:keep-all}
+.card-sum{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 13px;word-break:keep-all}
+.card-output{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:12px;background:#F7F8FB;border:1px solid #ECEEF3;margin-bottom:12px}
+.card-output .ic{width:15px;height:15px;color:var(--cobalt);margin-top:2px;stroke-width:1.9}
+.card-output .out-label{display:block;font-size:9.5px;font-weight:750;letter-spacing:.06em;color:var(--faint);margin-bottom:1px}
+.card-output strong{display:block;font-size:12.5px;font-weight:650;line-height:1.45;color:var(--ink-2);word-break:keep-all}
+.card-more{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--cobalt);letter-spacing:-.01em}
+.card-more .ic{width:15px;height:15px;transition:transform .18s}
+.course-card:hover .card-more .ic{transform:translateX(3px)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 17px 14px;border-top:1px dashed var(--line);background:linear-gradient(180deg,rgba(248,247,244,.35),rgba(248,247,244,0))}
+.card-meta{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--muted);min-width:0;font-variant-numeric:tabular-nums}
+.card-meta .ic{width:14px;height:14px;color:var(--faint);flex:none}
+.add-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 13px;border-radius:999px;border:1px solid var(--line-2);background:#fff;font-size:12px;font-weight:750;color:var(--ink);white-space:nowrap;transition:all .16s ease;flex:none;letter-spacing:-.02em}
+.add-btn .ic{width:14px;height:14px;stroke-width:2.2}
+.add-btn:hover{border-color:var(--cobalt);color:var(--cobalt);background:#F7FAFF}
+.add-btn.is-added{background:var(--cobalt);border-color:var(--cobalt);color:#fff;box-shadow:0 6px 14px -8px rgba(29,78,216,.6)}
+.menu-help{margin:26px 0 8px;padding:16px 18px;border-radius:20px;border:1px dashed var(--line-2);background:rgba(255,255,255,.55);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+@media (min-width:600px){.menu-help{flex-direction:row;align-items:center;justify-content:space-between}}
+.menu-help p{font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.menu-help strong{color:var(--ink-2);font-weight:750}
+
+/* ── 상세 뷰 ─────────────────────────────── */
+.detail-wrap{padding-top:16px;padding-bottom:12px;max-width:860px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:12px;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;gap:4px;color:var(--cobalt);padding:4px 2px}
+.crumb a .ic{width:15px;height:15px}
+.crumb .sep{color:var(--line-2)}
+.detail-hero{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px 18px;box-shadow:var(--shadow-sm)}
+@media (min-width:760px){.detail-hero{padding:28px 28px 24px}}
+.detail-hero .d-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.detail-hero h2{font-size:clamp(24px,6vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800;margin:0 0 10px;word-break:keep-all}
+.detail-lead{font-size:14.5px;line-height:1.66;color:var(--body);margin:0 0 17px;word-break:keep-all}
+.meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.meta-item{background:#F8F7F4;border:1px solid #EDEAE3;border-radius:14px;padding:10px 12px;min-width:0}
+.meta-item:first-child{grid-column:1/-1}
+@media (min-width:700px){.meta-grid{grid-template-columns:1.5fr 1.05fr .68fr}.meta-item:first-child{grid-column:auto}}
+.meta-label{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:750;letter-spacing:.07em;color:var(--faint);margin-bottom:3px}
+.meta-label .ic{width:12px;height:12px}
+.meta-val{font-size:12.5px;font-weight:650;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+
+.result-card{position:relative;overflow:hidden;margin-top:12px;padding:20px 18px;border-radius:24px;background:linear-gradient(150deg,#0D2138 0%,#143559 55%,#1B48BC 135%);color:#fff;box-shadow:0 22px 44px -26px rgba(15,41,66,.65)}
+@media (min-width:760px){.result-card{padding:24px 28px}}
+.result-card::after{content:"";position:absolute;right:-50px;top:-70px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 26px rgba(255,255,255,.035), 0 0 0 52px rgba(255,255,255,.02);pointer-events:none}
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;position:relative;z-index:1}
+.result-label{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:750;letter-spacing:.11em;color:#B4C9FF}
+.result-label .ic{width:14px;height:14px}
+.result-pill{font-size:10.5px;font-weight:750;color:#0F2942;background:#E6EDFF;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.result-text{position:relative;z-index:1;font-size:clamp(19px,5vw,23px);font-weight:750;line-height:1.4;letter-spacing:-.035em;margin:0 0 5px;word-break:keep-all}
+.result-desc{position:relative;z-index:1;font-size:12px;line-height:1.55;color:rgba(255,255,255,.68);word-break:keep-all}
+
+.sample-card{margin-top:12px;display:flex;flex-direction:column;gap:12px;align-items:stretch;padding:16px;background:#fff;border:1px solid #D3EAE6;border-radius:20px;box-shadow:var(--shadow-sm)}
+@media (min-width:640px){.sample-card{flex-direction:row;align-items:center;justify-content:space-between;gap:18px;padding:16px 20px}}
+.sample-info{min-width:0}
+.sample-info h3{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:750;letter-spacing:-.025em;margin:0 0 3px;line-height:1.4;word-break:keep-all}
+.sample-info p{font-size:12px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.sample-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 15px;border-radius:13px;background:linear-gradient(180deg,#0F7E99 0%,#0C6A83 100%);color:#fff;font-size:13px;font-weight:750;white-space:nowrap;box-shadow:0 10px 20px -10px rgba(14,116,144,.65);transition:transform .15s}
+.sample-btn:active{transform:translateY(1px)}
+.sample-btn .ic{width:15px;height:15px}
+
+.principle-card{margin-top:12px;padding:17px 16px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F9FAFF 100%);border:1px solid #DCE5FB;box-shadow:var(--shadow-sm)}
+@media (min-width:640px){.principle-card{padding:20px 22px}}
+.pc-kicker{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:750;letter-spacing:.12em;color:var(--cobalt);margin-bottom:4px}
+.pc-kicker .ic{width:12px;height:12px}
+.principle-card h3{font-size:15.5px;font-weight:750;letter-spacing:-.03em;margin:0 0 4px;word-break:keep-all}
+.pc-quote{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 12px;word-break:keep-all}
+.pc-steps{display:grid;gap:7px}
+@media (min-width:640px){.pc-steps{grid-template-columns:repeat(3,1fr);gap:9px}}
+.pc-step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px}
+.pc-step span{display:block;font-size:9.5px;font-weight:800;color:var(--cobalt);letter-spacing:.06em;margin-bottom:2px;font-variant-numeric:tabular-nums}
+.pc-step strong{display:block;font-size:13px;font-weight:750;letter-spacing:-.02em;margin-bottom:1px}
+.pc-step p{font-size:11px;line-height:1.45;color:var(--muted);word-break:keep-all}
+
+.d-section{margin-top:24px}
+.d-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px;padding:0 2px}
+.d-sec-head h3{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:800;letter-spacing:-.035em;margin:0;line-height:1.3}
+.d-sec-head h3 .ic{width:19px;height:19px;color:var(--cobalt)}
+.d-sec-head .sub{font-size:11px;font-weight:650;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm)}
+.steps-panel{padding:2px 16px}
+@media (min-width:760px){.steps-panel{padding:2px 24px}}
+.step{display:flex;gap:12px;padding:15px 0}
+.step + .step{border-top:1px solid #F1EFE9}
+.step-num{width:31px;height:31px;border-radius:10px;background:var(--cobalt-soft);color:var(--cobalt);display:grid;place-items:center;font-size:11.5px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;flex:none;margin-top:1px}
+.step-body{min-width:0;flex:1}
+.step-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.step-time{font-size:10.5px;font-weight:750;color:var(--cobalt);background:rgba(29,78,216,.075);border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.step-title{font-size:14.5px;font-weight:750;letter-spacing:-.025em;margin:0;line-height:1.4;word-break:keep-all}
+.step-desc{font-size:12.5px;line-height:1.65;color:var(--body);word-break:keep-all}
+.step-out{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:4px 8px;border-radius:8px;background:#F7F6F2;border:1px solid #ECE9E1;font-size:11px;font-weight:650;color:var(--ink-2);line-height:1.35;word-break:keep-all}
+.step-out .ic{width:12px;height:12px;color:var(--faint)}
+.step-out b{font-weight:750;color:var(--faint);margin-right:1px}
+
+.two-col{display:grid;gap:14px;margin-top:24px}
+@media (min-width:760px){.two-col{grid-template-columns:1fr 1.2fr;gap:16px}}
+@media (max-width:759px){.two-col.d-section{margin-top:24px}.two-col > div{min-width:0}}
+.tools-panel{padding:12px 14px 14px}
+.tool-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tool-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:#F8F7F4;border:1px solid var(--line);font-size:11.5px;font-weight:650;color:var(--ink-2);line-height:1.3;word-break:keep-all}
+.tool-chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cobalt);flex:none}
+.panel-note{font-size:11px;line-height:1.55;color:var(--faint);word-break:keep-all}
+.prep-panel{padding:12px 14px 14px}
+.prep-list{display:flex;flex-direction:column;gap:10px}
+.prep-item{display:flex;gap:9px;align-items:flex-start}
+.prep-check{width:20px;height:20px;border-radius:7px;background:var(--cobalt-soft);color:var(--cobalt);display:grid;place-items:center;flex:none;margin-top:1px}
+.prep-check .ic{width:12px;height:12px;stroke-width:2.4}
+.prep-label{display:block;font-size:10px;font-weight:750;letter-spacing:.06em;color:var(--faint);margin-bottom:1px}
+.prep-val{font-size:12px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+
+.inquire-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:19px 17px;box-shadow:var(--shadow-sm)}
+@media (min-width:760px){.inquire-card{padding:24px 26px}}
+.inq-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.inq-label{font-size:10px;font-weight:750;letter-spacing:.1em;color:var(--faint);margin-bottom:2px}
+.inq-price{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.inq-price strong{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.inq-pill{font-size:10.5px;font-weight:700;color:var(--cobalt);background:var(--cobalt-soft);border:1px solid #D7E2FB;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.inq-flag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap;flex:none}
+.inq-flag .ic{width:13px;height:13px}
+.inq-note{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0 0 12px;word-break:keep-all}
+.inq-tip{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;line-height:1.55;color:var(--body);background:var(--bg);border-radius:12px;padding:9px 11px;margin:0 0 13px;word-break:keep-all}
+.inq-tip .ic{width:14px;height:14px;color:var(--cobalt);margin-top:2px;flex:none}
+.inq-tip b{font-weight:750;color:var(--ink-2)}
+.inquire-card .btn-kakao.full{padding:16px 14px;font-size:15px;border-radius:16px}
+.inq-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.inq-sub .btn{padding:12px 10px;font-size:12.5px;border-radius:13px}
+.inq-sub .btn.is-added{background:var(--cobalt-soft);border-color:#C9D8FB;color:var(--cobalt)}
+
+.detail-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;max-width:680px;margin:0 auto;display:flex;align-items:center;gap:7px;padding:8px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(231,229,223,.95);border-radius:20px;box-shadow:0 20px 44px -14px rgba(15,41,66,.32)}
+.detail-bar .btn{padding:12px 10px;border-radius:14px;font-size:13.5px}
+.detail-bar .btn-addbar{flex:.78;background:#fff;border:1px solid var(--line-2);color:var(--ink)}
+.detail-bar .btn-addbar.is-added{background:var(--cobalt-soft);border-color:#C9D8FB;color:var(--cobalt)}
+.detail-bar .btn-kakao{flex:1.22}
+body[data-view="detail"] .site-foot{padding-bottom:104px}
+body[data-view="menu"] .site-foot{padding-bottom:100px}
+
+/* ── 장바구니 플로팅 바 ─────────────────────────────── */
+.cart-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:680px;margin:0 auto;display:flex;align-items:center;gap:7px;padding:8px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(231,229,223,.95);border-radius:20px;box-shadow:0 20px 44px -14px rgba(15,41,66,.32)}
+.cart-info{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:5px 7px;border-radius:13px;text-align:left}
+.cart-info:hover{background:var(--bg)}
+.cart-bubble{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:12px;font-weight:800;flex:none;font-variant-numeric:tabular-nums}
+.cart-text{min-width:0}
+.cart-text strong{display:block;font-size:13px;font-weight:750;letter-spacing:-.025em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-text small{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;letter-spacing:-.01em}
+.cart-bar .btn-kakao{flex:none;padding:12px 13px;font-size:12.5px;border-radius:14px;white-space:nowrap}
+.cart-bar .btn-kakao .ic{width:15px;height:15px}
+@media (max-width:359px){.cart-text small{display:none}.cart-bar .btn-kakao{padding:11px 10px;font-size:11.5px}}
+
+/* ── 담기 시트 ─────────────────────────────── */
+.sheet-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,18,32,.48);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .22s ease}
+.sheet-backdrop.open{opacity:1}
+.sheet{width:100%;max-width:570px;max-height:88dvh;display:flex;flex-direction:column;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -24px 70px rgba(8,18,32,.3);transform:translateY(30px);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.sheet-backdrop.open .sheet{transform:translateY(0)}
+@media (min-width:640px){.sheet-backdrop{align-items:center;padding:20px}.sheet{border-radius:26px;max-height:86vh}}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 8px}
+.sheet-kicker{display:block;font-size:9.5px;font-weight:750;letter-spacing:.14em;color:var(--cobalt);margin-bottom:3px}
+.sheet-head h3{font-size:20px;font-weight:800;letter-spacing:-.04em;margin:0;line-height:1.3;display:flex;align-items:center;gap:7px}
+.sheet-head h3 .cnt{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:999px;background:var(--cobalt-soft);color:var(--cobalt);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.icon-close{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:var(--ink-2);flex:none}
+.icon-close .ic{width:16px;height:16px}
+.sheet-body{flex:1;overflow-y:auto;padding:4px 18px 8px;-webkit-overflow-scrolling:touch}
+.sheet-note{font-size:11.5px;line-height:1.55;color:var(--muted);margin:0 0 11px;word-break:keep-all}
+.sheet-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.sheet-item{display:flex;align-items:center;gap:9px;padding:10px 10px 10px 11px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.sheet-no{font-size:10.5px;font-weight:800;color:var(--cobalt);font-variant-numeric:tabular-nums;width:17px;flex:none}
+.sheet-item-body{flex:1;min-width:0}
+.sheet-cat{display:block;font-size:9.5px;font-weight:750;letter-spacing:.05em;color:var(--faint);margin-bottom:1px}
+.sheet-item-body strong{display:block;font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+.sheet-remove{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--faint);flex:none;transition:all .15s}
+.sheet-remove:hover{background:#FDECEC;color:#C0392B}
+.sheet-remove .ic{width:15px;height:15px}
+.sheet-empty{padding:28px 12px 22px;text-align:center}
+.sheet-empty .se-icon{width:48px;height:48px;margin:0 auto 10px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--faint)}
+.sheet-empty strong{display:block;font-size:14px;font-weight:750;margin-bottom:3px}
+.sheet-empty p{font-size:12px;color:var(--muted);margin-bottom:13px}
+.sheet-preview{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#FAF9F6}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-bottom:1px solid var(--line);background:#fff}
+.preview-head span{font-size:10px;font-weight:750;letter-spacing:.06em;color:var(--faint)}
+.copy-mini{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--ink-2)}
+.copy-mini .ic{width:12px;height:12px}
+.sheet-preview pre{margin:0;padding:10px 11px;max-height:150px;overflow:auto;font-family:var(--font);font-size:11px;line-height:1.6;color:var(--body);white-space:pre-wrap;word-break:keep-all;-webkit-user-select:text;user-select:text}
+.sheet-foot{padding:10px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px}
+.sheet-foot .btn-kakao.full{padding:15px 12px;font-size:14.5px;border-radius:15px}
+.sheet-foot .btn-kakao.full[disabled]{opacity:.45;box-shadow:none;cursor:not-allowed}
+.sheet-sub{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sheet-sub .btn{padding:10px 8px;font-size:12px;border-radius:12px}
+.sheet-foot-note{font-size:10.5px;color:var(--faint);text-align:center;line-height:1.45}
+
+/* ── 토스트 ─────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:96px;z-index:200;transform:translate(-50%,10px);max-width:calc(100vw - 32px);padding:11px 15px;border-radius:14px;background:rgba(15,25,35,.94);color:#fff;font-size:12.5px;font-weight:650;line-height:1.5;text-align:center;box-shadow:0 16px 34px rgba(8,18,32,.3);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;word-break:keep-all}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 푸터 ─────────────────────────────── */
+.site-foot{margin-top:48px;border-top:1px solid var(--line);background:rgba(255,255,255,.5);padding:26px 0 30px}
+.foot-inner{display:flex;flex-direction:column;gap:10px}
+.foot-brand{display:flex;align-items:center;gap:8px}
+.foot-brand .mark{width:26px;height:26px;border-radius:8px}
+.foot-brand .mark svg{width:16px;height:16px}
+.foot-brand strong{font-size:14px;font-weight:800;letter-spacing:-.03em}
+.foot-brand span{font-size:11px;color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:650;color:var(--ink-2)}
+.foot-links a{display:inline-flex;align-items:center;gap:4px}
+.foot-links a:hover{color:var(--cobalt)}
+.foot-links .ic{width:13px;height:13px;color:var(--muted)}
+.foot-note{font-size:11px;line-height:1.6;color:var(--faint);word-break:keep-all}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body data-view="cover">
+
+<!-- SVG 아이콘 스프라이트 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.4a13 13 0 0 0 6.1 6.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.2 0-2.4-.3-3.4-.7L4 20l1.4-4A7.1 7.1 0 0 1 4 11.5C4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M16 5.5a3 3 0 0 1 0 5.8M17.5 14.2c2 .6 3.5 2.2 3.5 4.8"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7V3ZM14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.5l2.3 6.2 6.2 2.3-6.2 2.3L12 19.5l-2.3-6.2L3.5 11l6.2-2.3L12 2.5Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9L12 3.5Z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L9 20.8a2 2 0 0 1-2.8-2.8L16.6 7.6a4 4 0 0 1-2.1-2.1Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6l8-3ZM9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M5 11h5v7H4v-5c0-3 1.7-5 5-6v2c-2 .6-3 1.6-3 4h-1v-2Zm9 0h5v7h-6v-5c0-3 1.7-5 5-6v2c-2 .6-3 1.6-3 4h-1v-2Z"/></symbol>
+</svg>
+
+<!-- 상단 바 -->
+<header class="appbar">
+  <div class="container appbar-inner">
+    <a class="brand" href="#v-cover" aria-label="유캔AI 강의 메뉴판 처음으로">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 6v6.2a6.5 6.5 0 0 0 13 0V6"/><path d="M18.5 2.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#AFC8FF" stroke="none"/></svg></span>
+      <span class="brand-text"><span class="brand-name">유캔AI</span><span class="brand-dot" aria-hidden="true"></span><span class="brand-sub">강의 메뉴판</span></span>
+    </a>
+    <div class="appbar-actions">
+      <a id="navMenu" class="nav-pill" href="#v-menu">강의 메뉴 <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a id="navKakao" class="nav-pill kakao" href="https://open.kakao.com/o/sDFwwmYi" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>오픈카톡 문의</a>
+      <a id="navBack" class="nav-pill" href="#v-menu"><svg class="ic"><use href="#i-arrow-left"/></svg>메뉴판</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ VIEW 1 · 커버 ══════════════ -->
+<main>
+<section id="v-cover" class="view">
+  <div class="cover-hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-line">UCAN AI Education Lab <span class="thin">· Lecture Menu 2027</span></div>
+          <h1 class="hero-title">필요한 AI 교육만<br>쏙 골라 담는 <em>강의 메뉴판</em></h1>
+          <p class="hero-lead">유치원·어린이집 원장님과 선생님, 그리고 혼자 일하는 대표님을 위한 실전 AI 교육 18가지. 오늘 필요한 강의를 골라 담고, 오픈카톡으로 편하게 문의하세요.</p>
+          <div class="kw-row" aria-label="핵심 키워드">
+            <span class="kw"><span class="dot"></span>AI 설계·구조화</span>
+            <span class="kw"><span class="dot"></span>AI 비서·자동화</span>
+            <span class="kw"><span class="dot"></span>노션·미리캔버스</span>
+          </div>
+          <div class="principle-line" aria-label="유캔AI의 설계 원칙">
+            <span class="pl-label">설계 원칙</span>
+            <span class="pl-item"><i>01</i>체계적 지시</span><span class="pl-arrow">→</span>
+            <span class="pl-item"><i>02</i>꼼꼼한 검수</span><span class="pl-arrow">→</span>
+            <span class="pl-item"><i>03</i>최종 승인 안목</span>
+          </div>
+        </div>
+
+        <aside class="idcard" aria-label="유캔AI 교육연구소 김인율 소장 소개">
+          <div class="id-top">
+            <div class="id-brand">
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 6v6.2a6.5 6.5 0 0 0 13 0V6"/><path d="M18.5 2.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#AFC8FF" stroke="none"/></svg></span>
+              <span>유캔AI 교육연구소</span>
+            </div>
+            <span class="id-tag">LECTURE MENU</span>
+          </div>
+          <div class="id-person">
+            <span class="monogram" aria-hidden="true">김</span>
+            <div>
+              <div><strong>김인율</strong><span class="role-suffix">소장</span></div>
+              <div class="id-role">AI 활용 교육 · 업무 자동화 · 웹앱 설계</div>
+            </div>
+          </div>
+          <div class="id-list">
+            <div class="id-item"><svg class="ic"><use href="#i-check"/></svg><span>15년 유치원·어린이집 교육 현장·교구·특강 경험</span></div>
+            <div class="id-item"><svg class="ic"><use href="#i-check"/></svg><span>AI 업무 자동화·웹앱·콘텐츠 교육 설계</span></div>
+            <div class="id-item"><svg class="ic"><use href="#i-check"/></svg><span>직접 만들어 배포한 웹앱·학습 도구를 수업 샘플로 활용</span></div>
+          </div>
+          <div class="id-contact">
+            <div class="id-contact-group">
+              <a href="tel:01034714062"><svg class="ic"><use href="#i-phone"/></svg>010-3471-4062</a>
+              <span class="sep" aria-hidden="true"></span>
+              <a href="https://ucan.ai.kr" target="_blank" rel="noopener"><svg class="ic"><use href="#i-globe"/></svg>ucan.ai.kr</a>
+            </div>
+            <svg class="ic" style="width:16px;height:16px;color:var(--line-2)"><use href="#i-spark"/></svg>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-cta">
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/sDFwwmYi" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>유캔 오픈카톡 문의</a>
+          <a class="btn btn-primary" href="#v-menu">강의 메뉴 고르기 <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="hero-caption"><svg class="ic"><use href="#i-info"/></svg>수강료·일정은 <b>별도 안내</b> · 오픈카톡 1:1 문의</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3축 -->
+  <div class="cover-block" id="why">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Why UCAN AI</span>
+        <h2>유캔AI 강의는 <em>세 가지 축</em>으로 설계했습니다</h2>
+        <p>도구를 따라 하는 수업이 아니라, 내 일을 설계하고 내 손에 남기는 수업입니다.</p>
+      </div>
+      <div class="pillar-grid">
+        <article class="pillar featured">
+          <div class="pillar-top"><span class="pillar-no">AXIS 01</span><span class="badge b-sig"><svg class="ic"><use href="#i-spark"/></svg>SIGNATURE</span></div>
+          <h3>AI 설계·구조화</h3>
+          <p class="pillar-lead">책 쓰기 목차처럼 뼈대·기준·단계를 세우고, AI에 정확히 지시하는 설계 실습</p>
+          <ul class="pillar-steps">
+            <li><i>01</i>체계적 지시<small>구조·목차·기준</small></li>
+            <li><i>02</i>꼼꼼한 검수<small>오류·누락·퀄리티</small></li>
+            <li><i>03</i>최종 승인 안목<small>기본 지식·사고력</small></li>
+          </ul>
+          <p class="pillar-desc">질문을 잘하는 교육이 아닙니다. 말로 체계적으로 지시하고, 꼼꼼히 검수하고, 내 이름으로 최종 승인하는 힘을 기릅니다.</p>
+          <div class="pillar-links">
+            <a href="#v-detail/1"><span>원장교육 · AI 설계 구조화 실습: 우리 원 기획안·매뉴얼 체계 잡기</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a href="#v-detail/13"><span>1인기업·소상공인 · 책 쓰기·콘텐츠 목차로 배우는 AI 설계 구조화 실습</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-top"><span class="pillar-no">AXIS 02</span><span class="badge b-spec"><svg class="ic"><use href="#i-star"/></svg>특화</span></div>
+          <h3>AI 비서·자동화</h3>
+          <p class="pillar-lead">일정·메일·문서·상담·고객 응대를 말로 맡기는 실전 세팅</p>
+          <p class="pillar-desc">반복 업무를 정리해 AI 비서에게 넘기고, 매일 아침 브리핑·예약 취합·문서 초안까지 돌아가게 만듭니다.</p>
+          <div class="pillar-links">
+            <a href="#v-detail/2"><span>원장교육 · 나만의 AI 비서(에이전트) 세팅 입문</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a href="#v-detail/14"><span>1인기업·소상공인 · 혼자 일해도 팀처럼! AI 비서 업무 자동화</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-top"><span class="pillar-no">AXIS 03</span><span class="badge b-notion">노션</span></div>
+          <h3>노션·미리캔버스</h3>
+          <p class="pillar-lead">업무 허브는 노션, 브랜드 이미지와 수업 자료는 미리캔버스로</p>
+          <p class="pillar-desc">문서·자료실·일정은 노션 한곳에 모으고, 놀이패널·안내문·카드뉴스는 미리캔버스 템플릿으로 빠르게 완성합니다.</p>
+          <div class="pillar-links">
+            <a href="#v-detail/3"><span>원장교육 · 노션(Notion) + AI로 원 문서·자료실·업무 체계 구축</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a href="#v-detail/12"><span>교사교육 · 미리캔버스 + AI로 놀이패널·안내문 완성</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="sample-ribbon">
+        <div class="sr-head"><span class="live-dot" aria-hidden="true"></span><strong>직접 써보는 라이브 샘플</strong><span>수업에 쓰는 앱을 먼저 눌러 보세요</span></div>
+        <div class="sr-links">
+          <a href="https://is.gd/rodem_tools" target="_blank" rel="noopener">선생님 무료 도구함 13종<svg class="ic"><use href="#i-ext"/></svg></a>
+          <a href="https://is.gd/rodem_cinema" target="_blank" rel="noopener">우리반 작은 영화관<svg class="ic"><use href="#i-ext"/></svg></a>
+          <a href="https://is.gd/rodem_quiz" target="_blank" rel="noopener">우리반 낱말·퀴즈 놀이판<svg class="ic"><use href="#i-ext"/></svg></a>
+          <a href="https://is.gd/rodem_book" target="_blank" rel="noopener">로뎀나무 책숲<svg class="ic"><use href="#i-ext"/></svg></a>
+          <a href="https://parent-consult.pages.dev" target="_blank" rel="noopener">2027 학부모 상담 예약<svg class="ic"><use href="#i-ext"/></svg></a>
+          <a href="https://ucan.ai.kr/kids" target="_blank" rel="noopener">유캔AI 키즈 &amp; 주니어<svg class="ic"><use href="#i-ext"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 카테고리 -->
+  <div class="cover-block" id="categories">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Categories</span>
+        <h2>어떤 자리에서 쓰실 <em>메뉴</em>인가요?</h2>
+        <p>원장님·선생님·1인기업 대표님. 각 6가지, 총 18가지 실전 강의를 골라 보세요.</p>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-card" data-cat="director" href="#v-menu/director">
+          <div class="cat-top"><span class="cat-icon"><svg class="ic"><use href="#i-layers"/></svg></span><span class="cat-count">6 강의</span></div>
+          <div class="cat-en">FOR DIRECTORS</div>
+          <h3>원장교육</h3>
+          <p>원 운영·상담·문서·AI 비서. 원장님의 일을 구조화하고 자동화합니다.</p>
+          <div class="cat-more"><span>원장교육 메뉴 보기</span><svg class="ic"><use href="#i-arrow"/></svg></div>
+        </a>
+        <a class="cat-card" data-cat="teacher" href="#v-menu/teacher">
+          <div class="cat-top"><span class="cat-icon"><svg class="ic"><use href="#i-book"/></svg></span><span class="cat-count">6 강의</span></div>
+          <div class="cat-en">FOR TEACHERS</div>
+          <h3>교사교육</h3>
+          <p>수업 준비·기록·놀이·독서·환경구성. 교실에서 바로 쓰는 AI 실습입니다.</p>
+          <div class="cat-more"><span>교사교육 메뉴 보기</span><svg class="ic"><use href="#i-arrow"/></svg></div>
+        </a>
+        <a class="cat-card" data-cat="solo" href="#v-menu/solo">
+          <div class="cat-top"><span class="cat-icon"><svg class="ic"><use href="#i-grid"/></svg></span><span class="cat-count">6 강의</span></div>
+          <div class="cat-en">FOR SOLO &amp; SMALL BUSINESS</div>
+          <h3>1인기업·소상공인</h3>
+          <p>설계·자동화·노션·콘텐츠. 혼자 일해도 팀처럼 일하는 구조를 만듭니다.</p>
+          <div class="cat-more"><span>1인기업·소상공인 메뉴 보기</span><svg class="ic"><use href="#i-arrow"/></svg></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ VIEW 2 · 메뉴판 ══════════════ -->
+<section id="v-menu" class="view" hidden>
+  <div class="container menu-wrap">
+    <div class="page-head">
+      <span class="sec-kicker">Lecture Menu · 18 Courses</span>
+      <h2>오늘의 AI 강의 메뉴판</h2>
+      <p class="page-lead">끌리는 강의를 골라 최대 5개까지 담아 보세요. 담은 목록을 복사해 오픈카톡으로 바로 문의할 수 있습니다. 가격은 인원·회기에 맞춰 별도 안내드려요.</p>
+    </div>
+
+    <div class="spotlight">
+      <div class="sp-copy">
+        <span class="sp-kicker"><svg class="ic"><use href="#i-spark"/></svg>SIGNATURE · AI 설계 구조화</span>
+        <h3>질문을 잘하는 게 아니라, 체계적 지시 · 꼼꼼한 검수 · 최종 승인 안목</h3>
+        <p>책 쓰기 목차처럼 구조를 세우고 AI에 태우는 유캔AI 대표 실습입니다.</p>
+      </div>
+      <div class="sp-actions">
+        <a class="sp-btn" href="#v-detail/1">원장교육 <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="sp-btn" href="#v-detail/13">1인기업 <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-shell">
+    <div class="container filter-inner">
+      <div class="tabs" role="tablist" aria-label="강의 카테고리">
+        <button class="tab active" role="tab" aria-selected="true" data-filter="all">전체 <span>18</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="director">원장교육 <span>6</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="teacher">교사교육 <span>6</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="solo">1인기업·소상공인 <span>6</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="menuGroups"></div>
+    <div class="menu-help">
+      <p><strong>어떤 강의를 들어야 할지 모르겠다면?</strong> 기관 상황과 필요한 결과물을 말씀해 주시면 맞는 구성을 추천해 드려요.</p>
+      <a class="btn btn-ghost sm" href="https://open.kakao.com/o/sDFwwmYi" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>오픈카톡으로 상담</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ VIEW 3 · 상세 ══════════════ -->
+<section id="v-detail" class="view" hidden></section>
+</main>
+
+<!-- 플로팅 : 메뉴판 담기 바 -->
+<div class="cart-bar" id="cartBar" hidden>
+  <button class="cart-info" id="cartOpen" aria-label="담은 강의 구성 보기">
+    <span class="cart-bubble" data-cart-count>2</span>
+    <span class="cart-text"><strong><span data-cart-count>2</span>개 담김</strong><small>내 강의 구성 보기</small></span>
+  </button>
+  <button class="btn btn-kakao" id="cartInquire"><svg class="ic"><use href="#i-chat"/></svg>오픈카톡 문의하기</button>
+</div>
+
+<!-- 담기 시트 -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div>
+        <span class="sheet-kicker">MY COURSE SET</span>
+        <h3 id="sheetTitle">내가 담은 강의 <span class="cnt" data-cart-count>2</span></h3>
+      </div>
+      <button class="icon-close" id="sheetClose" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot">
+      <button class="btn btn-kakao full" id="sheetInquire"><svg class="ic"><use href="#i-copy"/></svg>선택 강의 복사 &amp; 오픈카톡 문의</button>
+      <div class="sheet-sub">
+        <button class="btn btn-ghost" id="sheetClear">전체 비우기</button>
+        <a class="btn btn-ghost" href="#v-menu" id="sheetMore">강의 더 담기</a>
+      </div>
+      <p class="sheet-foot-note">버튼을 누르면 문의 문구가 복사되고 오픈카톡이 열립니다. 수강료·일정은 별도 안내드려요.</p>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 공용 푸터 -->
+<footer class="site-foot">
+  <div class="container foot-inner">
+    <div class="foot-brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 6v6.2a6.5 6.5 0 0 0 13 0V6"/><path d="M18.5 2.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#AFC8FF" stroke="none"/></svg></span>
+      <strong>유캔AI 교육연구소</strong><span>김인율 소장</span>
+    </div>
+    <div class="foot-links">
+      <a href="tel:01034714062"><svg class="ic"><use href="#i-phone"/></svg>010-3471-4062</a>
+      <a href="https://ucan.ai.kr" target="_blank" rel="noopener"><svg class="ic"><use href="#i-globe"/></svg>ucan.ai.kr</a>
+      <a href="https://open.kakao.com/o/sDFwwmYi" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>유캔 오픈카톡방</a>
+    </div>
+    <p class="foot-note">모든 강의의 수강료와 일정은 인원·회기·지역에 따라 별도 안내드립니다. · © 유캔AI 교육연구소</p>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   데이터
+   ══════════════════════════════════════════════════════════════ */
+const KAKAO_URL = 'https://open.kakao.com/o/sDFwwmYi';
+const MAX_CART = 5;
+const CART_KEY = 'ucan_menu_cart_v1';
+
+const CATS = {
+  director: { name:'원장교육', en:'FOR DIRECTORS', tagline:'원 운영·상담·문서·AI 비서', desc:'원 운영·상담·문서·AI 비서를 구조화합니다.' },
+  teacher:  { name:'교사교육', en:'FOR TEACHERS', tagline:'수업 준비·기록·놀이·독서·환경구성', desc:'교실에서 바로 쓰는 AI 실습입니다.' },
+  solo:     { name:'1인기업·소상공인', en:'FOR SOLO & SMALL BUSINESS', tagline:'설계·자동화·노션·콘텐츠', desc:'혼자 일해도 팀처럼 일하는 구조를 만듭니다.' }
+};
+const CAT_ORDER = ['director','teacher','solo'];
+
+const BADGES = {
+  'SIGNATURE': { label:'SIGNATURE', cls:'b-sig', icon:'spark' },
+  'BEST':      { label:'BEST', cls:'b-best', icon:'' },
+  '특화':      { label:'특화', cls:'b-spec', icon:'star' },
+  '샘플 체험': { label:'샘플 체험', cls:'b-sample', icon:'play' },
+  '노션':      { label:'노션', cls:'b-notion', icon:'' },
+  '미리캔버스':{ label:'미리캔버스', cls:'b-miri', icon:'' },
+  '신학기':    { label:'신학기', cls:'b-season', icon:'' }
+};
+
+const COURSES = [
+  /* ───────────── A. 원장교육 ───────────── */
+  {
+    id:1, cat:'director', code:'A·01', badges:['SIGNATURE'], signature:true,
+    title:'AI 설계 구조화 실습: 우리 원 기획안·매뉴얼 체계 잡기',
+    summary:'모호한 아이디어를 책 쓰기 목차처럼 뼈대·기준·단계로 쪼개, AI에게 정확히 지시하고 검수·승인하는 설계 실습',
+    output:'우리 원 AI 기획 목차표 + 마스터 지시문 1부',
+    outputShort:'우리 원 AI 기획 목차표 + 마스터 지시문',
+    audience:'원장님·원감님 · 단독 또는 소그룹',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'입문~실전',
+    tools:['ChatGPT','Claude','Gemini','노션(Notion)'],
+    prep:[
+      {k:'기관/장소', v:'프로젝터와 개인 노트북·태블릿이 있는 강의실 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'원 운영 문서 아이디어를 1~2개 가져오시면 실습이 훨씬 빨라집니다.'},
+      {k:'사전 준비', v:'노션 무료 계정, ChatGPT 또는 Claude 계정'}
+    ],
+    steps:[
+      {t:'10분', title:'질문이 아니라 설계입니다', desc:'같은 AI도 지시가 흐리면 결과가 흐립니다. 체계적 지시 → 꼼꼼한 검수 → 최종 승인 안목, 세 단계를 먼저 짚습니다.', out:'설계 원칙 3단계'},
+      {t:'25분', title:'체계적 지시 ① 목차 잡기', desc:'연간 사업, 학사 일정, 교사 업무, 학부모 소통처럼 막연한 덩어리를 대제목 → 중제목 → 항목으로 쪼갭니다.', out:'우리 원 기획 목차 초안'},
+      {t:'25분', title:'체계적 지시 ② 기준과 형식 쓰기', desc:'각 항목에 기준(누가·언제·무엇을)과 출력 형식·단계를 붙여 AI가 헷갈리지 않게 만듭니다.', out:'목차별 기준표'},
+      {t:'25분', title:'꼼꼼한 검수 체크리스트', desc:'AI 초안의 오류·누락·원 상황과 맞지 않는 부분을 잡아내는 검수 기준을 만들고 실제로 점검합니다.', out:'검수 체크리스트'},
+      {t:'35분', title:'최종 승인 안목과 마스터 지시문', desc:'기본 지식과 사고력으로 내 이름을 걸고 승인하는 연습과, 목차를 그대로 AI에 태우는 마스터 지시문을 완성합니다.', out:'마스터 지시문 1부 + 최종 승인본'}
+    ]
+  },
+  {
+    id:2, cat:'director', code:'A·02', badges:['특화','BEST'],
+    title:'나만의 AI 비서(에이전트) 세팅 입문',
+    summary:'말로 일정·메일·문서·브라우저까지 맡기는 실전 AI 비서 구축',
+    output:'개인 AI 비서 세팅 + 업무 체크리스트',
+    outputShort:'개인 AI 비서 세팅 + 업무 체크리스트',
+    audience:'원장님·원감님 · 스마트폰과 PC를 함께 쓰는 분',
+    format:'2시간 기본 · 3시간 심화 협의 / 출강·온라인',
+    formatShort:'2시간 기본 · 협의 조정',
+    level:'입문',
+    tools:['ChatGPT','Gemini','Claude','피클(Pickle)','Google 캘린더','Gmail'],
+    prep:[
+      {k:'기관/장소', v:'개인 계정으로 로그인할 수 있는 노트북 또는 스마트폰'},
+      {k:'참여자', v:'평소 쓰는 이메일·캘린더 계정'},
+      {k:'사전 준비', v:'사용할 AI 도구 계정 1개 (무료 계정 가능)'}
+    ],
+    steps:[
+      {t:'10분', title:'AI 비서가 해 주는 일', desc:'일정 정리, 메일 초안, 문서 요약, 브라우저 검색까지 무엇을 말로 맡길 수 있는지 실제 사례로 보여 드립니다.', out:'업무 맡김 지도'},
+      {t:'25분', title:'나의 업무 정리하기', desc:'매주 반복되는 원 업무를 적어 ‘말로 맡길 일’과 ‘내가 결정할 일’로 나눕니다.', out:'위임 목록'},
+      {t:'35분', title:'내 AI 비서 세팅', desc:'비서의 역할·말투·우선순위와 연결할 앱(일정·메일·폴더)을 직접 설정합니다.', out:'나만의 AI 비서 1개'},
+      {t:'30분', title:'실전 시나리오 3종', desc:'오늘 일정 브리핑, 답장 초안, 회의록 정리를 말로 시켜 보고 결과를 다듬습니다.', out:'업무 지시문 3종'},
+      {t:'20분', title:'매일 쓰는 루틴 만들기', desc:'아침 브리핑·저녁 정리 등 매일 반복할 루틴과 체크리스트를 정합니다.', out:'AI 비서 업무 체크리스트'}
+    ]
+  },
+  {
+    id:3, cat:'director', code:'A·03', badges:['노션'],
+    title:'노션(Notion) + AI로 원 문서·자료실·업무 체계 구축',
+    summary:'가정통신문·연간계획·회의록·자료실을 노션 한곳에서 굴러가게, AI로 초안까지',
+    output:'우리 원 노션 문서 허브 + AI 문서 템플릿 세트',
+    outputShort:'노션 문서 허브 + AI 문서 템플릿',
+    audience:'원장님·원감님 · 원 문서를 한곳에 모으고 싶은 분',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'입문',
+    tools:['노션(Notion)','노션 AI','ChatGPT','Claude','Google Drive'],
+    prep:[
+      {k:'기관/장소', v:'노션에 로그인할 수 있는 노트북 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'현재 쓰는 문서 2~3개를 준비하시면 바로 옮겨 실습합니다.'},
+      {k:'사전 준비', v:'노션 무료 계정'}
+    ],
+    steps:[
+      {t:'15분', title:'노션으로 바꾸면 좋은 이유', desc:'문서·표·데이터베이스가 한곳에서 연결되는 구조를 실제 원 운영 사례로 보여 드립니다.', out:'노션 구성 예시'},
+      {t:'25분', title:'우리 원 문서 지도 그리기', desc:'가정통신문, 연간 계획, 회의록, 교사 자료, 학부모 안내를 페이지 트리로 정리합니다.', out:'문서 지도 1장'},
+      {t:'30분', title:'AI 문서 템플릿 만들기', desc:'공지문·회의 안건·연간 계획 초안을 AI에게 맡길 수 있는 지시문과 템플릿을 만듭니다.', out:'문서 템플릿 5종'},
+      {t:'30분', title:'자료실·업무 보드 세팅', desc:'자료실 데이터베이스, 할 일 보드, 교사 공유 페이지를 직접 구축합니다.', out:'노션 업무 보드'},
+      {t:'20분', title:'공유·권한 점검', desc:'교사·학부모에게 어디까지 보여 줄지 권한과 공유 범위를 점검합니다.', out:'권한 체크리스트'}
+    ]
+  },
+  {
+    id:4, cat:'director', code:'A·04', badges:['특화','샘플 체험'],
+    title:'학부모 상담 예약·설문 자동화',
+    summary:'예약 링크 생성부터 사전 질문 취합·상담 요약·정기 브리핑까지 자동으로',
+    output:'우리 원 상담 예약·설문 링크 + 상담 요약 템플릿',
+    outputShort:'상담 예약 링크 + 요약 템플릿',
+    audience:'원장님·원감님 · 상담·설명회 시즌을 준비하는 분',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'실전',
+    tools:['Google Forms','Google Sheets','ChatGPT','Cloudflare Pages','오픈카톡'],
+    sample:{ label:'2027 학부모 상담 예약', desc:'실제 운영 중인 상담 예약 페이지를 직접 열어 흐름을 확인해 보세요.', url:'https://parent-consult.pages.dev', btn:'샘플 페이지 열기' },
+    prep:[
+      {k:'기관/장소', v:'노트북·스마트폰 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'구글 계정(Forms·Sheets 사용)'},
+      {k:'사전 준비', v:'현재 상담 방식 메모'}
+    ],
+    steps:[
+      {t:'10분', title:'상담 시즌의 병목 찾기', desc:'신청 받기 → 사전 질문 → 일정 배정 → 상담 → 후기에서 어디서 시간이 새는지 짚습니다.', out:'병목 체크'},
+      {t:'30분', title:'예약·설문 링크 만들기', desc:'학부모가 바로 신청할 수 있는 예약 페이지와 사전 질문 설문을 만듭니다.', out:'예약 링크 1개'},
+      {t:'25분', title:'자동 취합·정리', desc:'설문 응답이 시트로 모이고, AI가 상담 전에 볼 요약 카드로 정리하게 합니다.', out:'상담 요약 템플릿'},
+      {t:'25분', title:'안내 문자·알림 작성', desc:'예약 확정·리마인드·상담 후 안내 문자 초안을 AI로 만듭니다.', out:'안내 문자 세트'},
+      {t:'30분', title:'정기 브리핑 연결', desc:'매주 예약 현황과 미응답자를 한눈에 보는 정기 요약 루틴을 세팅합니다.', out:'주간 브리핑 루틴'}
+    ]
+  },
+  {
+    id:5, cat:'director', code:'A·05', badges:['신학기','샘플 체험'],
+    title:'우리 원 전용 웹앱·소개 페이지 만들기',
+    summary:'코딩 없이 말로 만드는 우리 원 안내서·QR 초대장·Q&A 페이지',
+    output:'우리 원 전용 소개 페이지 1개 + QR',
+    outputShort:'우리 원 소개 페이지 + QR',
+    audience:'원장님·원감님 · 신학기 안내물을 직접 만들고 싶은 분',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'입문',
+    tools:['ChatGPT','Claude','GitHub Pages','미리캔버스(MiriCanvas)','QR 생성'],
+    sample:{ label:'로뎀나무 에듀 소개 페이지', desc:'같은 방식으로 제작해 배포한 소개 페이지를 직접 확인해 보세요.', url:'https://is.gd/rodemnamu_gp', btn:'샘플 페이지 열기' },
+    prep:[
+      {k:'기관/장소', v:'노트북 (워크숍은 프로젝터)'},
+      {k:'참여자', v:'원 소개 문구·로고 파일이 있으면 가져오세요.'},
+      {k:'사전 준비', v:'ChatGPT 또는 Claude 무료 계정'}
+    ],
+    steps:[
+      {t:'10분', title:'웹앱이 필요한 순간', desc:'신학기 안내, 입학설명회 Q&A, 행사 초대장처럼 링크 하나로 해결되는 사례를 봅니다.', out:'웹앱 활용 지도'},
+      {t:'20분', title:'내용 구조 잡기', desc:'첫 화면에 무엇을 보여 줄지, 학부모가 어떤 순서로 읽을지 구조를 먼저 잡습니다.', out:'페이지 목차'},
+      {t:'35분', title:'AI로 페이지 제작', desc:'AI에게 지시해 모바일용 안내 페이지와 QR 초대장을 만듭니다.', out:'소개 페이지 초안'},
+      {t:'25분', title:'디자인 다듬기', desc:'미리캔버스로 로고·대표 이미지를 맞추고 색·글씨를 정리합니다.', out:'브랜드 이미지 세트'},
+      {t:'30분', title:'배포·QR 만들기', desc:'무료 호스팅에 올리고 QR을 만들어 인쇄물·오픈카톡에 붙입니다.', out:'공개 링크 + QR'}
+    ]
+  },
+  {
+    id:6, cat:'director', code:'A·06', badges:[],
+    title:'AI 윤리·보안·개인정보 안전 활용 가이드',
+    summary:'아이 사진과 학부모 정보, 걱정 없이 원에서 안전하게 쓰는 기준 세우기',
+    output:'우리 원 AI 활용 수칙 1부',
+    outputShort:'우리 원 AI 활용 수칙 1부',
+    audience:'원장님·원감님 · 원의 AI 도입 기준을 세우려는 분',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'입문',
+    tools:['ChatGPT','Gemini','노션(Notion)','구글 문서'],
+    prep:[
+      {k:'기관/장소', v:'노트북 또는 태블릿 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'현재 원에서 쓰는 AI 도구와 자료를 떠올려 오세요.'},
+      {k:'사전 준비', v:'없음'}
+    ],
+    steps:[
+      {t:'15분', title:'무엇이 위험한가', desc:'아이 사진·이름·학부모 연락처가 AI에 들어갈 때 생기는 일을 실제 사례로 정리합니다.', out:'위험 사례 카드'},
+      {t:'25분', title:'입력해도 되는 것 / 안 되는 것', desc:'업무별로 안전한 정보와 가려야 할 정보를 구분하는 기준표를 만듭니다.', out:'정보 분류표'},
+      {t:'30분', title:'도구별 안전 설정', desc:'계정 보안, 대화 기록 관리, 사진·문서 업로드 기준을 도구별로 점검합니다.', out:'도구별 설정 체크리스트'},
+      {t:'30분', title:'우리 원 AI 수칙 쓰기', desc:'원 상황에 맞는 사용 수칙과 교사 안내문을 AI와 함께 작성합니다.', out:'AI 활용 수칙 1부'},
+      {t:'20분', title:'학부모 소통 문구', desc:'학부모에게 AI 활용을 투명하게 안내하는 문장을 정리합니다.', out:'가정 안내문 초안'}
+    ]
+  },
+
+  /* ───────────── B. 교사교육 ───────────── */
+  {
+    id:7, cat:'teacher', code:'B·01', badges:['BEST','샘플 체험'],
+    title:'수업 준비 시간 절반! 교사 AI 도구함 실전',
+    summary:'낱말카드·타이머·자리배치·알림장까지 바로 쓰는 교실 웹도구 13종',
+    output:'내 교실에 맞춘 AI 도구 사용 세팅 + 수업 적용안',
+    outputShort:'교실 AI 도구 세팅 + 수업 적용안',
+    audience:'유치원·어린이집 교사 · 반 운영 전반',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'입문',
+    tools:['선생님 무료 도구함 13종','ChatGPT','미리캔버스(MiriCanvas)','전자칠판'],
+    sample:{ label:'선생님 무료 도구함 13종', desc:'낱말카드·타이머·자리배치 등 13종 도구를 직접 열어 써 보세요.', url:'https://is.gd/rodem_tools', btn:'샘플 체험하기' },
+    prep:[
+      {k:'기관/장소', v:'전자칠판·프로젝터 또는 개인 태블릿'},
+      {k:'참여자', v:'스마트폰 또는 노트북'},
+      {k:'사전 준비', v:'선생님 무료 도구함 링크를 미리 열어 보시면 좋습니다.'}
+    ],
+    steps:[
+      {t:'10분', title:'도구함 둘러보기', desc:'낱말카드, 타이머, 자리배치, 알림장 등 13종 도구를 화면으로 먼저 봅니다.', out:'도구 활용 지도'},
+      {t:'25분', title:'내 반에 맞게 뽑아 쓰기', desc:'오늘 수업에 필요한 도구를 골라 낱말·이름·시간을 직접 넣어 봅니다.', out:'수업용 자료 3종'},
+      {t:'25분', title:'AI로 문구·자료 만들기', desc:'AI에게 도구에 넣을 낱말·문장·활동 안내를 만들어 달라고 지시합니다.', out:'활동 문구 세트'},
+      {t:'30분', title:'미리캔버스로 마무리', desc:'카드·판을 미리캔버스로 꾸며 프린트하거나 전자칠판에 띄웁니다.', out:'프린트 자료 + 화면판'},
+      {t:'30분', title:'수업 흐름에 붙이기', desc:'도입→활동→정리 중 어디에 넣을지 수업 적용안을 작성합니다.', out:'수업 적용안'}
+    ]
+  },
+  {
+    id:8, cat:'teacher', code:'B·02', badges:['샘플 체험'],
+    title:'AI로 만드는 우리 반 동화·영상·추억 상영회',
+    summary:'그림책·동요·상영회 화면까지, 우리 반 이야기를 영상으로 남기기',
+    output:'우리 반 동화 영상 1편 + 상영회 세팅',
+    outputShort:'우리 반 동화 영상 1편 + 상영회 세팅',
+    audience:'교사 · 학기 말·행사·졸업 작품을 준비하는 분',
+    format:'2시간 기본 · 3시간 작품 완성 협의 / 출강·온라인',
+    formatShort:'2시간 기본 · 협의 조정',
+    level:'입문~실전',
+    tools:['ChatGPT','Gemini','우리반 작은 영화관','미리캔버스(MiriCanvas)'],
+    sample:{ label:'우리반 작은 영화관', desc:'아이들 작품을 극장처럼 띄우는 상영회 화면을 직접 열어 보세요.', url:'https://is.gd/rodem_cinema', btn:'샘플 체험하기' },
+    prep:[
+      {k:'기관/장소', v:'프로젝터·전자칠판과 노트북'},
+      {k:'참여자', v:'아이들 그림·활동 사진 (초상권 동의 범위 확인)'},
+      {k:'사전 준비', v:'ChatGPT 또는 Gemini 계정'}
+    ],
+    steps:[
+      {t:'10분', title:'우리 반 이야기 고르기', desc:'아이들과 나눈 순간 중 영상으로 남길 이야기를 3~5장면으로 고릅니다.', out:'이야기 뼈대'},
+      {t:'25분', title:'AI로 동화 원고 쓰기', desc:'장면별 그림 설명과 대사를 AI에게 지시해 우리 반만의 동화를 만듭니다.', out:'동화 원고 1편'},
+      {t:'30분', title:'그림·장면 만들기', desc:'AI 이미지와 아이들 그림을 장면에 맞게 배치합니다.', out:'장면 이미지 세트'},
+      {t:'25분', title:'영상·상영회 화면 올리기', desc:'우리반 작은 영화관에 작품을 올리고 제목·자막·상영 순서를 맞춥니다.', out:'영상 1편 + 상영 목록'},
+      {t:'30분', title:'상영회 진행 연출', desc:'상영 전 멘트, 초대장, 상영 후 소감 나누기까지 진행안을 만듭니다.', out:'상영회 진행안'}
+    ]
+  },
+  {
+    id:9, cat:'teacher', code:'B·03', badges:[],
+    title:'놀이기록·관찰일지·놀이보고서 한 흐름 정리',
+    summary:'짧은 메모 한 번으로 놀이기록·관찰일지·놀이보고서 초안까지',
+    output:'놀이기록·관찰일지·놀이보고서 세트',
+    outputShort:'놀이기록·관찰일지·보고서 세트',
+    audience:'교사·담임 · 기록 업무 시간을 줄이고 싶은 분',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'실전',
+    tools:['ChatGPT','Claude','노션(Notion)','한글/구글 문서'],
+    prep:[
+      {k:'기관/장소', v:'노트북 또는 태블릿 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'교사 본인이 쓴 놀이 메모 1~2개 (이름은 가린 것)'},
+      {k:'사전 준비', v:'노션 무료 계정 (선택)'}
+    ],
+    steps:[
+      {t:'15분', title:'기록의 세 가지 얼굴', desc:'놀이기록·관찰일지·놀이보고서가 같은 놀이에서 어떻게 달라지는지 비교합니다.', out:'기록 구분표'},
+      {t:'25분', title:'메모를 관찰 언어로', desc:'사진 한 장, 메모 한 줄을 관찰 기록 형식으로 바꾸는 AI 지시문을 만듭니다.', out:'관찰일지 지시문'},
+      {t:'30분', title:'세 가지 기록 동시에', desc:'같은 놀이 메모로 놀이기록·관찰일지·보고서 초안을 한 번에 만들어 비교합니다.', out:'기록 초안 3종'},
+      {t:'25분', title:'우리 반 아이에 맞게', desc:'개별 아동의 흥미·발달 수준에 맞게 표현을 다듬고 검수하는 방법을 실습합니다.', out:'맞춤 다듬기 체크'},
+      {t:'25분', title:'노션 기록 아카이브', desc:'학기별로 쌓이는 기록을 노션 데이터베이스로 정리하는 틀을 만듭니다.', out:'노션 기록 틀'}
+    ]
+  },
+  {
+    id:10, cat:'teacher', code:'B·04', badges:['샘플 체험'],
+    title:'AI 퀴즈·낱말 놀이판으로 참여형 수업 만들기',
+    summary:'태블릿·전자칠판에서 바로 여는 우리 반 퀴즈·낱말 게임',
+    output:'우리 반 맞춤 퀴즈·낱말 세트 + 수업 진행안',
+    outputShort:'우리 반 퀴즈·낱말 세트 + 진행안',
+    audience:'교사 · 참여형 복습·활동을 만들고 싶은 분',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'입문',
+    tools:['우리반 낱말·퀴즈 놀이판','ChatGPT','미리캔버스(MiriCanvas)','전자칠판'],
+    sample:{ label:'우리반 낱말·퀴즈 놀이판', desc:'돌림판 룰렛·카드 뒤집기·초성 힌트를 직접 눌러 보세요.', url:'https://is.gd/rodem_quiz', btn:'샘플 체험하기' },
+    prep:[
+      {k:'기관/장소', v:'전자칠판 또는 태블릿·프로젝터'},
+      {k:'참여자', v:'생활주제·주간 계획을 알고 오시면 좋습니다.'},
+      {k:'사전 준비', v:'우리반 낱말·퀴즈 놀이판 링크 열어 보기'}
+    ],
+    steps:[
+      {t:'10분', title:'놀이판 기능 익히기', desc:'돌림판·카드 뒤집기·초성 힌트 세 가지 게임 방식을 직접 해 봅니다.', out:'기능 사용법'},
+      {t:'25분', title:'주제·낱말 정하기', desc:'이번 주 생활주제와 어휘를 골라 게임에 넣을 낱말 목록을 만듭니다.', out:'낱말 목록'},
+      {t:'25분', title:'AI로 힌트·퀴즈 만들기', desc:'초성 힌트, 퀴즈 문항, 정답 해설을 AI에게 만들어 달라고 지시합니다.', out:'힌트·퀴즈 세트'},
+      {t:'30분', title:'놀이판에 넣고 시험', desc:'직접 입력해 전자칠판·태블릿에서 게임을 열어 봅니다.', out:'우리 반 게임 1세트'},
+      {t:'30분', title:'수업 흐름 짜기', desc:'도입 복습·활동·정리 중 어디에 넣을지 진행안을 씁니다.', out:'진행안 1장'}
+    ]
+  },
+  {
+    id:11, cat:'teacher', code:'B·05', badges:['샘플 체험'],
+    title:'독서·문해력 연계 AI 책숲 활용 수업',
+    summary:'낱말 톡톡 → 함께 읽기 → 생각 퀴즈 → 퍼즐, 4단계 독서·놀이 수업',
+    output:'우리 반 책숲 도서 선택 + 4단계 수업 계획안',
+    outputShort:'4단계 독서 수업 계획안',
+    audience:'교사 · 독서·문해력 수업을 체계로 만들고 싶은 분',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'입문',
+    tools:['로뎀나무 책숲','ChatGPT','미리캔버스(MiriCanvas)','전자칠판'],
+    sample:{ label:'로뎀나무 책숲', desc:'누리과정 연계 4단계 독서·놀이 흐름을 직접 열어 보세요.', url:'https://is.gd/rodem_book', btn:'샘플 체험하기' },
+    prep:[
+      {k:'기관/장소', v:'전자칠판·태블릿·프로젝터'},
+      {k:'참여자', v:'학급 연령과 생활주제 메모'},
+      {k:'사전 준비', v:'로뎀나무 책숲 링크 열어 보기'}
+    ],
+    steps:[
+      {t:'15분', title:'책숲 4단계 둘러보기', desc:'낱말 톡톡 → 함께 읽기 → 생각 퀴즈 → 퍼즐의 흐름과 화면을 확인합니다.', out:'4단계 지도'},
+      {t:'25분', title:'우리 반 도서 고르기', desc:'생활주제와 아이들 수준에 맞는 책을 골라 수업 흐름에 배치합니다.', out:'도서 목록'},
+      {t:'30분', title:'질문·활동 만들기', desc:'AI로 낱말 질문·생각 질문·확장 활동을 만들어 책숲에 적용합니다.', out:'질문·활동 세트'},
+      {t:'30분', title:'직접 체험하기', desc:'전자칠판·태블릿에서 아이 입장으로 4단계를 열어 보고 난이도를 조절합니다.', out:'수업 시연'},
+      {t:'20분', title:'수업 계획안 쓰기', desc:'한 차시 계획안과 가정 연계 안내를 정리합니다.', out:'수업 계획안'}
+    ]
+  },
+  {
+    id:12, cat:'teacher', code:'B·06', badges:['미리캔버스'],
+    title:'미리캔버스 + AI로 놀이패널·안내문 완성',
+    summary:'사진 보정부터 행사 포스터·놀이패널·가정안내문까지, 템플릿으로 빠르게',
+    output:'놀이패널·가정안내문·우리 반 템플릿 세트',
+    outputShort:'놀이패널·가정안내문·템플릿',
+    audience:'교사 · 환경구성과 안내문을 직접 만드는 분',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'입문~실전',
+    tools:['미리캔버스(MiriCanvas)','ChatGPT','Gemini','프린터'],
+    prep:[
+      {k:'기관/장소', v:'노트북 또는 PC (모바일은 조작이 제한적)'},
+      {k:'참여자', v:'원 로고·사진 등 사용할 이미지'},
+      {k:'사전 준비', v:'미리캔버스 무료 계정'}
+    ],
+    steps:[
+      {t:'20분', title:'미리캔버스 기본기', desc:'템플릿 고르기, 글자·사진 바꾸기, 크기 조정과 저장 방법을 익힙니다.', out:'기본 조작 익힘'},
+      {t:'25분', title:'AI로 문구·내용 만들기', desc:'놀이패널에 넣을 활동 설명과 가정안내문 초안을 AI로 만듭니다.', out:'문구 세트'},
+      {t:'30분', title:'놀이패널 꾸미기', desc:'사진을 누끼·보정하고 아이 눈높이에 맞는 패널을 완성합니다.', out:'놀이패널 1종'},
+      {t:'25분', title:'가정안내문·행사물', desc:'학부모 안내문과 행사 포스터를 같은 색·글꼴로 통일합니다.', out:'안내문·포스터'},
+      {t:'20분', title:'우리 반 템플릿 저장', desc:'다음에 바로 쓸 수 있도록 나만의 템플릿으로 저장하고 공유합니다.', out:'우리 반 템플릿'}
+    ]
+  },
+
+  /* ───────────── C. 1인기업·소상공인 ───────────── */
+  {
+    id:13, cat:'solo', code:'C·01', badges:['SIGNATURE'], signature:true,
+    title:'책 쓰기·콘텐츠 목차로 배우는 AI 설계 구조화 실습',
+    summary:'전자책·강의안·브랜드 기획의 목차를 체계화하고, 그 구조를 그대로 AI에 태우는 실습',
+    output:'실전 목차 설계도 + 마스터 프롬프트 1부',
+    outputShort:'실전 목차 설계도 + 마스터 프롬프트',
+    audience:'1인기업 대표·소상공인 · 책·강의·브랜드 기획자',
+    format:'2시간 기본 · 3시간 워크숍 협의 / 출강·온라인',
+    formatShort:'2시간 기본 · 3시간 협의',
+    level:'입문~실전',
+    tools:['ChatGPT','Claude','Gemini','노션(Notion)','미리캔버스(MiriCanvas)'],
+    prep:[
+      {k:'기관/장소', v:'노트북 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'만들고 싶은 책·강의·브랜드 아이디어 1개'},
+      {k:'사전 준비', v:'노션 무료 계정, ChatGPT 또는 Claude 계정'}
+    ],
+    steps:[
+      {t:'10분', title:'목차가 곧 설계도', desc:'책 한 권이 목차로 잡히듯 강의·상품·브랜드도 목차로 잡히면 AI가 정확히 돕는다는 원리와, 지시·검수·승인 3단계를 짚습니다.', out:'설계 원리'},
+      {t:'25분', title:'체계적 지시 ① 목차 뽑기', desc:'머릿속 아이디어를 대주제 → 중주제 → 항목으로 쪼개고 독자·고객 기준으로 순서를 잡습니다.', out:'목차 초안'},
+      {t:'25분', title:'체계적 지시 ② 기준·분량·형식', desc:'각 장의 목적·분량·톤·출력 형식을 정해 AI가 같은 품질로 쓰게 만듭니다.', out:'목차 설계도'},
+      {t:'25분', title:'꼼꼼한 검수', desc:'AI 초안의 사실 오류·누락·톤 이탈을 잡는 검수 항목을 만들고 실제로 점검합니다.', out:'검수 체크리스트'},
+      {t:'35분', title:'최종 승인 안목 + 마스터 프롬프트', desc:'기본 지식과 사고력으로 승인 기준을 세우고, 목차를 그대로 AI에 태우는 마스터 프롬프트를 완성합니다. 노션 정리와 미리캔버스 표지 시안까지.', out:'마스터 프롬프트 1부 + 표지 시안'}
+    ]
+  },
+  {
+    id:14, cat:'solo', code:'C·02', badges:['특화','BEST'],
+    title:'혼자 일해도 팀처럼! AI 비서 업무 자동화',
+    summary:'고객 문의·일정·자료 정리·견적/제안 문서·정기 브리핑까지 1인 비서실 세팅',
+    output:'나만의 AI 업무 루틴 3종 + 문서 템플릿',
+    outputShort:'AI 업무 루틴 3종 + 문서 템플릿',
+    audience:'1인기업 대표·소상공인·프리랜서 · 혼자 일하는 분',
+    format:'2시간 기본 · 3시간 심화 협의 / 출강·온라인',
+    formatShort:'2시간 기본 · 3시간 협의',
+    level:'입문~실전',
+    tools:['ChatGPT','Claude','Gemini','피클(Pickle)','노션(Notion)','Google Workspace'],
+    prep:[
+      {k:'기관/장소', v:'개인 계정으로 로그인된 노트북·스마트폰'},
+      {k:'참여자', v:'평소 쓰는 이메일·캘린더·문서 계정'},
+      {k:'사전 준비', v:'ChatGPT 또는 Claude 계정, 노션 무료 계정 (선택)'}
+    ],
+    steps:[
+      {t:'10분', title:'내 하루를 해부하기', desc:'문의 답장, 일정 확인, 견적서 작성, 자료 정리 등 반복 업무를 시간순으로 적어 봅니다.', out:'업무 목록'},
+      {t:'25분', title:'비서에게 맡길 일 정하기', desc:'AI가 해도 되는 일과 대표가 결정할 일을 구분해 위임 지도를 만듭니다.', out:'위임 지도'},
+      {t:'35분', title:'AI 비서실 세팅', desc:'비서 역할·연결 앱·답장 톤·우선순위를 세팅하고, 매일 아침 브리핑을 받도록 만듭니다.', out:'AI 비서 세팅'},
+      {t:'30분', title:'문서 자동화 3종', desc:'견적서·제안서·거래명세서처럼 반복되는 서류를 템플릿과 지시문으로 자동 작성합니다.', out:'문서 템플릿 3종'},
+      {t:'20분', title:'주간·월간 루틴', desc:'지난주 정리, 미수금·일정 브리핑 등 정기 루틴을 노션에 정착시킵니다.', out:'업무 루틴 3종'}
+    ]
+  },
+  {
+    id:15, cat:'solo', code:'C·03', badges:['노션','미리캔버스'],
+    title:'노션 + 미리캔버스 + AI로 브랜드·업무 허브 완성',
+    summary:'노션에 업무·고객·자료를 모으고, 미리캔버스로 브랜드 이미지를 통일',
+    output:'노션 업무 허브 1개 + 브랜드 템플릿 세트',
+    outputShort:'노션 업무 허브 + 브랜드 템플릿',
+    audience:'1인기업 대표·소상공인 · 업무·자료가 흩어진 분',
+    format:'2시간 기본 · 3시간 제작 협의 / 출강·온라인',
+    formatShort:'2시간 기본 · 3시간 협의',
+    level:'입문~실전',
+    tools:['노션(Notion)','미리캔버스(MiriCanvas)','ChatGPT','Gemini'],
+    prep:[
+      {k:'기관/장소', v:'노트북 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'상호·사업 소개·로고·사진 등 기존 자료'},
+      {k:'사전 준비', v:'노션과 미리캔버스 무료 계정'}
+    ],
+    steps:[
+      {t:'10분', title:'허브가 필요한 이유', desc:'상담·주문·자료·일정이 흩어져 생기는 누락 사례와, 허브 1개로 모으는 구조를 봅니다.', out:'허브 구조 예시'},
+      {t:'30분', title:'노션 업무 허브 만들기', desc:'고객 관리, 주문·견적, 콘텐츠 캘린더, 자료실을 노션 데이터베이스로 구축합니다.', out:'노션 업무 허브'},
+      {t:'20분', title:'AI로 운영 규칙 쓰기', desc:'상담 응대 문구, 주문 안내, FAQ를 AI와 만들어 노션에 붙입니다.', out:'응대 문구 세트'},
+      {t:'35분', title:'미리캔버스 브랜드 키트', desc:'로고·색·글꼴을 정리하고 명함·안내문·SNS 템플릿을 만듭니다.', out:'브랜드 템플릿 세트'},
+      {t:'25분', title:'연결·자동화 점검', desc:'노션 폼·공유 링크·이미지 저장 위치를 연결하고 운영 점검표를 만듭니다.', out:'운영 체크리스트'}
+    ]
+  },
+  {
+    id:16, cat:'solo', code:'C·04', badges:[],
+    title:'코딩 없이 내 가게·브랜드 홈페이지 & 메뉴판 만들기',
+    summary:'모바일 우선 소개 페이지·예약/문의 버튼·QR 배포까지 한 번에',
+    output:'공개 웹페이지 1개 + QR',
+    outputShort:'공개 웹페이지 1개 + QR',
+    audience:'소상공인·1인기업 · 홈페이지·메뉴판이 없는 분',
+    format:'2시간 기본 · 3시간 제작 협의 / 출강·온라인',
+    formatShort:'2시간 기본 · 3시간 협의',
+    level:'입문',
+    tools:['ChatGPT','Claude','GitHub Pages','미리캔버스(MiriCanvas)','QR 생성'],
+    prep:[
+      {k:'기관/장소', v:'노트북 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'상호·메뉴·연락처·로고·사진'},
+      {k:'사전 준비', v:'ChatGPT 또는 Claude 계정'}
+    ],
+    steps:[
+      {t:'10분', title:'메뉴판처럼 보이는 홈페이지', desc:'고객이 3초 안에 무엇을 하는 곳인지 알 수 있는 모바일 페이지 구성을 봅니다. 이 강의 메뉴판도 같은 방식으로 만들었습니다.', out:'구성 예시'},
+      {t:'25분', title:'내 가게 내용 정리', desc:'첫 화면 문구, 메뉴·서비스, 문의로 둘 항목, 연락 버튼을 정리합니다.', out:'페이지 기획표'},
+      {t:'35분', title:'AI로 페이지 만들기', desc:'AI에게 단계별로 지시해 모바일 우선 홈페이지를 만듭니다.', out:'홈페이지 초안'},
+      {t:'25분', title:'미리캔버스로 이미지·QR', desc:'대표 이미지와 QR을 만들고 인쇄물·명함에 붙일 버전을 준비합니다.', out:'이미지·QR 세트'},
+      {t:'25분', title:'공개 배포·점검', desc:'무료 호스팅에 올려 실제 휴대폰에서 열어 보고 문의 버튼을 점검합니다.', out:'공개 링크 1개'}
+    ]
+  },
+  {
+    id:17, cat:'solo', code:'C·05', badges:['미리캔버스'],
+    title:'인스타·릴스·블로그 콘텐츠 자동 기획·제작',
+    summary:'한 달치 글감 기획부터 이미지·숏폼 대본·캡션까지 한 번에',
+    output:'4주 콘텐츠 달력 + 게시물 세트',
+    outputShort:'4주 콘텐츠 달력 + 게시물 세트',
+    audience:'1인기업·소상공인 · SNS를 꾸준히 운영하려는 분',
+    format:'2시간 기본 · 3시간 제작 협의 / 출강·온라인',
+    formatShort:'2시간 기본 · 3시간 협의',
+    level:'실전',
+    tools:['ChatGPT','Gemini','미리캔버스(MiriCanvas)','노션(Notion)'],
+    prep:[
+      {k:'기관/장소', v:'노트북 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'내 사업 소개·사진·기존 SNS 계정'},
+      {k:'사전 준비', v:'미리캔버스·노션 무료 계정'}
+    ],
+    steps:[
+      {t:'10분', title:'팔로우가 남는 콘텐츠', desc:'고객이 저장·공유하고 싶은 콘텐츠의 세 가지 유형을 실제 계정 예시로 봅니다.', out:'콘텐츠 유형 카드'},
+      {t:'25분', title:'4주 주제 달력', desc:'내 업종의 한 달 이슈를 AI와 함께 4주 글감 달력으로 쪼갭니다.', out:'4주 콘텐츠 달력'},
+      {t:'30분', title:'캡션·숏폼 대본', desc:'게시물별 캡션, 릴스 15초 대본, 블로그 도입·소제목을 AI로 만듭니다.', out:'콘텐츠 초안 8편'},
+      {t:'30분', title:'미리캔버스 이미지 제작', desc:'브랜드 키트로 카드뉴스·릴스 커버를 템플릿에 맞춰 제작합니다.', out:'게시물 이미지 세트'},
+      {t:'25분', title:'예약 발행 파이프라인', desc:'노션 달력에 상태를 관리하고 예약 발행·보관 루틴을 정합니다.', out:'운영 파이프라인'}
+    ]
+  },
+  {
+    id:18, cat:'solo', code:'C·06', badges:['특화'],
+    title:'고객 응대 FAQ·오픈채팅·설문 자동화',
+    summary:'자주 묻는 질문 정리부터 예약·후기 수집·단체 알림까지 자동으로',
+    output:'FAQ 문서 + 예약·설문 링크 + 응대 문구 세트',
+    outputShort:'FAQ 문서 + 예약·설문 링크',
+    audience:'1인기업·소상공인 · 문의 응대에 하루가 가는 분',
+    format:'2시간 기본 · 출강/온라인 협의',
+    formatShort:'2시간 · 출강/온라인',
+    level:'실전',
+    tools:['ChatGPT','Claude','오픈카톡','Google Forms','노션(Notion)'],
+    prep:[
+      {k:'기관/장소', v:'노트북·스마트폰 (온라인은 화상회의 링크)'},
+      {k:'참여자', v:'평소 고객 문의 예시·운영 시간'},
+      {k:'사전 준비', v:'구글 계정, 노션 무료 계정 (선택)'}
+    ],
+    steps:[
+      {t:'10분', title:'반복 문의 찾기', desc:'최근 고객 대화에서 반복되는 질문 20개를 뽑아 분류합니다.', out:'반복 질문 목록'},
+      {t:'25분', title:'FAQ 문서 만들기', desc:'질문별 표준 답변과 상황별 말투를 AI로 정리해 노션 FAQ로 만듭니다.', out:'FAQ 문서'},
+      {t:'30분', title:'오픈채팅·자동 응대 세팅', desc:'오픈카톡 환영 메시지, 자주 쓰는 답변, 운영 시간 안내를 세팅합니다.', out:'응대 문구 세트'},
+      {t:'30분', title:'예약·설문·후기 링크', desc:'예약 폼, 사전 질문, 후기 수집 설문을 만들고 응답 취합을 자동화합니다.', out:'예약·설문 링크'},
+      {t:'25분', title:'주간 요약 브리핑', desc:'문의·예약·후기를 한눈에 보는 주간 요약 루틴을 만듭니다.', out:'주간 브리핑 템플릿'}
+    ]
+  }
+];
+
+/* ══════════════════════════════════════════════════════════════
+   유틸
+   ══════════════════════════════════════════════════════════════ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = v => String(v).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const icon = (name, cls='') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+const byId = id => COURSES.find(c => c.id === Number(id));
+
+const state = {
+  view: 'cover',
+  filter: 'all',
+  detailId: null,
+  cart: loadCart(),
+  sheetOpen: false
+};
+let lastRouteKey = '';
+
+function loadCart(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw.map(Number).filter(id => byId(id)).filter((v,i,a) => a.indexOf(v) === i).slice(0, MAX_CART);
+  } catch(e){ return []; }
+}
+function saveCart(){
+  try { localStorage.setItem(CART_KEY, JSON.stringify(state.cart)); } catch(e){}
+}
+
+function badgeHtml(keys){
+  return (keys || []).map(k => {
+    const b = BADGES[k]; if (!b) return '';
+    return `<span class="badge ${b.cls}">${b.icon ? icon(b.icon) : ''}${esc(b.label)}</span>`;
+  }).join('');
+}
+
+function sumTime(steps){
+  const mins = steps.reduce((a, s) => a + (parseInt(String(s.t).replace(/[^0-9]/g,''), 10) || 0), 0);
+  if (mins >= 60 && mins % 60 === 0) return `${mins/60}시간`;
+  if (mins > 60) return `${Math.floor(mins/60)}시간 ${mins%60}분`;
+  return `${mins}분`;
+}
+
+/* 토스트 */
+let toastTimer = null;
+function showToast(msg, ms=2600){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+
+/* 클립보드 */
+async function copyText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch(e){}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch(e){ return false; }
+}
+
+/* 문의 문구 */
+function singleInquiry(c){
+  return `[유캔AI 강의 문의]
+
+안녕하세요, 아래 강의로 문의드립니다.
+• 강의: ${CATS[c.cat].name} | ${c.title} (${c.code.replace('·','-')})
+• 희망 일정:
+• 예상 인원:
+• 기관·상호:
+• 문의 내용:
+
+유캔AI 강의 메뉴판`;
+}
+function cartInquiry(){
+  const items = state.cart.map(byId).filter(Boolean);
+  const lines = items.map((c, i) => `${i+1}. [${CATS[c.cat].name}] ${c.title}`);
+  return `[유캔AI 강의 문의]
+
+아래 강의 구성으로 문의드립니다. (총 ${items.length}개)
+${lines.join('\n')}
+
+• 희망 일정:
+• 예상 인원:
+• 기관·상호:
+• 문의 내용:
+
+유캔AI 강의 메뉴판`;
+}
+
+function copyAndOpen(text, successMsg){
+  // 사용자 동작 직후 동기적으로 새 창을 열어 팝업 차단을 피합니다.
+  let win = null;
+  try { win = window.open(KAKAO_URL, '_blank', 'noopener'); } catch(e){}
+  copyText(text).then(ok => {
+    if (ok) showToast(successMsg || '문의 문구를 복사했어요. 오픈카톡에 붙여넣어 보내 주세요!', 3200);
+    else showToast('오픈카톡을 열었어요. 문의 문구는 화면에서 직접 복사해 주세요.', 3200);
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   메뉴판 렌더
+   ══════════════════════════════════════════════════════════════ */
+function cardHtml(c){
+  const added = state.cart.includes(c.id);
+  return `<article class="course-card ${added ? 'is-added' : ''}" data-card="${c.id}">
+    <a class="card-main" href="#v-detail/${c.id}" aria-label="${esc(c.title)} 상세안 보기">
+      <div class="card-top">
+        <div class="badges">${badgeHtml(c.badges)}</div>
+        <span class="card-code">${c.code}</span>
+      </div>
+      <h4>${esc(c.title)}</h4>
+      <p class="card-sum">${esc(c.summary)}</p>
+      <div class="card-output">
+        ${icon('spark')}
+        <div><span class="out-label">손에 남는 결과물</span><strong>${esc(c.outputShort)}</strong></div>
+      </div>
+      <div class="card-more"><span>상세안 보기</span>${icon('arrow')}</div>
+    </a>
+    <div class="card-foot">
+      <span class="card-meta">${icon('clock')}${esc(c.formatShort)}</span>
+      <button class="add-btn ${added ? 'is-added' : ''}" data-add="${c.id}" aria-pressed="${added}">${added ? icon('check') + '담김' : icon('plus') + '담기'}</button>
+    </div>
+  </article>`;
+}
+
+function renderMenu(){
+  const cats = state.filter === 'all' ? CAT_ORDER : [state.filter];
+  $('#menuGroups').innerHTML = cats.map(cat => {
+    const list = COURSES.filter(c => c.cat === cat);
+    const meta = CATS[cat];
+    return `<section class="menu-group" data-group="${cat}">
+      <div class="group-head">
+        <div><span class="group-kicker">${meta.en}</span><h3>${esc(meta.name)} <span class="group-count">${list.length}</span></h3></div>
+        <p class="group-desc">${esc(meta.tagline)}</p>
+      </div>
+      <div class="course-grid">${list.map(cardHtml).join('')}</div>
+    </section>`;
+  }).join('');
+  $$('.tab').forEach(t => {
+    const on = t.dataset.filter === state.filter;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  syncCartUI();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   상세 렌더
+   ══════════════════════════════════════════════════════════════ */
+function principleDetailHtml(){
+  return `<section class="principle-card">
+    <span class="pc-kicker">${icon('spark')}UCAN AI DESIGN PRINCIPLE</span>
+    <h3>질문을 잘하는 게 아니라, 지시·검수·승인의 기본기</h3>
+    <p class="pc-quote">“단순히 질문을 잘하는 것이 아닌, 말로 체계적으로 지시와 검수를 잘해야 하고, 보는 안목이 있어야 최종 승인을 하니까 그에 대한 기본 지식과 사고력이 필요합니다.”</p>
+    <div class="pc-steps">
+      <div class="pc-step"><span>01</span><strong>체계적 지시</strong><p>말로 구조·목차·기준 잡기</p></div>
+      <div class="pc-step"><span>02</span><strong>꼼꼼한 검수</strong><p>오류·누락·퀄리티 기준 점검</p></div>
+      <div class="pc-step"><span>03</span><strong>최종 승인 안목</strong><p>기본 지식과 사고력으로 내 이름으로 판단</p></div>
+    </div>
+  </section>`;
+}
+
+function renderDetail(c){
+  const meta = CATS[c.cat];
+  const backHref = '#v-menu' + (state.filter && state.filter !== 'all' ? '/' + state.filter : '');
+  const added = state.cart.includes(c.id);
+  const el = $('#v-detail');
+
+  const sampleHtml = c.sample ? `<div class="sample-card">
+    <div class="sample-info">
+      <h3><span class="live-dot" aria-hidden="true"></span>직접 써보는 라이브 샘플 · ${esc(c.sample.label)}</h3>
+      <p>${esc(c.sample.desc)}</p>
+    </div>
+    <a class="sample-btn" href="${c.sample.url}" target="_blank" rel="noopener">${icon('play')}${esc(c.sample.btn)}${icon('ext')}</a>
+  </div>` : '';
+
+  const stepsHtml = c.steps.map((s, i) => `<li class="step">
+    <span class="step-num">${String(i+1).padStart(2,'0')}</span>
+    <div class="step-body">
+      <div class="step-head"><span class="step-time">${esc(s.t)}</span><h4 class="step-title">${esc(s.title)}</h4></div>
+      <p class="step-desc">${esc(s.desc)}</p>
+      ${s.out ? `<div class="step-out">${icon('check')}<b>결과</b> ${esc(s.out)}</div>` : ''}
+    </div>
+  </li>`).join('');
+
+  const toolsHtml = c.tools.map(t => `<span class="tool-chip">${esc(t)}</span>`).join('');
+  const prepHtml = c.prep.map(p => `<li class="prep-item"><span class="prep-check">${icon('check')}</span><div><span class="prep-label">${esc(p.k)}</span><div class="prep-val">${esc(p.v)}</div></div></li>`).join('');
+
+  el.innerHTML = `<div class="container detail-wrap">
+    <nav class="crumb" aria-label="위치"><a href="${backHref}">${icon('arrow-left')}${esc(meta.name)} 메뉴판</a><span class="sep">/</span><span>${c.code}</span></nav>
+
+    <header class="detail-hero">
+      <div class="d-top"><div class="badges">${badgeHtml(c.badges)}</div><span class="card-code">${c.code}</span></div>
+      <h2>${esc(c.title)}</h2>
+      <p class="detail-lead">${esc(c.summary)}</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="meta-label">${icon('users')}대상</span><div class="meta-val">${esc(c.audience)}</div></div>
+        <div class="meta-item"><span class="meta-label">${icon('clock')}진행</span><div class="meta-val">${esc(c.format)}</div></div>
+        <div class="meta-item"><span class="meta-label">${icon('layers')}수준</span><div class="meta-val">${esc(c.level)}</div></div>
+      </div>
+    </header>
+
+    <section class="result-card" aria-label="손에 남는 결과물">
+      <div class="result-top"><span class="result-label">${icon('spark')}손에 남는 결과물</span><span class="result-pill">1인 1세트 완성</span></div>
+      <h3 class="result-text">${esc(c.output)}</h3>
+      <p class="result-desc">이론 설명에서 끝나지 않고, 수업이 끝날 때 각자 손에 남는 결과물을 완성합니다.</p>
+    </section>
+
+    ${sampleHtml}
+    ${c.signature ? principleDetailHtml() : ''}
+
+    <section class="d-section">
+      <div class="d-sec-head"><h3>${icon('list')}커리큘럼</h3><span class="sub">${c.steps.length}단계 · 총 ${sumTime(c.steps)}</span></div>
+      <div class="panel steps-panel"><ol>${stepsHtml}</ol></div>
+    </section>
+
+    <div class="d-section two-col">
+      <div>
+        <div class="d-sec-head"><h3>${icon('tool')}사용 도구</h3></div>
+        <div class="panel tools-panel">
+          <div class="tool-chips">${toolsHtml}</div>
+          <p class="panel-note">실습 중심으로 진행하며, 도구는 기관 상황과 수준에 맞게 조정합니다.</p>
+        </div>
+      </div>
+      <div>
+        <div class="d-sec-head"><h3>${icon('check')}준비 체크리스트</h3></div>
+        <div class="panel prep-panel"><ul class="prep-list">${prepHtml}</ul></div>
+      </div>
+    </div>
+
+    <section class="d-section" id="detailInquire">
+      <div class="inquire-card">
+        <div class="inq-top">
+          <div>
+            <div class="inq-label">수강료 · 일정</div>
+            <div class="inq-price"><strong>별도 문의</strong><span class="inq-pill">인원·회기·지역 맞춤 안내</span></div>
+          </div>
+          <span class="inq-flag">${icon('chat')}오픈카톡 1:1</span>
+        </div>
+        <p class="inq-note">수강료는 인원·회기·지역에 따라 달라져 메뉴판에 적지 않았습니다. 아래 버튼을 누르면 이 강의 문의 문구가 복사되고 유캔 오픈카톡이 열립니다.</p>
+        <p class="inq-tip">${icon('info')}<span><b>문의 시</b> 기관명 · 희망 일정 · 예상 인원을 함께 남겨 주시면 안내가 빨라요.</span></p>
+        <button class="btn btn-kakao full" data-inquire="${c.id}">${icon('chat')}유캔 오픈카톡으로 이 강의 문의하기</button>
+        <div class="inq-sub">
+          <button class="btn btn-ghost ${added ? 'is-added' : ''}" data-add="${c.id}" aria-pressed="${added}">${added ? icon('check') + '담김 · 빼기' : icon('plus') + '이 강의 담기'}</button>
+          <a class="btn btn-ghost" href="#v-menu">다른 강의 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="detail-bar" role="group" aria-label="강의 문의">
+      <button class="btn btn-addbar ${added ? 'is-added' : ''}" data-add="${c.id}" aria-pressed="${added}">${added ? icon('check') + '담김' : icon('plus') + '강의 담기'}</button>
+      <button class="btn btn-kakao" data-inquire="${c.id}">${icon('chat')}오픈카톡 문의</button>
+    </div>
+  </div>`;
+  syncCartUI();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   담기 · 시트
+   ══════════════════════════════════════════════════════════════ */
+function toggleCart(id){
+  id = Number(id);
+  const c = byId(id); if (!c) return;
+  const idx = state.cart.indexOf(id);
+  if (idx > -1) {
+    state.cart.splice(idx, 1);
+    showToast(`‘${c.title}’ 강의를 뺐어요.`);
+  } else {
+    if (state.cart.length >= MAX_CART) {
+      showToast(`강의는 최대 ${MAX_CART}개까지 담을 수 있어요. 먼저 담은 강의를 빼고 추가해 주세요.`, 3000);
+      return;
+    }
+    state.cart.push(id);
+    showToast(`‘${c.title}’ 강의를 담았어요. (${state.cart.length}/${MAX_CART})`);
+  }
+  saveCart();
+  syncCartUI();
+}
+
+function syncCartUI(){
+  const n = state.cart.length;
+  // 모든 담기 버튼
+  $$('[data-add]').forEach(btn => {
+    const id = Number(btn.dataset.add);
+    const on = state.cart.includes(id);
+    btn.classList.toggle('is-added', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (btn.classList.contains('add-btn')) {
+      btn.innerHTML = on ? icon('check') + '담김' : icon('plus') + '담기';
+    } else if (btn.classList.contains('btn-addbar')) {
+      btn.innerHTML = on ? icon('check') + '담김' : icon('plus') + '강의 담기';
+    } else if (btn.closest('.inq-sub')) {
+      btn.innerHTML = on ? icon('check') + '담김 · 빼기' : icon('plus') + '이 강의 담기';
+    }
+  });
+  // 카드 테두리
+  $$('[data-card]').forEach(card => {
+    card.classList.toggle('is-added', state.cart.includes(Number(card.dataset.card)));
+  });
+  // 카운트
+  $$('[data-cart-count]').forEach(el => el.textContent = n);
+  // 메뉴판 하단 바
+  const bar = $('#cartBar');
+  bar.hidden = !(state.view === 'menu' && n > 0);
+  // 시트
+  if (state.sheetOpen) renderSheet();
+}
+
+function renderSheet(){
+  const items = state.cart.map(byId).filter(Boolean);
+  const body = $('#sheetBody');
+  const n = items.length;
+  if (!n) {
+    body.innerHTML = `<div class="sheet-empty">
+      <div class="se-icon">${icon('bag')}</div>
+      <strong>아직 담은 강의가 없어요</strong>
+      <p>메뉴판에서 원하는 강의를 골라 ‘담기’를 눌러 보세요.</p>
+      <button class="btn btn-ghost sm" id="sheetEmptyClose">강의 고르기</button>
+    </div>`;
+  } else {
+    const list = items.map((c, i) => `<div class="sheet-item">
+      <span class="sheet-no">${String(i+1).padStart(2,'0')}</span>
+      <div class="sheet-item-body"><span class="sheet-cat">${esc(CATS[c.cat].name)} · ${c.code}</span><strong>${esc(c.title)}</strong></div>
+      <button class="sheet-remove" data-remove="${c.id}" aria-label="${esc(c.title)} 빼기">${icon('close')}</button>
+    </div>`).join('');
+    body.innerHTML = `<p class="sheet-note">최대 ${MAX_CART}개까지 담을 수 있어요. 수강료·일정은 인원·회기에 맞춰 별도 안내드립니다.</p>
+      <div class="sheet-list">${list}</div>
+      <div class="sheet-preview">
+        <div class="preview-head"><span>문의 문구 미리보기</span><button class="copy-mini" id="previewCopy">${icon('copy')}복사</button></div>
+        <pre id="previewText">${esc(cartInquiry())}</pre>
+      </div>`;
+  }
+  const inq = $('#sheetInquire');
+  inq.disabled = !n;
+  $('#sheetClear').disabled = !n;
+  $('#sheetClear').style.opacity = n ? '1' : '.45';
+}
+
+function openSheet(){
+  if (state.view !== 'menu') return;
+  state.sheetOpen = true;
+  const bd = $('#sheetBackdrop');
+  renderSheet();
+  bd.hidden = false;
+  requestAnimationFrame(() => bd.classList.add('open'));
+  document.body.classList.add('sheet-open');
+  setTimeout(() => { const c = $('#sheetClose'); if (c) c.focus({preventScroll:true}); }, 80);
+}
+function closeSheet(){
+  if (!state.sheetOpen) return;
+  state.sheetOpen = false;
+  const bd = $('#sheetBackdrop');
+  bd.classList.remove('open');
+  document.body.classList.remove('sheet-open');
+  setTimeout(() => { if (!state.sheetOpen) bd.hidden = true; }, 230);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   라우팅
+   ══════════════════════════════════════════════════════════════ */
+function parseHash(){
+  const raw = (location.hash || '#v-cover').replace(/^#/, '');
+  const [name, arg] = raw.split('/');
+  if (name === 'v-detail') return { view:'detail', id: parseInt(arg, 10) };
+  if (name === 'v-menu') return { view:'menu', filter: CAT_ORDER.includes(arg) ? arg : 'all' };
+  return { view:'cover' };
+}
+
+function setView(view){
+  state.view = view;
+  document.body.dataset.view = view;
+  $('#v-cover').hidden = view !== 'cover';
+  $('#v-menu').hidden = view !== 'menu';
+  $('#v-detail').hidden = view !== 'detail';
+  if (view !== 'menu') { closeSheet(); }
+}
+
+function route(){
+  const r = parseHash();
+  const key = location.hash || '#v-cover';
+  if (r.view === 'detail') {
+    const c = byId(r.id);
+    if (!c) { location.replace('#v-menu'); return; }
+    if (state.filter === 'all' && r.id) { /* 필터는 이전 메뉴 상태 유지 */ }
+    state.detailId = c.id;
+    setView('detail');
+    renderDetail(c);
+  } else if (r.view === 'menu') {
+    state.filter = r.filter;
+    setView('menu');
+    renderMenu();
+  } else {
+    state.filter = 'all';
+    setView('cover');
+  }
+  if (key !== lastRouteKey) {
+    window.scrollTo(0, 0);
+    lastRouteKey = key;
+  }
+  syncCartUI();
+}
+
+/* 필터 클릭 */
+function setFilter(f){
+  if (!CAT_ORDER.includes(f) && f !== 'all') f = 'all';
+  state.filter = f;
+  const hash = '#v-menu' + (f === 'all' ? '' : '/' + f);
+  if (location.hash !== hash) history.replaceState(null, '', hash);
+  renderMenu();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   이벤트
+   ══════════════════════════════════════════════════════════════ */
+document.addEventListener('click', (e) => {
+  const add = e.target.closest('[data-add]');
+  if (add) { e.preventDefault(); toggleCart(add.dataset.add); return; }
+
+  const inq = e.target.closest('[data-inquire]');
+  if (inq) {
+    const c = byId(inq.dataset.inquire);
+    if (c) copyAndOpen(singleInquiry(c), '이 강의 문의 문구를 복사했어요. 오픈카톡에 붙여넣어 보내 주세요!');
+    return;
+  }
+
+  const tab = e.target.closest('.tab');
+  if (tab) { setFilter(tab.dataset.filter); return; }
+
+  const rm = e.target.closest('[data-remove]');
+  if (rm) {
+    const c = byId(rm.dataset.remove);
+    toggleCart(rm.dataset.remove);
+    if (c) showToast(`‘${c.title}’ 강의를 뺐어요.`);
+    return;
+  }
+
+  if (e.target.closest('#cartOpen')) { openSheet(); return; }
+  if (e.target.closest('#sheetClose')) { closeSheet(); return; }
+  if (e.target.closest('#sheetEmptyClose')) { closeSheet(); return; }
+  if (e.target.closest('#sheetMore')) { closeSheet(); return; }
+  if (e.target.closest('#sheetBackdrop') && !e.target.closest('.sheet')) { closeSheet(); return; }
+
+  if (e.target.closest('#cartInquire')) {
+    if (!state.cart.length) return;
+    copyAndOpen(cartInquiry(), '선택한 강의 문의 문구를 복사했어요. 오픈카톡에 붙여넣어 보내 주세요!');
+    return;
+  }
+  if (e.target.closest('#sheetInquire')) {
+    if (!state.cart.length) return;
+    copyAndOpen(cartInquiry(), '선택한 강의 문의 문구를 복사했어요. 오픈카톡에 붙여넣어 보내 주세요!');
+    return;
+  }
+  if (e.target.closest('#previewCopy')) {
+    copyText(cartInquiry()).then(ok => showToast(ok ? '문의 문구를 복사했어요.' : '복사가 어려워요. 미리보기 문구를 길게 눌러 복사해 주세요.'));
+    return;
+  }
+  if (e.target.closest('#sheetClear')) {
+    if (!state.cart.length) return;
+    state.cart = [];
+    saveCart();
+    syncCartUI();
+    showToast('담은 강의를 모두 비웠어요.');
+    return;
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && state.sheetOpen) closeSheet();
+});
+
+window.addEventListener('hashchange', route);
+
+/* 시작 */
+saveCart();
+route();
+</script>
+</body>
+</html>
